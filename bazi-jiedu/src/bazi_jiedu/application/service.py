@@ -212,9 +212,13 @@ def build_cache_key(
     会被当作新请求的结果返回给用户 —— 用户拿到的是"过期口径"的结论。
     这是最隐蔽也最危险的一类 bug，用版本号把它变成不可能。
 
-    `strategy` 与 `model` 同样入键：分段与两阶段产出的报告在全局一致性上
+     `strategy` 与 `model` 同样入键：分段与两阶段产出的报告在全局一致性上
     不同，旗舰档与降级档的质量也不同，混用会让用户拿到与请求不符的东西。
-    """
+
+     `include_evidence` 反过来**刻意不入键**：它只影响出站序列化，不改变生成
+     内容，两个请求可以共用同一份报告 —— 带不带依据是同一份内容的两种呈现。
+     把它加进来，同一份命盘会因为"要不要带证据"各生成一次，白烧一遍 token。
+     """
     material = "|".join(
         [
             chart_fingerprint,
@@ -520,6 +524,7 @@ class ReadingService:
                     report=cached,
                     cached=True,
                     redacted=request.redacted,
+                    include_evidence=request.include_evidence,
                 )
                 self._tasks.create(record)
                 self._remember_idempotency(request.client_request_id, record.task_id)
@@ -543,6 +548,7 @@ class ReadingService:
             expires_at=now + timedelta(seconds=self._task_ttl),
             progress_total=len(sections),
             redacted=request.redacted,
+            include_evidence=request.include_evidence,
         )
         try:
             self._tasks.create(record)

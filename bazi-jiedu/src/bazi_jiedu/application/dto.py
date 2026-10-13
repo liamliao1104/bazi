@@ -86,6 +86,16 @@ class ReadingRequest:
     strategy: str = "sectioned"
     show_verdicts: bool = True
     include_terms: bool = True
+    # 依据（`evidence`）默认**不带**，要的显式开口。三条理由：
+    # ① 它占响应体积约 57%~70%，而消费它的只有校验链路与机器消费方 ——
+    #    版面与小程序一次都用不到，为它付流量和内存不值；
+    # ② 依据由 Python 推导、与模型无关，换 provider 也不会变，是笔硬开销；
+    # ③ 默认"不带"比默认"带"更抗遗忘：默认带意味着每个前端都要记得关，
+    #    而需要记得做的事一定会有人漏 —— 漏掉的那一端就是两三倍流量。
+    #
+    # 它**不进缓存键**：只影响出站序列化，不改变生成内容（见 `_cache_key_for`）。
+    # 加进键里会让同一份命盘因为"要不要带证据"各生成一次，白烧一遍 token。
+    include_evidence: bool = False
     use_cache: bool = True
     redacted: bool = False
     client_request_id: str | None = None
@@ -167,6 +177,14 @@ class ReadingRequest:
                 ),
                 default=True,
             ),
+            include_evidence=_opt_bool(
+                _cascade(
+                    (_pick(data, "includeEvidence"),),
+                    options,
+                    keys=("includeEvidence", "include_evidence"),
+                ),
+                default=False,
+            ),
             use_cache=_opt_bool(
                 _cascade(
                     (_pick(data, "cache"),),
@@ -211,6 +229,9 @@ class ReadingRequest:
                 "strategy": self.strategy,
                 "showVerdicts": self.show_verdicts,
                 "includeTerms": self.include_terms,
+                # 回显实际生效值：体积没降下来时，第一件要确认的就是这个开关
+                # 到底有没有被收到。静默忽略未知选项会让排障变成猜谜。
+                "includeEvidence": self.include_evidence,
                 "cache": self.use_cache,
                 "redacted": self.redacted,
             },

@@ -250,7 +250,21 @@ class SectionResult:
             elapsed_ms=elapsed_ms,
         )
 
-    def to_dict(self) -> dict[str, Any]:
+    def to_dict(self, *, include_evidence: bool = True) -> dict[str, Any]:
+        """序列化成单节 JSON。
+
+        `include_evidence=False` 把 `evidence` 键**整个略掉**，而不是给一个空
+        数组：消费方据此区分"这一份没要依据"与"这一节真的没有任何依据"，
+        后者是异常，前者是常态。
+
+        默认 `True` 是刻意的 —— 本层是「完整保真」的序列化器，CLI、Skill 与
+        `/export` 这些机器消费方直接调它，替它们做减法会悄悄丢信息。要不要裁剪
+        由传输层决定：HTTP 走 `options.includeEvidence`，见 `ReadingRequest`。
+
+        依据由 Python 推导、与模型无关，占整份报告体积约 57%~70%
+        （实测口径见 `docs/miniprogram.md` §6.1），而它只服务校验链路与机器
+        消费方 —— 版面与小程序的读者看不到也不需要，所以 HTTP 响应默认不带。
+        """
         payload: dict[str, Any] = {
             "key": self.key,
             "title": self.title,
@@ -261,7 +275,8 @@ class SectionResult:
             payload["reason"] = self.reason
             return payload
         payload["summary"] = self.summary
-        payload["evidence"] = [e.to_dict() for e in self.evidence]
+        if include_evidence:
+            payload["evidence"] = [e.to_dict() for e in self.evidence]
         payload["verdicts"] = [v.to_dict() for v in self.verdicts]
         payload["conclusion"] = self.conclusion
         if self.terms:
@@ -404,14 +419,15 @@ class ReadingReport:
         return "succeeded"
 
     # -------------------------------------------------------------- 序列化 --
-    def to_dict(self) -> dict[str, Any]:
+    def to_dict(self, *, include_evidence: bool = True) -> dict[str, Any]:
+        """整份报告的 JSON 形态。`include_evidence` 一路透传给每个章节。"""
         return {
             "reportId": self.report_id,
             "chartFingerprint": self.chart_fingerprint,
             "generatedAt": self.generated_at.isoformat(),
             "audience": self.audience,
             "chartSummary": dict(self.chart_summary),
-            "sections": [s.to_dict() for s in self.sections],
+            "sections": [s.to_dict(include_evidence=include_evidence) for s in self.sections],
             "disclaimer": self.disclaimer.to_dict(),
             "meta": self.meta.to_dict(),
         }
@@ -435,15 +451,19 @@ class ReadingReport:
             sections=tuple(section.redacted() for section in self.sections),
         )
 
-    def to_dict_redacted(self) -> dict[str, Any]:
+    def to_dict_redacted(self, *, include_evidence: bool = True) -> dict[str, Any]:
         """脱敏版本：隐去精确出生时间与地点（合规基线 CR-04）。
 
         报告中本就不应存在出生时间 —— 历法事实只保留"修正量"与
         "落在哪个时辰"这类命理语义，绝对时刻在推导阶段就被排除在外。
         这里的递归剥离是**第二道防线**：万一将来有人往某个事实的
         `value` 里塞了民用时刻，也不会随导出流出去。
+
+        `include_evidence` 与 `to_dict` 同义，且**与脱敏正交**：脱敏管
+        "依据里能写什么"，这个开关管"要不要给依据"。两者不能互相代替 ——
+        只脱敏不带证据、或带证据不脱敏，都是合法组合。
         """
-        payload = self.redacted().to_dict()
+        payload = self.redacted().to_dict(include_evidence=include_evidence)
         payload["redacted"] = True
         return payload
 

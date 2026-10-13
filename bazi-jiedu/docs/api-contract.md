@@ -103,6 +103,7 @@
     "strategy": "sectioned",
     "showVerdicts": true,
     "includeTerms": true,
+    "includeEvidence": false,
     "cache": true,
     "redacted": false
   },
@@ -119,6 +120,7 @@
 | `options.strategy` | string | `"sectioned"` | `sectioned` / `skeleton_first` |
 | `options.showVerdicts` | bool | `true` | 是否返回逐条断语与理由。为 `false` 时只返回总断与收尾（省 token）。旧名 `showReasoning` 仍被接受 |
 | `options.includeTerms` | bool | `true` | 是否返回术语表 |
+| `options.includeEvidence` | bool | `false` | 是否返回依据（`sections[].evidence`）。**默认不带**：依据由 Python 推导、与模型无关，占响应体积约 57%~70%，而用得到它的只有校验链路与机器消费方 —— 正文与小程序的读者看不到也不需要。要为它付这份流量，显式写 `true`。该值**随任务记录持久化**，`GET` 轮询与提交时的呈现保持一致（否则会出现"首次响应 19 KB、轮询响应 78 KB"，而调用方从响应里看不出原因）|
 | `options.cache` | bool | `true` | 是否允许命中/写入缓存 |
 | `options.redacted` | bool | `false` | 是否从输出中隐去精确出生时间与地点 |
 | `clientRequestId` | string | null | 幂等键；相同值重复提交返回既有任务 |
@@ -152,6 +154,9 @@
 
 `redacted` 是**整条任务生命周期**的属性，不是单次请求的参数：提交时要求脱敏，
 之后每次查询与导出都脱敏，否则用户刷新一次页面就看到了原始出生信息。
+
+`includeEvidence` 同理，并且**在任务载荷里回显**：提交时定了，之后每次轮询都用同一种
+呈现。前端若发现体积没降，第一件要确认的就是这个字段 —— 它自己就能查到，不必来问服务端。
 
 **缓存命中时**：`status` 直接为 `succeeded`，`cached` 为 `true`，并附完整 `report`，调用方无需轮询。
 
@@ -399,6 +404,11 @@ data: {"status":"succeeded","reportUrl":"/v1/readings/rd_9f2c7ab41d8e"}
 }
 ```
 
+> **上面这份示例是 `includeEvidence: true` 时的情况。** 默认不带依据 ——
+> `sections[].evidence` 这个键**整个不出现**，注意它不是空数组：
+> "键缺席"表示"这一份没要依据"（常态），空数组表示"这一节真的没有任何
+> 依据"（异常）。照着写解析时别假设它一定在。
+>
 > **`chartSummary.dayMasterStrength.score` 只出现在 JSON 里，不进版面。**
 > 报告正文只印档位（如「身弱」），不印评分 —— 评分是推导的中间产物，
 > 读者要的是「为什么判你身弱」，不是一个 30.8（ADR-17a）。机器消费方
@@ -409,7 +419,7 @@ data: {"status":"succeeded","reportUrl":"/v1/readings/rd_9f2c7ab41d8e"}
 | 字段 | 说明 |
 | --- | --- |
 | `summary` | 本节一句话总断，渲染在正文最前 |
-| `evidence` | **由 Python 生成**，不是模型产出。它是校验链路与机器消费方（追溯、报表）用的，**默认不进版面** —— 报告正文只讲道理，不列技术数据（ADR-17b）|
+| `evidence` | **由 Python 生成**，不是模型产出。它是校验链路与机器消费方（追溯、报表）用的，**默认既不进版面、也不进响应** —— 正文只讲道理、不列技术数据（ADR-17b）。要它得显式 `options.includeEvidence: true`；缺省时这个键**整个不出现**，不是空数组 |
 | `evidence[].basis` | 逐条依据链，含 `holds`（是否成立）。`verdicts[].basedOn` 的合法取值全部来自这里 |
 | `verdicts` | **由模型生成**，报告的最小单位：每条 = 一条断语 + 它的理由。理由必须通过 `basedOn` 指向合法的事实 ID |
 | `verdicts[].index` | 本节内的序号，从 1 开始。前端做折叠/锚点时用它，不要用数组下标 —— 下标会因为过滤而错位 |
@@ -506,7 +516,7 @@ data: {"status":"succeeded","reportUrl":"/v1/readings/rd_9f2c7ab41d8e"}
   },
   "promptVersion": "2.2.0",
   "conventionVersion": "1.0.0",
-  "sectionSchemaVersion": "2.2.0"
+  "sectionSchemaVersion": "2.3.0"
 }
 ```
 
@@ -598,6 +608,11 @@ ADR-19 / ADR-20 之后有三套章节集，写死的清单会随默认集变化�
 | --- | --- | --- | --- |
 | `format` | `markdown` / `html` / `json` | `markdown` | 导出格式 |
 | `redact` | `true` / `false` | `true` | 是否隐去精确出生时间与地点（**默认脱敏**） |
+| `includeEvidence` | `true` / `false` | `true` | 仅对 `format=json` 有意义：是否包含依据。**默认包含** —— 与 `POST` 的默认相反，理由见下 |
+
+`includeEvidence` 在这里默认 `true`，是刻意的：导出是取证动作，每次都得有人
+主动调，缺一样东西就要整单重跑（几万 token）；而 `POST` 是常规 UI 流量，前端
+连依据都不看。两处默认不同不是疏漏，是同一种信号在两种场景下的正确取值。
 
 `markdown` 与 `html` 都由 `interfaces/render.py` 现场渲染，脱敏共用
 `ReadingReport.redacted()`（不各维护一份字段清单）。HTML 版是**单文件自包含**
@@ -653,6 +668,11 @@ ADR-19 / ADR-20 之后有三套章节集，写死的清单会随默认集变化�
 >
 > `json` 导出则**包含**全部依据（`evidence`）与断语锚点（`verdicts[].basedOn`），
 > 供机器核对与审计；这两样东西「不进版面」不等于「不存在」。
+>
+> 导出的默认与提交端**刻意相反**：导出是有明确目的的取证动作，默认给全
+> （少一样东西就得整单重跑，代价是几万 token），要瘦身显式传
+> `?includeEvidence=false`；提交是常规 UI 流量，默认不给。
+> 把两处对齐成一样，只会让审计方以为导出坏了。
 
 ---
 

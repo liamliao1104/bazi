@@ -178,6 +178,11 @@ class TaskRecord:
     # 是因为脱敏必须是**整条生命周期**的属性：提交时说脱敏，
     # 之后每次查询、导出都得脱敏，否则用户一刷新就看到了原始出生信息。
     redacted: bool = False
+    # 提交时是否要求带依据（`sections[].evidence`）。与 `redacted` 同一个道理：
+    # 报告在生成时就构建好、存进这条记录，`POST` 的缓存命中响应与
+    # `GET /v1/readings/{taskId}` 轮询**取自同一条记录** —— 开关不落在记录上，
+    # 就会出现"首次响应 19 KB、轮询响应 78 KB"的错位，而调用方看不出原因。
+    include_evidence: bool = False
 
     @property
     def percent(self) -> int:
@@ -201,6 +206,9 @@ class TaskRecord:
             "expiresAt": self.expires_at.isoformat(),
             "cached": self.cached,
             "redacted": self.redacted,
+            # 回显生效值。前端"体积没降下来"时，第一件要确认的就是这个开关
+            # 到底有没有被服务端收到 —— 让它能自查，比让它来问人要快得多。
+            "includeEvidence": self.include_evidence,
         }
         if self.started_at is not None:
             payload["startedAt"] = self.started_at.isoformat()
@@ -212,7 +220,9 @@ class TaskRecord:
             payload["error"] = dict(self.error)
         if include_report and self.report is not None:
             payload["report"] = (
-                self.report.to_dict_redacted() if self.redacted else self.report.to_dict()
+                self.report.to_dict_redacted(include_evidence=self.include_evidence)
+                if self.redacted
+                else self.report.to_dict(include_evidence=self.include_evidence)
             )
         return payload
 

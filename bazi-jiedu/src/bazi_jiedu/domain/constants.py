@@ -484,4 +484,11 @@ CONVENTION_VERSION: Final[str] = "1.0.0"
 # 2.2.0 同理，而且更隐蔽：`analytical` 与 `life` 的章节**一个都没变**，
 # 变的是系统提示词。缓存键里不含提示词内容，只含这个版本号 ——
 # 不升，改版前的报告会被原样发回来，看起来"改版根本没生效"。
-SECTION_SCHEMA_VERSION: Final[str] = "2.2.0"
+#
+# 2.3.0：单节的 `evidence` 由「恒返回」改为**默认可缺省**（`options.includeEvidence`
+# 控制，默认 false）。依据由 Python 推导，占整份报告体积约 57%~70%，而消费它的
+# 只有校验链路与机器消费方；版面与小程序的读者看不到也不需要它。
+# 升这一版不是"加了个可选参数"那么轻 —— 改的是**字段在不在**，不是字段里写了
+# 什么：解析方从此必须能处理 `evidence` 缺失，按旧假设写的代码会在取
+# `section["evidence"]` 时崩掉。所以必须升，让形态变化有个明确的信号。
+SECTION_SCHEMA_VERSION: Final[str] = "2.3.0"

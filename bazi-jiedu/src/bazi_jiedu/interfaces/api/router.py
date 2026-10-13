@@ -211,7 +211,7 @@ ENDPOINTS: Final[tuple[EndpointSpec, ...]] = (
     EndpointSpec(
         "GET",
         f"{_PREFIX}/readings/{{taskId}}/export",
-        "导出报告（format=markdown|html|json，redact 默认 true）",
+        "导出报告（format=markdown|html|json；redact 与 includeEvidence 默认均为 true）",
         "exportReading",
         path_params=("taskId",),
     ),
@@ -546,6 +546,13 @@ def _delete_reading(task_id: str, service: ReadingService) -> Response:
 def _export(request: Request, task_id: str, service: ReadingService) -> Response:
     fmt = (request.query.get("format") or "markdown").strip().lower()
     redact = _query_bool(request.query.get("redact"), default=True)
+    # 导出是**机器核对与审计**的路径，契约 §9 明确承诺过 json 导出含全部依据
+    # 与断语锚点，所以这里默认 `true` —— 与提交时的默认恰好相反。
+    #
+    # 两处默认"不统一"是刻意的：提交是常规 UI 流量（越省越好，前端根本不看
+    # 依据），导出是有明确目的的取证动作（每次都要有人去点，少一样东西就得
+    # 重跑一次，代价是几万 token）。把默认对齐成"都不带"会让人以为导出坏了。
+    include_evidence = _query_bool(request.query.get("includeEvidence"), default=True)
 
     if fmt not in ("markdown", "html", "json"):
         raise InvalidOptionError(
@@ -575,7 +582,11 @@ def _export(request: Request, task_id: str, service: ReadingService) -> Response
 
     stem = f"bazi-reading-{report.report_id}"
     if fmt == "json":
-        payload = report.to_dict_redacted() if redact else report.to_dict()
+        payload = (
+            report.to_dict_redacted(include_evidence=include_evidence)
+            if redact
+            else report.to_dict(include_evidence=include_evidence)
+        )
         return Response(
             200,
             payload,
