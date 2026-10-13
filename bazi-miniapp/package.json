@@ -14,6 +14,7 @@
     "dev:h5": "taro build --type h5 --watch",
     "build:h5": "taro build --type h5",
     "typecheck": "tsc --noEmit",
+    "test:jiedu": "node scripts/jiedu-selftest/run.mjs",
     "deploy:zip": "bash ../bazi-api/deploy/cloudrun/prepare-zip.sh"
   },
   "browserslist": [

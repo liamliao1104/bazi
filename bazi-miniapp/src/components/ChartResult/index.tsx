@@ -266,11 +266,19 @@ function AnnualLucks({ chart }: Props) {
   const { annualLucks } = chart
   if (annualLucks.length === 0) return null
 
+  // 年份区间从数据本身算出，不写死 —— 窗口由后端决定（近期流年窗口，
+  // 见 bazi-api domain/calculators/luck_cycle.py），写死会出现
+  // 「注释与数据不一致」这种没人会发现的问题
+  const first = annualLucks[0].year
+  const last = annualLucks[annualLucks.length - 1].year
+
   return (
     <View className='card'>
       <View className='card-head'>
         <Text className='card-title'>流年</Text>
-        <Text className='card-note'>以立春为界换年</Text>
+        <Text className='card-note'>
+          {first}–{last} 年 · 以立春为界换年
+        </Text>
       </View>
       <ScrollView scrollX enhanced showScrollbar={false} className='luck-scroll'>
         <View className='luck-track'>

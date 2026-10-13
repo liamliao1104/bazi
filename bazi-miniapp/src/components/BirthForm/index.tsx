@@ -267,6 +267,9 @@ export default function BirthForm({ loading, error, backend, onSubmit }: Props) 
       return
     }
 
+    // 流年窗口不必再显式传：排盘后端默认取「近期流年窗口」（当前年前后共 6 个）。
+    // 窗口常量只在后端定义一处（bazi-api domain/calculators/luck_cycle.py）。
+
     let payload: CastRequest
     if (calendar === 'lunar') {
       if (!selectedMonth) {

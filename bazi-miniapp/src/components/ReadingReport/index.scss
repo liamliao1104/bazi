@@ -1,0 +1,230 @@
+/* 解读报告样式 —— 沿用排盘结果的深墨 + 鎏金基调，单列卡片流 */
+
+/* ===== 报告头 ===== */
+.reading-head-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reading-head-ganzhi {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 44px;
+  letter-spacing: 4px;
+  color: var(--gold-light);
+}
+
+.reading-head-line {
+  font-size: 24px;
+  color: var(--muted);
+}
+
+.reading-missing {
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+/* ===== 章节 ===== */
+.reading-section {
+  gap: 20px;
+}
+
+.reading-section-flag {
+  font-size: 22px;
+  line-height: 1.6;
+  color: var(--earth);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(185, 150, 103, 0.12);
+}
+
+.reading-summary {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  line-height: 1.8;
+  color: var(--cream);
+}
+
+/* ===== 断语 ===== */
+.reading-verdicts {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.reading-verdict {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reading-verdict-head {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.reading-verdict-index {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  border-radius: 8px;
+  background: rgba(201, 164, 92, 0.16);
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.reading-verdict-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 27px;
+  line-height: 1.75;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.reading-because {
+  font-size: 25px;
+  line-height: 1.85;
+  color: var(--muted);
+  padding-left: 48px;
+}
+
+/* 反证：与理由分块显示，视觉上弱于理由 */
+.reading-counter {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 48px;
+  padding: 14px 18px;
+  border-left: 2px solid var(--ghost-border);
+  border-radius: 0 10px 10px 0;
+  background: rgba(74, 64, 48, 0.14);
+}
+
+.reading-counter-label {
+  flex-shrink: 0;
+  font-size: 20px;
+  line-height: 1.8;
+  color: var(--gold-deep);
+}
+
+.reading-counter-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 23px;
+  line-height: 1.8;
+  color: var(--faint);
+}
+
+/* ===== 收尾 ===== */
+.reading-conclusion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 20px;
+  border-top: 1px solid var(--divider-dark);
+}
+
+.reading-conclusion-label {
+  font-size: 20px;
+  color: var(--gold-deep);
+}
+
+.reading-conclusion-text {
+  font-size: 25px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+/* ===== 章节告警 ===== */
+.reading-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reading-warning-item {
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+/* ===== 术语表（可折叠） ===== */
+.reading-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider-dark);
+}
+
+.reading-terms-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reading-terms-head-hover {
+  opacity: 0.75;
+}
+
+.reading-terms-title {
+  font-size: 23px;
+  color: var(--muted);
+}
+
+.reading-terms-toggle {
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.reading-terms-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reading-term {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reading-term-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  color: var(--gold-light);
+}
+
+.reading-term-explain {
+  font-size: 23px;
+  line-height: 1.75;
+  color: var(--faint);
+}
+
+/* ===== 免责声明 ===== */
+.reading-disclaimer {
+  gap: 14px;
+}
+
+.reading-disclaimer-text {
+  font-size: 22px;
+  line-height: 1.85;
+  color: var(--faint);
+}
+
+.reading-disclaimer-note {
+  font-size: 20px;
+  color: var(--faint);
+  opacity: 0.85;
+}

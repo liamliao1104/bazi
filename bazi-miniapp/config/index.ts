@@ -12,8 +12,15 @@ import prodConfig from './prod'
  *     见 src/config/env.ts —— 代码里读 `process.env.TARO_APP_*`。
  *     想换后端地址时，只需在命令前带环境变量，例如：
  *       TARO_APP_TRANSPORT=cloud TARO_APP_CLOUD_ENV=xxx npm run build:weapp
+ *  3. 本项目要连**两个**后端：排盘（bazi-api）与解读（bazi-jiedu）。
+ *     两者是独立部署单元，各自有 http 地址与 cloud 服务名，四组变量见下。
  */
 export default defineConfig<'webpack5'>(async (merge, { command: _command, mode: _mode }) => {
+  // dev 构建（taro build --watch，即 npm run dev:weapp）与生产构建的默认通道不同：
+  //   开发 -> http  直连本机后端，开箱即可联调
+  //   生产 -> cloud 直连线上云托管服务
+  const isDev = process.env.NODE_ENV === 'development'
+
   const baseConfig = {
     projectName: 'bazi-miniapp',
     date: '2026-10-09',
@@ -28,8 +35,11 @@ export default defineConfig<'webpack5'>(async (merge, { command: _command, mode:
     plugins: [],
     defineConstants: {
       // 传输方式：http = Taro.request 直连后端；cloud = 微信云托管 callContainer
-      // 默认 cloud：普通构建即连线上云托管服务；本机联调时加 TARO_APP_TRANSPORT=http 覆盖
-      'process.env.TARO_APP_TRANSPORT': JSON.stringify(process.env.TARO_APP_TRANSPORT || 'cloud'),
+      // 默认值按构建模式区分：dev -> http（本机联调），build -> cloud（线上云托管）。
+      // 想反过来用（例如开发时直连线上），显式带 TARO_APP_TRANSPORT=cloud|http 覆盖。
+      'process.env.TARO_APP_TRANSPORT': JSON.stringify(
+        process.env.TARO_APP_TRANSPORT || (isDev ? 'http' : 'cloud'),
+      ),
       // 后端地址（TRANSPORT=http 时生效）。默认指向本机排盘服务。
       'process.env.TARO_APP_API_BASE': JSON.stringify(
         process.env.TARO_APP_API_BASE || 'http://127.0.0.1:8000',
@@ -40,6 +50,16 @@ export default defineConfig<'webpack5'>(async (merge, { command: _command, mode:
       ),
       'process.env.TARO_APP_CLOUD_SERVICE': JSON.stringify(
         process.env.TARO_APP_CLOUD_SERVICE || 'bazi-api',
+      ),
+      // 解读服务（bazi-jiedu）——与排盘服务是两个独立部署单元，故需第二套地址/服务名。
+      //   http  模式：TARO_APP_JIEDU_BASE    默认本机 8001
+      //   cloud 模式：TARO_APP_JIEDU_SERVICE 默认云托管服务名 bazi-jiedu
+      // 注意 TARO_APP_JIEDU_BASE 与 TARO_APP_API_BASE 不是同一个东西，别互相覆盖。
+      'process.env.TARO_APP_JIEDU_BASE': JSON.stringify(
+        process.env.TARO_APP_JIEDU_BASE || 'http://127.0.0.1:8001',
+      ),
+      'process.env.TARO_APP_JIEDU_SERVICE': JSON.stringify(
+        process.env.TARO_APP_JIEDU_SERVICE || 'bazi-jiedu',
       ),
     },
     copy: {

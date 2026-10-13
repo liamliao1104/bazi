@@ -12,6 +12,7 @@ import type { ChartResponse } from '../../api/types'
 import BirthForm, { type BirthFormSubmit } from '../../components/BirthForm'
 import ChartResult from '../../components/ChartResult'
 import AppFooter from '../../components/AppFooter'
+import { putChart } from '../../lib/readingSession'
 import './index.scss'
 
 const PLACEHOLDER_PILLARS = ['年柱', '月柱', '日柱', '时柱']
@@ -58,6 +59,20 @@ export default function Paipan() {
     }
   }
 
+  /**
+   * 带命盘去解读页。
+   *
+   * 命盘 JSON 体积太大，不能走页面参数（会被长度限制截断），
+   * 因此写入模块级缓存由解读页读取，见 lib/readingSession.ts。
+   */
+  const handleReading = () => {
+    if (!chart) return
+    putChart(chart, name)
+    Taro.navigateTo({ url: '/pages/reading/index' }).catch(() => {
+      Taro.showToast({ title: '打开解读页失败，请重试', icon: 'none' })
+    })
+  }
+
   return (
     <View className='page paipan'>
       {/* 标题区 */}
@@ -86,6 +101,25 @@ export default function Paipan() {
                 {chart.profile.lunar ? ` · ${chart.profile.lunar.text}` : ''}
               </Text>
             </View>
+
+            {/* 解读入口：排盘完成后才出现，命盘已就绪才能解读 */}
+            <View className='card reading-entry'>
+              <View className='card-head'>
+                <Text className='card-subtitle'>命理解读</Text>
+                <Text className='card-note'>约需 1～2 分钟</Text>
+              </View>
+              <Text className='result-text'>
+                依据这张命盘逐条给出「断语 + 理由」，每条都能回溯到命盘事实。
+              </Text>
+              <View
+                className='btn-pill btn-primary btn-block'
+                hoverClass='btn-hover'
+                onClick={handleReading}
+              >
+                <Text>生成解读报告</Text>
+              </View>
+            </View>
+
             <ChartResult chart={chart} />
           </>
         ) : (

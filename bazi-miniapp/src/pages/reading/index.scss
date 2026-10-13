@@ -1,0 +1,95 @@
+/* 解读页样式：标题区 + 操作卡 + 进度 + 错误 + 报告（报告样式见 ReadingReport） */
+
+.reading {
+  padding-bottom: 0;
+}
+
+.reading-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 56px 32px 40px;
+}
+
+.reading-eyebrow {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.reading-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 52px;
+  color: var(--cream);
+}
+
+.reading-sub {
+  font-size: 24px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* 命盘摘要里的八字 */
+.reading-chart-ganzhi {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 4px;
+  color: var(--gold-light);
+}
+
+/* ===== 进度 ===== */
+.reading-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reading-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--divider-dark);
+  overflow: hidden;
+}
+
+.reading-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.reading-progress-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reading-progress-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 23px;
+  color: var(--muted);
+}
+
+.reading-progress-count {
+  flex-shrink: 0;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.reading-progress-hint {
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--faint);
+}
+
+/* ===== 空态 / 错误态 ===== */
+.reading-empty,
+.reading-error {
+  gap: 20px;
+  margin-top: 40px;
+}

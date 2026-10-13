@@ -15,6 +15,14 @@ bazi-api/deploy/cloudrun/
 
 ## 方式一：控制台上传代码包（最快）
 
+**前置：开通云托管。** 云托管**仅支持「按量付费」的环境**开通：
+
+- 环境付费模式已是按量付费 → 默认已拥有云托管功能；
+- 若是预付费（包年包月）→ 需在「设置 → 支持按量付费 → 切换」改为按量付费，或新建一个按量付费环境。
+
+入口两处：微信开发者工具「更多 → 云托管」（开通需用 Nightly 版工具），或公众平台「设置 → 拓展功能」。
+需云开发管理员或小程序管理员权限。新开通有试用额度，之后按量计费（有免费额度日历，按 CPU/内存/构建时长计）。
+
 1. 本地打包（生成 `deploy/package/bazi-api.zip`）：
 
    ```bash
@@ -23,11 +31,18 @@ bazi-api/deploy/cloudrun/
    ```
 
    > 无需参数——脚本从自身位置反推仓库根目录，后端的唯一源就是本仓库。
+   > 脚本可重复执行，会直接覆盖旧包。包体约 130 KB，云托管「本地上传」上限为 **2 MiB**，余量充足。
 
-2. 打开微信公众平台 → 「云托管」→ 创建环境（首次需开通，有免费额度）；
-3. 在环境内新建服务，名称建议 `bazi-api`；
-4. 服务详情 → 「版本与发布」→「上传代码包」，选择上一步的 zip，配置沿用 `container.config.json`；
-5. 发布完成后，在服务设置里确认监听端口为 **8080**。
+2. 「更多 → 云托管」进入云托管内容页 → **新建服务**，服务名填 `bazi-api`
+   （必须与 `bazi-miniapp/src/config/env.ts` 的 `CLOUD_SERVICE` 一致，否则 callContainer 会找不到服务）；
+3. 进入该服务 → **新建版本** → 选「本地上传」，上传上一步的 `bazi-api.zip`
+   （zip 根目录必须直接含 `Dockerfile`，否则会提示 Dockerfile 不合法）；
+4. 流量配置选 **「开启 100% 流量」**（选「稍后配置」则新版本不接流量，请求会打到旧版本或 404）；
+5. 在该版本右侧点「详情」→ **构建日志**确认构建成功（失败可就地点「重新构建」）；
+6. 确认监听端口为 **8080**（`container.config.json` 的 `listenPort`，容器内由 `PORT` 环境变量传入）。
+
+> **只给小程序调用时，建议在该服务设置里关闭「公网访问」。** 小程序走 `callContainer` 是内网调用，
+> 不消耗公网流量、且只有授权的小程序/公众号能访问；开着公网反而多一份暴露面和流量费。
 
 ## 方式二：开发者工具云托管面板部署
 
@@ -46,9 +61,15 @@ docker run -p 8080:8080 -e PORT=8080 bazi-api
 
 **A. callContainer（推荐，免域名免备案）**
 
+前置条件：调试基础库 **≥ 2.13.1**（开发者工具 → 详情 → 本地设置 可查看），
+且小程序与目标云开发环境**同主体并已关联**（callContainer 默认不支持跨环境）。
+
 环境 ID 与服务名已作为默认值写进 `bazi-miniapp/config/index.ts` 与
 `src/config/env.ts`（当前：环境 `cloud1-d4gz3iv6k75fdd04c`、服务 `bazi-api`），
-因此**普通构建即为云托管通道**：
+因此**生产构建（`npm run build:weapp`）默认即为云托管通道**：
+
+> 这里的「环境 ID」就是**云开发环境 ID**（云托管服务部署在某个云开发环境之下，共用同一套环境 ID）。
+> 若开通云托管时换了环境，需同步改 `src/config/env.ts` 的 `CLOUD_ENV` 默认值，或构建时传 `TARO_APP_CLOUD_ENV`。
 
 ```bash
 cd bazi-miniapp && npm run build:weapp
@@ -75,7 +96,7 @@ TARO_APP_TRANSPORT=http TARO_APP_API_BASE=https://你的域名 npm run build:wea
 ```
 
 > 本机联调：跑 `cd bazi-web && ./dev.sh`（或独立起后端 `cd bazi-api && python3 -m bazi serve --port 8000`），
-> 然后 `TARO_APP_TRANSPORT=http npm run build:weapp` 切回直连 `127.0.0.1:8000`，
+> 然后 `npm run dev:weapp`（**dev 构建默认连本机** `127.0.0.1:8000`），
 > 并在开发者工具详情里勾选「不校验合法域名」。
 
 ## 日常迭代：改完代码怎么更新？
@@ -104,8 +125,9 @@ cd bazi-api && bash deploy/cloudrun/prepare-zip.sh
 
 ```bash
 cd bazi-miniapp
-npm run dev:weapp      # 开发调试：挂 watch，改完自动重编
-npm run build:weapp    # 提审/发布：产出压缩后的生产包
+npm run dev:weapp                            # 开发调试：挂 watch，默认连本机后端
+TARO_APP_TRANSPORT=cloud npm run dev:weapp   # 开发时想看线上云托管
+npm run build:weapp                          # 提审/发布：云托管通道的生产包
 ```
 
 发布路径：微信开发者工具 → 「上传」→ 公众平台「版本管理」→ 提交审核 → 审核通过后「发布」。

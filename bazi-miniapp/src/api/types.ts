@@ -38,7 +38,17 @@ interface CastRequestBase {
   options?: CastOptions
   /** 排多少步大运，默认 10 */
   luckCycleCount?: number
-  /** 排多少个流年，默认 10 */
+  /**
+   * 流年起始年份。
+   *
+   * **可以省略**：省略时后端取「近期流年窗口」（当前年前后共 6 个），
+   * 这正是界面与解读要讲的那一段。窗口常量只在后端定义一处
+   * （bazi-api `domain/calculators/luck_cycle.py`），前端不再各存一份，
+   * 因此不会出现「漏改一处、流年章节静默变空、接口仍返回 200」的故障。
+   * 排盘响应的 `/v1/meta → annualWindow` 会公布当前窗口口径。
+   */
+  annualLuckStartYear?: number
+  /** 排多少个流年。省略时与 annualLuckStartYear 一起取后端的近期窗口默认值 */
   annualLuckSpan?: number
 }
 
@@ -367,6 +377,8 @@ export interface ApiErrorBody {
     code?: string
     message?: string
     detail?: unknown
+    /** 服务端是否声明可重试（两个后端都会给）。用作自动重试的判据 */
+    retryable?: boolean
   }
 }
 

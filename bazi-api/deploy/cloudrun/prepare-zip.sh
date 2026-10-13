@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 打一个可直接在微信云托管控制台「上传代码包」的 zip。
+# 打一个可直接在微信云托管控制台「新建版本 → 本地上传」的 zip。
 #
 # 用法：bash deploy/cloudrun/prepare-zip.sh
 #
@@ -9,6 +9,8 @@
 # 产物：
 #   deploy/package/pkg/          Dockerfile + container.config.json + src/
 #   deploy/package/bazi-api.zip  上传给云托管控制台的代码包
+#
+# 注意：云托管「本地上传」要求代码包 ≤ 2 MiB（当前约 130 KB，余量充足）。
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -20,19 +22,28 @@ if [ ! -d "$API_ROOT/src/bazi" ]; then
   exit 1
 fi
 
-rm -rf "$OUT"
-mkdir -p "$OUT/pkg"
+# 在临时目录里组装，最后再覆盖到 deploy/package。
+# 好处：脚本可重复执行，且不需要先删除已有产物。
+STAGE="$(mktemp -d "${TMPDIR:-/tmp}/bazi-pkg.XXXXXX")"
+trap 'rm -rf "$STAGE"' EXIT
 
-# 拷贝后端源码（实体拷贝，供打包上传；不进入版本控制）
-cp -R "$API_ROOT/src" "$OUT/pkg/src"
+mkdir -p "$STAGE/pkg"
+cp -R "$API_ROOT/src" "$STAGE/pkg/src"
 
 # 清理拷贝产物中的缓存与构建残留
-find "$OUT/pkg" -type d \( -name '__pycache__' -o -name '.pytest_cache' \
+find "$STAGE/pkg" -type d \( -name '__pycache__' -o -name '.pytest_cache' \
     -o -name '.ruff_cache' -o -name '.mypy_cache' -o -name '.venv' \
     -o -name '*.egg-info' \) -exec rm -rf {} + 2>/dev/null || true
 
 # 部署物料
-cp "$HERE/Dockerfile" "$HERE/container.config.json" "$OUT/pkg/"
+cp "$HERE/Dockerfile" "$HERE/container.config.json" "$STAGE/pkg/"
 
-( cd "$OUT/pkg" && zip -qr ../bazi-api.zip . )
-echo "已生成: $OUT/bazi-api.zip"
+( cd "$STAGE/pkg" && zip -qr "$STAGE/bazi-api.zip" . )
+
+# 落盘：zip 直接覆盖；pkg/ 供开发者工具「云托管」面板选目录用
+mkdir -p "$OUT/pkg"
+cp -f "$STAGE/bazi-api.zip" "$OUT/bazi-api.zip"
+cp -R "$STAGE/pkg/." "$OUT/pkg/"
+
+echo "已生成: $OUT/bazi-api.zip  ($(du -h "$OUT/bazi-api.zip" | cut -f1), 云托管上限 2 MiB)"
+echo "同步更新: $OUT/pkg/  (开发者工具云托管面板可直接选此目录)"
