@@ -1111,13 +1111,13 @@ class TestEmptyFactIsNotUsable(unittest.TestCase):
     """
 
     BIRTH_YEAR = 1990  # 与 fixture 的出生年一致
-    LEGACY_SPAN = 10  # `bazi-api` 的默认流年跨度
+    LEGACY_SPAN = 10  # 旧版 `bazi-api` 的默认流年跨度（现在默认是近期窗口）
 
     def _legacy_chart(self) -> dict[str, Any]:
-        """把流年改回"排盘默认"的样子：自出生年起 10 个。
+        """把流年改回**旧版排盘默认**的样子：自出生年起 10 个。
 
-        这正是真实场景里最常见的一份输入 —— 打开 bazi-api 直接排一张盘，
-        不额外指定流年起始年，拿到的就是这个形状。
+        真实场景里仍会遇到这种输入 —— 老版本排出的盘、或调用方显式
+        指定了别的窗口。解读侧必须能识别并诚实降级，而不是假装有内容。
         """
         raw = copy.deepcopy(support.load_chart())
         template = raw["annualLucks"][0]

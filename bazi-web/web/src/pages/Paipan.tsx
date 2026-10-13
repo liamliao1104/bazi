@@ -243,6 +243,10 @@ export default function Paipan() {
       return
     }
 
+    // 流年窗口不必再显式传：排盘后端默认取「近期流年窗口」（当前年前后共 6 个）。
+    // 窗口常量只在后端定义一处（bazi-api domain/calculators/luck_cycle.py），
+    // 前端不再各存一份 ＝ 不会再有「漏改一处、流年章节静默变空」。
+
     let payload: CastRequest
     if (calendar === 'lunar') {
       if (!selectedMonth) {

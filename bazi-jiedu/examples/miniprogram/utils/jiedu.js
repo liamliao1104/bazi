@@ -11,11 +11,12 @@
  *    所以主接口是异步任务 + 轮询，不是"发一个长请求等结果"。
  *    轮询间隔用服务端返回的 `pollAfterMs`，不要自己写死 —— 服务端按篇幅档位调它。
  *
- * 3. **流年窗口必须显式传。**
- *    bazi-api 的 `annualLucks` 默认自**出生年**起排 10 个流年
- *    （1986 年生 → 只给 1986–1995）。不显式给窗口，"近期流年"那一节会拿到空数据，
- *    而报告不会报错，只会含糊其辞。这是本项目历史上真实发生过的缺陷。
- *    窗口定义与解读侧共用一份：看 JIEDU_ANNUAL_LOOKBACK / LOOKAHEAD。
+ * 3. **流年窗口不再需要客户端传。**
+ *    bazi-api 的 `annualLucks` 默认取「近期流年窗口」（当前年前后共 6 个）。
+ *    窗口常量只在排盘后端定义一处（`domain/calculators/luck_cycle.py`），
+ *    客户端不必自持一份，也就不会有「漏改一处、某一节静默变空」这种故障。
+ *    （历史教训：旧版默认自**出生年**起排 10 个流年，1986 年生只给 1986–1995，
+ *    "近期流年"那一节会拿到空数据，而报告不报错、只是含糊其辞。）
  *
  * 4. **出生时间与地点是 PII，`redacted: true` 是整条任务生命周期的属性。**
  *    提交时要求脱敏，之后每次查询与导出都会脱敏。别只在渲染时"假装"擦掉。
@@ -30,11 +31,6 @@
 const JIEDU_BASE_URL = 'https://api.example.com';
 // 排盘服务。走 BFF 时置为 null（见 docs/miniprogram.md 的两种架构）。
 const CHART_BASE_URL = 'https://chart.example.com';
-
-// 流年窗口：与解读侧 domain/inference/luck.py 的 annual_window() 保持一致。
-//   lookback=1, lookahead=4  →  [今年-1, 今年+4]  →  span=6
-const JIEDU_ANNUAL_LOOKBACK = 1;
-const JIEDU_ANNUAL_LOOKAHEAD = 4;
 
 const DEFAULT_TIMEOUT_MS = 30000;
 
@@ -97,11 +93,9 @@ function requireBaseUrl(baseUrl, what) {
  *
  * @param {{date:string, time:string, gender:'male'|'female', city?:string,
  *          longitude?:number, latitude?:number, calendar?:'solar'|'lunar'}} birth
- * @param {number} [nowYear] 传入便于测试；默认取当前年
  */
-function fetchChart(birth, nowYear) {
+function fetchChart(birth) {
   const base = requireBaseUrl(CHART_BASE_URL, '排盘服务');
-  const year = nowYear || new Date().getFullYear();
 
   const payload = {
     birthTime: `${birth.date} ${birth.time}`,
@@ -112,10 +106,6 @@ function fetchChart(birth, nowYear) {
   if (birth.city) payload.city = birth.city;
   if (birth.longitude !== undefined) payload.longitude = birth.longitude;
   if (birth.latitude !== undefined) payload.latitude = birth.latitude;
-
-  // —— 这一行是必须的，理由见文件头第 3 条 ——
-  payload.annualLuckStartYear = year - JIEDU_ANNUAL_LOOKBACK;
-  payload.annualLuckSpan = JIEDU_ANNUAL_LOOKBACK + JIEDU_ANNUAL_LOOKAHEAD + 1;
 
   return request({ url: `${base}/v1/charts`, method: 'POST', data: payload }).then((r) => r.body);
 }
@@ -279,8 +269,6 @@ function createReading(birth, opts) {
 module.exports = {
   JIEDU_BASE_URL,
   CHART_BASE_URL,
-  JIEDU_ANNUAL_LOOKBACK,
-  JIEDU_ANNUAL_LOOKAHEAD,
   fetchChart,
   searchCities,
   submitReading,

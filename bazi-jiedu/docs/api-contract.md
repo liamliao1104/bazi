@@ -70,16 +70,16 @@
 | `extras.*` | 对应扩展分析缺失（空亡、神煞等） |
 | `profile.lunar` | 农历信息不展示 |
 
-> **流年要排到哪一年，取决于解读，而不取决于排盘。**
-> `bazi-api` 的 `POST /v1/charts` 默认从**出生年**起排 10 个流年，
-> 而解读关心的是「现在前后几年」—— 两者通常没有交集，
-> 于是 `annualLucks` 会出现"字段在、数组空"的状态。
-> 取排盘时显式传 `annualLuckStartYear` 与 `annualLuckSpan` 即可覆盖默认窗口；
-> 具体取哪几年由 `domain/inference/luck.py::annual_window(now_year)` 定义
-> （当前：前 1 年、后 4 年）。CLI 的 `--chart-api` 便利路径就是这么做的。
+> **流年窗口由排盘方给默认值，解读不再要求调用方显式传。**
+> `bazi-api` 的 `POST /v1/charts` 默认即取「近期流年窗口」（当前年前 1 年、后 4 年，
+> 共 6 个），窗口常量只在 `bazi-api` 的 `domain/calculators/luck_cycle.py` 定义一处。
+> 显式传 `annualLuckStartYear` / `annualLuckSpan` 可覆盖默认窗口。
+> 解读侧取哪几年由 `domain/inference/luck.py::annual_window(now_year)` 定义
+> （当前：前 1 年、后 4 年）—— 它在这里的角色是**过滤边界**，不是对外要求。
 >
-> 解读侧**不会**替调用方猜窗口：拿到空数组时它如实说数据不足，
-> 并把这条事实写进 `meta.missingFacts`（形如 `流年列表（luck.annuals：无可用内容）`）。
+> 只有拿到**旧版排盘**产出的 chart（自出生年起 10 个）时才会出现"字段在、数组空"；
+> 此时解读侧如实说数据不足，并把这条事实写进 `meta.missingFacts`
+> （形如 `流年列表（luck.annuals：无可用内容）`），不会替调用方猜窗口。
 
 ### 2.3 忽略字段
 

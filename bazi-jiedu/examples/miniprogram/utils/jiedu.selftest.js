@@ -86,14 +86,12 @@ function reset(taskId) {
 const BIRTH = { date: '1986-11-04', time: '10:05', gender: 'male', city: '雅安' };
 
 (async () => {
-  const nowYear = new Date().getFullYear();
-
-  console.log('1) 排盘请求的流年窗口');
-  const chart = await jiedu.fetchChart(BIRTH, nowYear);
+  console.log('1) 排盘请求：流年窗口由后端默认给出，客户端不传');
+  const chart = await jiedu.fetchChart(BIRTH);
   const chartCall = calls.find((c) => c.url.endsWith('/v1/charts'));
   console.log('     payload:', JSON.stringify(chartCall.data));
-  check('带 annualLuckStartYear = 今年-1', chartCall.data.annualLuckStartYear === nowYear - 1, chartCall.data);
-  check('带 annualLuckSpan = 6', chartCall.data.annualLuckSpan === 6, chartCall.data);
+  check('不传 annualLuckStartYear', chartCall.data.annualLuckStartYear === undefined, chartCall.data);
+  check('不传 annualLuckSpan', chartCall.data.annualLuckSpan === undefined, chartCall.data);
   check('birthTime 拼装正确', chartCall.data.birthTime === '1986-11-04 10:05', chartCall.data);
   check('city 透传', chartCall.data.city === '雅安');
   check('排盘结果原样返回', !!chart && chart.summary.eightCharacters === '丙寅 戊戌 壬子 乙巳', chart);

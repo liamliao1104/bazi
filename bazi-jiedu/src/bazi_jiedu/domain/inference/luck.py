@@ -18,7 +18,9 @@ from .yong_shen import favorable_element_set
 
 __all__ = ["LuckRule", "ANNUAL_WINDOW_LOOKBACK", "ANNUAL_WINDOW_LOOKAHEAD", "annual_window"]
 
-# 当前年份前后各取几年流年，够用且不啰嗦
+# 当前年份前后各取几年流年，够用且不啰嗦。
+# 数值须与 bazi-api 的 RECENT_ANNUAL_LOOKBACK / RECENT_ANNUAL_LOOKAHEAD 一致；
+# 仓库根目录 `scripts/check.sh` 会比对两处并在不一致时报错。
 ANNUAL_WINDOW_LOOKBACK = 1
 ANNUAL_WINDOW_LOOKAHEAD = 4
 _UPCOMING_CYCLES = 3
@@ -27,16 +29,20 @@ _UPCOMING_CYCLES = 3
 def annual_window(now_year: int) -> tuple[int, int]:
     """解读需要的流年窗口（闭区间）。
 
-    这是本模块对外的**唯一窗口定义**，取排盘结果的调用方（CLI 的
-    `--chart-api` 路径）也来问它 —— 排盘时该排哪一段流年，
-    与解读时该取哪一段，本来就是同一件事。两边各写一次的话，
-    改窗口时必然有一处忘了改，而症状是"报告里又开始没有流年了"，
-    排查起来要横跨两个项目。
+    **为什么解读侧仍自持一份**：本服务是独立后端，消费的是任意来源的 chart
+    JSON，不能假设"排盘方一定排了近期窗口"——过滤边界必须自成一体
+    （见 AD-03：jiedu 与 bazi-api 完全解耦，不 import 对方）。
+
+    **但它已不再是必须人工同步的同步点**：bazi-api 的排盘接口现在**默认**
+    就取这一窗口（`domain/calculators/luck_cycle.py` 的 `RECENT_ANNUAL_*`），
+    Web 与小程序也已不再各写一份常量。即便两处数字将来不一致，
+    后果也只是本函数的过滤让概览少几年，不会再出现"章节凭空消失、
+    接口仍返回 200"那种最难发现的故障。
+    仓库根目录 `scripts/check.sh` 会比对两处常量，不一致即报错。
 
     为什么窗口锚在"当前年"而不是"出生年"：读者关心的是眼下与往后几年。
-    排盘结果默认自出生年起排 10 个流年，这套锚在出生年的默认值对
-    1990 年生的人只覆盖到 1999 年 —— 与解读窗口毫无交集，
-    `luck.annuals` 于是恒为空。所以取排盘结果时要把这个窗口显式传过去。
+    自出生年起排 10 个流年，对 1990 年生的人只覆盖到 1999 年，
+    与解读窗口毫无交集，`luck.annuals` 于是恒为空。
     """
     return now_year - ANNUAL_WINDOW_LOOKBACK, now_year + ANNUAL_WINDOW_LOOKAHEAD
 
@@ -229,8 +235,10 @@ class LuckRule:
                     if items
                     else (
                         f"排盘结果的流年序列未覆盖 {low}—{high} 年区间。"
-                        f"排盘默认自出生年起排 10 个流年，出生较早的命盘会因此取不到近期流年 —— "
-                        f"需要在排盘时指定流年起始年（bazi-api 的 `--annual-start`）后重新排盘。"
+                        f"新版排盘默认即取近期窗口，出现这种情况通常是该 chart 由"
+                        f"旧版排盘产出（自出生年起排 10 个）或显式指定了别的窗口 —— "
+                        f"请用当前版本的排盘接口重新排盘；确需显式指定时，"
+                        f"CLI 用 `--annual-start`、HTTP 用 annualLuckStartYear。"
                     )
                 ),
                 source="rule:luck.annuals",

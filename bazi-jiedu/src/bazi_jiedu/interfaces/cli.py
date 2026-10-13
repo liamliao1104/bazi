@@ -302,10 +302,9 @@ def _fetch_chart(
             "birthTime": time,
             "gender": gender,
             "city": city,
-            # 排盘默认自**出生年**起排 10 个流年，而解读要的是"眼下与往后几年"。
-            # 对出生较早的命盘这两个区间毫无交集 —— 报告里「近期流年概览」
-            # 会恒为"无可用内容"。这里把解读窗口显式传过去，
-            # 让便利路径产出的排盘结果与解读的实际需求对得上。
+            # 窗口显式传，只是为了让这条便利路径的两个数字都写在眼前；
+            # 排盘接口现在默认就取同样的近期窗口（RECENT_ANNUAL_*），
+            # 不传也对得上。两处常量由仓库根 scripts/check.sh 校验一致性。
             "annualLuckStartYear": first_year,
             "annualLuckSpan": last_year - first_year + 1,
         },
