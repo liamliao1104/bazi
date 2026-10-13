@@ -1,0 +1,235 @@
+/* ==========================================================================
+   全局主题 · 深墨 + 鎏金
+   —— 与 web 版（web/src/styles/global.css）同一套配色与字体气质，
+      仅按小程序移动端（750 设计稿）重新排版：单列卡片流。
+   ========================================================================== */
+
+page {
+  /* 配色 */
+  --ink: #16130e; /* 页面底色 · 深墨 */
+  --ink-deep: #12100b; /* 页脚底色 */
+  --card: #1f1a12; /* 卡片底色 */
+  --gold: #c9a45c; /* 鎏金主色 */
+  --gold-light: #e5c989; /* 亮金 · 天干 */
+  --gold-deep: #b08a4a; /* 眉标金 */
+  --cream: #f0e7d5; /* 米白文字 */
+  --muted: #a79c86; /* 次要文字 */
+  --faint: #6e6450; /* 弱化文字 */
+  --paper: #f5efe3; /* 宣纸色浅色段 */
+  --ink-text: #2b241a; /* 浅底标题 */
+  --muted-light: #7a6f5c; /* 浅底次要文字 */
+  --card-border: #e7dfce; /* 浅底卡片描边 */
+  --divider-dark: #3a3224; /* 深底分隔线 */
+  --divider-footer: #2a251b; /* 页脚分隔线 */
+  --ghost-border: #4a4030; /* 次按钮描边 */
+  /* 五行 */
+  --wood: #8fab74;
+  --water: #7fa3c4;
+  --fire: #cd7a64;
+  --earth: #b99667;
+  /* 字体：小程序无法加载网络字体，用系统衬线字体托住「典籍感」 */
+  --font-serif: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --font-sans: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 布局骨架 ===== */
+.page {
+  min-height: 100vh;
+  background: var(--ink);
+}
+
+.pad {
+  padding: 0 32px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ===== 品牌标识 ===== */
+.brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.seal {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 60px;
+  text-align: center;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 32px;
+  color: var(--cream);
+}
+
+/* ===== 通用卡片 ===== */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  border-radius: 24px;
+}
+
+.card-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--cream);
+}
+
+.card-subtitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--cream);
+}
+
+.card-note {
+  font-size: 22px;
+  color: var(--faint);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--divider-dark);
+}
+
+/* ===== 文本 ===== */
+.t-serif {
+  font-family: var(--font-serif);
+}
+.t-body {
+  font-size: 26px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.t-faint {
+  font-size: 22px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+.t-note {
+  font-size: 22px;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+/* ===== 按钮 ===== */
+.btn-pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  transition: opacity 0.2s;
+}
+
+.btn-primary {
+  padding: 26px 0;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.btn-ghost {
+  padding: 24px 0;
+  border: 1px solid var(--ghost-border);
+  color: var(--cream);
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-hover {
+  opacity: 0.82;
+}
+
+.btn-disabled {
+  opacity: 0.55;
+}
+
+/* ===== 页脚 ===== */
+.app-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 64px 32px 48px;
+  background: var(--ink-deep);
+}
+
+.footer-tagline {
+  font-size: 24px;
+  line-height: 1.8;
+  color: #8c8270;
+}
+
+.footer-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--divider-footer);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-bottom Text {
+  font-size: 22px;
+  color: var(--faint);
+}
+
+/* ===== 五行配色（文字与条形共用） ===== */
+.el-metal {
+  color: var(--gold-light);
+}
+.el-wood {
+  color: var(--wood);
+}
+.el-water {
+  color: var(--water);
+}
+.el-fire {
+  color: var(--fire);
+}
+.el-earth {
+  color: var(--earth);
+}

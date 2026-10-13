@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 工具缓存
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# 编辑器 / 系统
+.idea/
+.vscode/
+.DS_Store
+
+# 云托管打包产物（prepare-zip.sh 生成，随时可重建）
+deploy/package/

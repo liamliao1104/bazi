@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bazi-api"
+version = "0.1.0"
+description = "八字排盘引擎：纯标准库实现历法天文，分层架构，插件化分析器，多入口交付"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["bazi", "八字", "排盘", "命理", "astrology", "solar-terms", "lunar-calendar"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+# 核心运行时依赖：刻意保持为空。
+# 历法、天文、城市数据、HTTP 服务全部用标准库实现，确保可以被
+# Web 服务、Serverless 函数、微信小程序后端、WorkBuddy Skill 直接嵌入。
+dependencies = []
+
+[project.optional-dependencies]
+# 可选：生产级 HTTP 服务（自动 OpenAPI 文档、异步并发）
+server = ["fastapi>=0.100", "uvicorn>=0.23"]
+# 可选：开发期精度交叉验证（对比 JPL 行星历表）
+verify = ["skyfield>=1.45", "skyfield-data>=4.0"]
+dev = ["fastapi>=0.100", "uvicorn>=0.23", "httpx>=0.24"]
+
+[project.urls]
+Documentation = "https://github.com/example/bazi-api#readme"
+Source = "https://github.com/example/bazi-api"
+
+[project.scripts]
+bazi = "bazi.interfaces.cli:main"
+bazi-skill = "bazi.interfaces.skill:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bazi*"]
+
+[tool.setuptools.package-data]
+bazi = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "N", "ANN"]
+ignore = [
+    "ANN401",  # 插件体系与可选依赖适配层需要 Any
+]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["bazi"]
+mypy_path = "src"
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+# 可选依赖缺失时模块级名字为 None，静态检查放宽
+module = ["bazi.interfaces.api.fastapi_app"]
+disallow_untyped_defs = false

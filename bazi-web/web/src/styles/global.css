@@ -1,0 +1,703 @@
+:root {
+  --ink: #16130E;            /* 页面底色 · 深墨 */
+  --ink-deep: #12100B;       /* 页脚底色 */
+  --gold: #C9A45C;           /* 鎏金主色 */
+  --gold-light: #E5C989;     /* 亮金 · 天干 */
+  --cream: #F0E7D5;          /* 米白文字 */
+  --muted: #A79C86;          /* 深底次要文字 */
+  --faint: #6E6450;          /* 深底弱化文字 */
+  --paper: #F5EFE3;          /* 宣纸色浅色段 */
+  --ink-text: #2B241A;       /* 浅底标题 */
+  --muted-light: #7A6F5C;    /* 浅底次要文字 */
+  --card-border: #E7DFCE;    /* 浅底卡片描边 */
+  --gold-deep: #B08A4A;      /* 眉标金 */
+  --divider-dark: #3A3224;   /* 深底分隔线 */
+  --divider-footer: #2A251B; /* 页脚分隔线 */
+  --ghost-border: #4A4030;   /* 次按钮描边 */
+  --wood: #8FAB74;
+  --water: #7FA3C4;
+  --fire: #CD7A64;
+  --earth: #B99667;
+  --font-serif: "Noto Serif SC", "Songti SC", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { background: var(--ink); }
+
+/* ===== 等比缩放舞台 ===== */
+#stage-wrap { width: 100%; overflow: hidden; }
+#stage {
+  background: var(--ink);
+  transform-origin: top left;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ===== 页头导航 ===== */
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 80px;
+  background: var(--ink);
+}
+.logo-group { display: flex; align-items: center; gap: 12px; }
+.seal {
+  width: 38px; height: 38px;
+  border-radius: 6px;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 20px; color: var(--ink);
+}
+.brand-name {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 18px; color: var(--cream);
+}
+.nav-links { display: flex; align-items: center; gap: 36px; }
+.nav-links a,
+.nav-links button {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 14px; color: var(--muted);
+  text-decoration: none; transition: color .2s;
+}
+.nav-links a:hover,
+.nav-links button:hover { color: var(--cream); }
+.btn-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; border: none; cursor: pointer;
+  font-family: var(--font-sans); text-decoration: none;
+  transition: filter .2s, border-color .2s, color .2s;
+}
+.header-cta {
+  padding: 10px 24px;
+  background: var(--gold);
+  font-size: 14px; font-weight: 600; color: var(--ink);
+}
+.header-cta:hover { filter: brightness(1.08); }
+.btn-sm { padding: 10px 24px; font-size: 14px; font-weight: 500; }
+
+/* ===== 首屏 Hero（首页） ===== */
+.hero {
+  display: flex; flex-direction: column;
+  padding: 88px 120px 96px 120px;
+  background: linear-gradient(to bottom, #261F12 0%, #17130E 100%);
+}
+.hero-inner {
+  display: flex; flex-direction: row; align-items: center; gap: 72px;
+}
+.hero-copy { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.hero-badge {
+  align-self: flex-start;
+  display: inline-flex; align-items: center;
+  padding: 8px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 13px; color: var(--gold);
+}
+.hero-title {
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 60px; line-height: 76px; color: var(--cream);
+  white-space: pre-line;
+}
+.hero-sub {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 17px; line-height: 30px; color: var(--muted);
+}
+.cta-row { display: flex; align-items: center; gap: 16px; }
+.cta-primary {
+  padding: 16px 36px;
+  background: var(--gold);
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.cta-primary:hover { filter: brightness(1.08); }
+.cta-ghost {
+  padding: 16px 36px;
+  background: transparent;
+  border: 1px solid var(--ghost-border);
+  font-size: 16px; font-weight: 500; color: var(--cream);
+}
+.cta-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+.hero-trust {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; color: var(--faint);
+}
+
+/* ===== 四柱排盘卡片 ===== */
+.chart-card {
+  width: 460px; flex-shrink: 0;
+  display: flex; flex-direction: column; gap: 24px;
+  padding: 32px;
+  background: #1F1A12;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.4);
+}
+.chart-header { display: flex; align-items: center; justify-content: space-between; }
+.chart-title {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 18px; color: var(--cream);
+}
+.chart-note {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.pillars { display: flex; gap: 12px; }
+.pillar {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; padding: 16px 8px;
+  background: var(--ink);
+  border-radius: 10px;
+}
+.pillar.day { border: 1px solid var(--gold); }
+.pillar-label {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--muted);
+}
+.pillar.day .pillar-label { color: var(--gold-light); }
+.pillar-label-day {
+  font-weight: 500;
+  color: var(--gold-light) !important;
+}
+.pillar-gan, .pillar-zhi {
+  font-family: var(--font-serif); font-weight: 700; font-size: 40px;
+  line-height: 1.2;
+}
+.pillar-gan { color: var(--gold-light); }
+.pillar-zhi { color: var(--cream); }
+.pillar-five {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 12px;
+}
+.chart-divider { width: 100%; height: 1px; background: var(--divider-dark); }
+.elements { display: flex; justify-content: center; gap: 10px; }
+.element-tag {
+  display: inline-flex; align-items: center;
+  padding: 8px 14px;
+  background: var(--ink);
+  border: 1px solid var(--divider-dark);
+  border-radius: 999px;
+  font-family: var(--font-serif); font-weight: 600; font-size: 13px;
+}
+.el-metal { color: var(--gold-light); }
+.el-wood { color: var(--wood); }
+.el-water { color: var(--water); }
+.el-fire { color: var(--fire); }
+.el-earth { color: var(--earth); }
+
+/* ===== 排盘流程区（首页） ===== */
+.steps {
+  display: flex; flex-direction: column; gap: 56px;
+  padding: 96px 120px;
+  background: var(--paper);
+}
+.steps-head {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  text-align: center;
+}
+.steps-eyebrow {
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 14px; color: var(--gold-deep);
+}
+.steps-title {
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 40px; color: var(--ink-text);
+}
+.steps-sub {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 16px; color: var(--muted-light);
+}
+.step-cards { display: flex; gap: 24px; }
+.step-card {
+  flex: 1;
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 32px;
+  background: #FFFFFF;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+}
+.step-num {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 28px; color: var(--gold);
+}
+.step-title {
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 22px; color: var(--ink-text);
+}
+.step-desc {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 14px; line-height: 26px; color: var(--muted-light);
+}
+
+/* ===== 排盘页 ===== */
+.paipan-hero {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 56px 120px 48px 120px;
+}
+.paipan-eyebrow {
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 14px; color: var(--gold);
+}
+.paipan-title {
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 48px; color: var(--cream);
+}
+.paipan-sub {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 16px; line-height: 28px; color: var(--muted);
+}
+.paipan-main {
+  display: flex; flex-direction: column; gap: 32px;
+  padding: 0 120px 96px 120px;
+}
+
+/* 出生信息表单卡：上下结构下横向铺满 */
+.form-card {
+  width: 100%;
+  display: flex; flex-direction: column; gap: 24px;
+  padding: 32px 40px;
+  background: #1F1A12;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  border-radius: 16px;
+}
+/* 字段按 6 栅格铺开：上排「姓名 / 性别 / 出生地」，下排「出生日期 / 出生时辰」 */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 32px;
+}
+.form-grid .col-2 { grid-column: span 2; }
+.form-grid .col-3 { grid-column: span 3; }
+/* 提交按钮与说明同排，避免整宽金色按钮过于抢眼 */
+.form-actions { display: flex; align-items: center; gap: 20px; }
+.form-actions .submit-btn { width: auto; min-width: 220px; }
+.form-title-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.form-title {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 18px; color: var(--cream);
+}
+.form-req {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field-label {
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 13px; color: var(--muted);
+}
+.field-label-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.field-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--ink);
+  border: 1px solid var(--divider-dark);
+  border-radius: 10px;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 14px; color: var(--cream);
+  outline: none;
+  transition: border-color .2s;
+}
+.field-input::placeholder { color: var(--faint); }
+.field-input:focus { border-color: var(--gold); }
+.field-hint {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.seg-group { display: flex; gap: 8px; }
+.seg-item {
+  flex: 1;
+  padding: 12px 0;
+  background: transparent;
+  border: 1px solid var(--divider-dark);
+  border-radius: 10px;
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 14px; color: var(--muted);
+  cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.seg-item.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+.cal-toggle { display: flex; gap: 16px; }
+.cal-item {
+  background: none; border: none; cursor: pointer; padding: 0;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; color: var(--faint);
+  transition: color .2s;
+}
+.cal-item.active {
+  color: var(--gold);
+  font-weight: 500;
+}
+.submit-btn {
+  width: 100%;
+  padding: 16px 0;
+  background: var(--gold);
+  font-size: 16px; font-weight: 600; color: var(--ink);
+}
+.submit-btn:hover { filter: brightness(1.08); }
+.form-note {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+
+/* 结果区 */
+.result-col {
+  width: 100%;
+  display: flex; flex-direction: column; gap: 24px;
+}
+/* 上排：四柱命盘在左，真太阳时历法 / 五行 / 命局简评在右
+   align-items: stretch 让两栏等高，右栏 space-between 把末张卡压到底边，
+   从而使「命局简评」与「神煞·空亡」的下边线保持水平 */
+.result-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.result-side {
+  display: flex; flex-direction: column; gap: 24px;
+  justify-content: space-between;
+}
+/* 左卡随行高等高后，把多余高度均匀摊进各区块间距，避免底部堆积空白 */
+.result-top > .result-card { justify-content: space-between; }
+.result-card {
+  display: flex; flex-direction: column; gap: 20px;
+  padding: 32px;
+  background: #1F1A12;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  border-radius: 16px;
+}
+.result-head {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.result-title {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 18px; color: var(--cream);
+}
+.result-subtitle {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 15px; color: var(--cream);
+}
+.result-note {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.result-text {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 14px; line-height: 28px; color: var(--muted);
+}
+.el-rows { display: flex; flex-direction: column; gap: 20px; }
+.el-row {
+  display: flex; align-items: center; gap: 14px;
+}
+.el-label {
+  width: 20px;
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 14px;
+}
+.el-track {
+  flex: 1; height: 8px;
+  background: var(--ink);
+  border-radius: 999px;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+.el-bar { height: 8px; border-radius: 999px; }
+.el-value {
+  width: 24px; text-align: right;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; color: var(--faint);
+}
+
+/* ===== 页脚 ===== */
+.footer {
+  position: relative;
+  display: flex; flex-direction: column; gap: 56px;
+  padding: 80px 120px 40px 120px;
+  background: var(--ink-deep);
+  overflow: hidden;
+}
+.footer-deco {
+  position: absolute; left: 1020px; top: 40px;
+  font-family: "Ma Shan Zheng", var(--font-serif);
+  font-size: 260px; line-height: 1;
+  color: rgba(201, 164, 92, 0.08);
+  pointer-events: none;
+  width: 260px; height: 260px;
+}
+.footer-top {
+  position: relative;
+  display: flex; align-items: flex-start; justify-content: space-between;
+}
+.brand-col { width: 420px; display: flex; flex-direction: column; gap: 20px; }
+.footer-logo { display: flex; align-items: center; gap: 12px; }
+.footer-tagline {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 14px; line-height: 26px; color: #8C8270;
+}
+.link-cols { display: flex; gap: 96px; }
+.link-col { display: flex; flex-direction: column; gap: 16px; }
+.link-col-title {
+  font-family: var(--font-sans); font-weight: 600;
+  font-size: 15px; color: var(--cream);
+}
+.link-col a,
+.link-col button {
+  background: none; border: none; padding: 0; cursor: pointer;
+  text-align: left; width: fit-content;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 14px; color: #8C8270;
+  text-decoration: none; transition: color .2s;
+}
+.link-col a:hover,
+.link-col button:hover { color: var(--gold-light); }
+.footer-divider { position: relative; width: 100%; height: 1px; background: var(--divider-footer); }
+.footer-bottom {
+  position: relative;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-bottom span {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; color: var(--faint);
+}
+
+/* ======================================================================
+   排盘交互与结果展示（前后端整合后新增）
+   ====================================================================== */
+
+/* 原生日期 / 时间控件的图标需要暗色配色才可见 */
+input[type="date"], input[type="time"] { color-scheme: dark; }
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.75) sepia(0.4) saturate(3) hue-rotate(5deg);
+  cursor: pointer;
+}
+
+.field-warn {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; line-height: 20px; color: var(--fire);
+}
+.field-info {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; line-height: 20px; color: var(--gold);
+}
+.field-input:disabled { opacity: .5; cursor: not-allowed; }
+
+/* 农历日期选择：年 / 月 / 日三段，月份含闰月与时长为历法引擎给出 */
+.lunar-picker {
+  display: grid;
+  grid-template-columns: 118px 1fr 1fr;
+  gap: 8px;
+}
+.lunar-picker .field-input {
+  padding-left: 12px; padding-right: 8px;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--faint) 50%),
+    linear-gradient(135deg, var(--faint) 50%, transparent 50%);
+  background-position: right 14px center, right 9px center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+.lunar-picker .field-input:disabled { cursor: wait; }
+/* 原生下拉弹层不受父级样式影响，这里显式对齐深色底 */
+.field-input option {
+  background: #1F1A12;
+  color: var(--cream);
+}
+
+/* 出生地联想下拉 */
+.city-field { position: relative; }
+.city-dropdown {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+  z-index: 30;
+  max-height: 232px; overflow-y: auto;
+  padding: 6px;
+  background: #241E14;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, .65);
+}
+.city-option {
+  display: flex; align-items: center; gap: 10px;
+  width: 100%; padding: 10px 12px;
+  background: transparent; border: none; border-radius: 8px;
+  cursor: pointer; text-align: left;
+  font-family: var(--font-sans);
+  transition: background .15s;
+}
+.city-option:hover { background: rgba(201, 164, 92, .14); }
+.city-option-name {
+  font-weight: 500; font-size: 14px; color: var(--cream);
+}
+.city-option-region {
+  flex: 1;
+  font-size: 12px; color: var(--muted);
+}
+.city-option-coord {
+  font-size: 12px; color: var(--faint);
+}
+.city-empty {
+  display: block; padding: 10px 12px;
+  font-family: var(--font-sans); font-size: 13px; color: var(--faint);
+}
+
+/* 错误提示与后端连接状态 */
+.form-error {
+  padding: 12px 16px;
+  background: rgba(205, 122, 100, .12);
+  border: 1px solid rgba(205, 122, 100, .5);
+  border-radius: 10px;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; line-height: 22px; color: #E9A794;
+}
+.submit-btn:disabled { opacity: .6; cursor: progress; }
+.backend-status { font-weight: 500; }
+.backend-status.online { color: var(--wood); }
+.backend-status.offline { color: var(--fire); }
+
+/* 结果区容器 */
+.result-col-root {
+  width: 100%;
+  display: flex; flex-direction: column; gap: 24px;
+}
+.result-banner {
+  display: flex; align-items: baseline; gap: 14px;
+  padding: 0 4px;
+}
+.result-banner-name {
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 26px; color: var(--cream);
+}
+.result-banner-sub {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; color: var(--muted);
+}
+
+/* 未排盘时的占位卡 */
+.result-placeholder { gap: 24px; }
+.result-placeholder .pillar {
+  background: rgba(22, 19, 14, .6);
+  border: 1px dashed var(--divider-dark);
+}
+.pillar.placeholder .pillar-gan,
+.pillar.placeholder .pillar-zhi { color: var(--faint); font-size: 32px; }
+
+/* 四柱：4 列网格，与下方明细行严格对齐 */
+.pillars-4 {
+  display: grid;
+  grid-template-columns: 56px repeat(4, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.pillar-ten-god {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--muted);
+}
+
+/* 干支明细行 */
+.detail-rows { display: flex; flex-direction: column; gap: 14px; }
+.detail-row {
+  display: grid;
+  grid-template-columns: 56px repeat(4, 1fr);
+  gap: 12px; align-items: center;
+}
+.detail-name {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.detail-cell {
+  text-align: center;
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; line-height: 20px; color: var(--muted);
+}
+
+/* 五行条形：数值列加宽以容纳百分比 */
+.el-value { width: 46px; }
+
+/* 键值信息网格（真太阳时 / 历法） */
+.kv-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+}
+.kv-item { display: flex; flex-direction: column; gap: 4px; }
+.kv-key {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.kv-value {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 13px; color: var(--cream);
+}
+
+/* 大运 / 流年：整排铺满，不换行（每格等分宽度） */
+.luck-grid {
+  display: flex; gap: 10px;
+}
+.luck-item {
+  flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 6px;
+  background: var(--ink);
+  border: 1px solid var(--divider-dark);
+  border-radius: 10px;
+}
+.luck-ganzhi {
+  font-family: var(--font-serif); font-weight: 700;
+  font-size: 20px; white-space: nowrap; color: var(--gold-light);
+}
+.luck-ten-god {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; white-space: nowrap; color: var(--muted);
+}
+.luck-age, .luck-year {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 11px; white-space: nowrap; color: var(--faint);
+}
+.luck-year-top {
+  font-family: var(--font-sans); font-weight: 500;
+  font-size: 12px; white-space: nowrap; color: var(--muted);
+}
+
+/* 神煞列表 */
+.ss-list { display: flex; flex-direction: column; gap: 10px; }
+.ss-row {
+  display: grid; grid-template-columns: 96px 64px 1fr;
+  gap: 12px; align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--divider-dark);
+}
+.ss-row:last-child { border-bottom: none; padding-bottom: 0; }
+.ss-name {
+  font-family: var(--font-serif); font-weight: 600;
+  font-size: 14px; color: var(--gold-light);
+}
+.ss-cat {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; color: var(--faint);
+}
+.ss-hits {
+  font-family: var(--font-sans); font-weight: 400;
+  font-size: 12px; line-height: 20px; color: var(--muted);
+}
+
+/* 下拉滚动条（暗色） */
+.city-dropdown::-webkit-scrollbar { width: 8px; }
+.city-dropdown::-webkit-scrollbar-thumb {
+  background: var(--divider-dark); border-radius: 999px;
+}

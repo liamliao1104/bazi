@@ -1,0 +1,13 @@
+# 前端产物与依赖
+web/node_modules/
+web/dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# 系统
+.DS_Store

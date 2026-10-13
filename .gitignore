@@ -1,0 +1,5 @@
+# 根级共享 Python 环境（bootstrap.sh 生成）
+.venv/
+
+# 系统
+.DS_Store
