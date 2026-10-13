@@ -14,9 +14,29 @@
 # 两者唯一的耦合面是一份 chart JSON。装进同一个 .venv 只是为了让
 # Web 端一条命令就能同时拿到两者，不构成任何代码依赖。
 #
-#   ./bootstrap.sh
+#   ./bootstrap.sh            # 只装运行时（两个后端包）
+#   ./bootstrap.sh --dev      # 额外装自检工具链（pytest / ruff / mypy）
+#
+# 为什么要分两档：两个后端的核心都是**零第三方依赖**，跑起来并不需要测试工具；
+# 但「改动后自检基线」需要。分开装，则 `.venv` 既能当纯运行时环境，
+# 也能一键变成开发环境：装完 --dev 后跑 `./scripts/check.sh`。
 #
 set -euo pipefail
+
+DEV=0
+for arg in "$@"; do
+  case "$arg" in
+    --dev) DEV=1 ;;
+    -h|--help)
+      sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+      exit 0
+      ;;
+    *)
+      echo "错误：未知参数 $arg（可用：--dev）" >&2
+      exit 1
+      ;;
+  esac
+done
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 VENV="$ROOT/.venv"
@@ -48,6 +68,11 @@ echo "[bazi] 以可编辑模式安装 bazi-api（唯一排盘后端源）"
 echo "[bazi] 以可编辑模式安装 bazi-jiedu（解读后端）"
 "$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-jiedu"
 
+if [ "$DEV" -eq 1 ]; then
+  echo "[bazi] --dev：安装自检工具链（pytest / ruff / mypy，见 requirements-dev.txt）"
+  "$VENV/bin/python" -m pip install -q -r "$ROOT/requirements-dev.txt"
+fi
+
 echo "[bazi] 完成，校验安装结果："
 "$VENV/bin/python" - <<'PY'
 import bazi
@@ -64,6 +89,11 @@ print(f"  解读端点    {len(ENDPOINTS)} 条")
 PY
 
 echo
+if [ "$DEV" -eq 1 ]; then
+  echo "[bazi] 自检基线已就绪，一条命令跑完四个模块：./scripts/check.sh"
+else
+  echo "[bazi] 需要「改动后自检基线」时：./bootstrap.sh --dev 装工具链，再跑 ./scripts/check.sh"
+fi
 echo "[bazi] 提示：解读后端要真正跑起来还需配置密钥（智谱 API Key）。"
 echo "       密钥只写进 bazi-jiedu/.env（已被忽略），不要写进任何入库文件。"
 echo "       模型型号是否可用请先预检：bazi-jiedu/tools/probe_models.py"
