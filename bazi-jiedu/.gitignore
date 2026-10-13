@@ -29,3 +29,8 @@ htmlcov/
 
 # 助手内部工作记录（会话记忆 / 协调笔记），不属于项目源码
 .workbuddy/
+
+# 部署打包产物：由 deploy/cloudrun/prepare-zip.sh 生成，可随时重建。
+# （含一份 src/ 的完整拷贝，入库会造成"同一份源码两处副本"，正是本项目
+#   一直避免的漂移来源。物料本身在 deploy/cloudrun/ 下正常入库。）
+deploy/package/
