@@ -29,6 +29,7 @@ __all__ = [
     "Settings",
     "DEFAULT_BASE_URL",
     "ENV_PREFIX",
+    "AUTH_MODES",
     "load_env_file",
     "missing_api_key_error",
     "validate_api_key",
@@ -39,6 +40,9 @@ logger = logging.getLogger("bazi_jiedu.config")
 DEFAULT_BASE_URL: Final[str] = "https://open.bigmodel.cn/api/paas/v4"
 ENV_PREFIX: Final[str] = "BAZI_JIEDU_"
 ENV_FILE_NAME: Final[str] = ".env"
+
+# 支持的身份校验模式。见 `Settings.auth_mode` 的说明。
+AUTH_MODES: Final[tuple[str, ...]] = ("none", "wx-openid", "token")
 
 
 def missing_api_key_error() -> ConfigurationError:
@@ -216,6 +220,38 @@ class Settings:
     cache_max_items: int = 256
     task_ttl: int = 1800
     enable_moderation: bool = False
+
+    # ---------------------------------------------------------- 鉴权与配额 --
+    # 服务端身份校验模式。取值：
+    #
+    #   none        不校验。**默认值**，为了不打死 Web 端与本地开发 ——
+    #               `bazi-web` 走公网直连，拿不到 `X-WX-OPENID`；把校验
+    #               做成默认开启，Web 会全线 401。
+    #   wx-openid   从 `X-WX-OPENID` 读身份（微信云托管的容器会自动注入）。
+    #   token       从 `Authorization: Bearer <token>` 或 `X-Api-Token`
+    #               读共享密钥，须与 `auth_token` 相等。
+    #
+    # 默认 `none` 等于"忘了配就裸奔"，所以 `serve` 会在启动时打醒目警告
+    # （与 `llm=mock` 同样的处理方式）—— 这种事故不能靠"记得去配"来避免。
+    auth_mode: str = "none"
+    # `token` 模式下的共享密钥。**只暴露"是否已配置"**，绝不进 `redacted()`。
+    auth_token: str = ""
+    # 按身份的限流窗口与额度。额度以**章节单元**计（= 本次请求要生成的章节数），
+    # 而不是以提交次数计 —— 后者会漏掉放大系数：一次 16 节的请求最坏
+    # 触发 16 × MAX_ATTEMPTS 次模型调用，按"1 次"计等于给攻击者放大了 48 倍。
+    # 0 表示不限制。
+    rate_limit_window_seconds: int = 3600
+    rate_limit_section_units: int = 0
+    # 本实例每（自然）日的 token 预算上限，0 表示不限。
+    # 这是**最后一道账单闸门**：按身份限流防的是"某个人刷"，预算防的是
+    # "很多个人一起刷"或"某个身份被大量注册"。触顶即整体熔断，
+    # 直到额度按日重置。
+    daily_token_budget: int = 0
+    # 提交时按每节预留的 token 估算值，用于"先占额、后结算"。
+    # 取 2000 是实测量级（关掉思维链后单节 completion 约 789 tokens，
+    # 加上提示词与重试余量）—— 宁可估高一点：估低了会让熔断失守。
+    token_reserve_per_section: int = 2000
+
     log_level: str = "INFO"
 
     # ---------------------------------------------------------------- 装配 --
@@ -270,6 +306,12 @@ class Settings:
             cache_max_items=_int(source, "CACHE_MAX_ITEMS", 256),
             task_ttl=_int(source, "TASK_TTL", 1800),
             enable_moderation=_bool(source, "ENABLE_MODERATION", False),
+            auth_mode=_str(source, "AUTH_MODE", "none").lower(),
+            auth_token=_str(source, "AUTH_TOKEN", ""),
+            rate_limit_window_seconds=_int(source, "RATE_LIMIT_WINDOW_SECONDS", 3600),
+            rate_limit_section_units=_int(source, "RATE_LIMIT_SECTION_UNITS", 0),
+            daily_token_budget=_int(source, "DAILY_TOKEN_BUDGET", 0),
+            token_reserve_per_section=_int(source, "TOKEN_RESERVE_PER_SECTION", 2000),
             log_level=_str(source, "LOG_LEVEL", "INFO").upper(),
         )
         settings.validate(require_api_key=require_api_key)
@@ -321,6 +363,34 @@ class Settings:
             raise _invalid("STRATEGY", self.strategy, "取值：sectioned / skeleton_first")
         if self.llm not in ("zhipu", "mock"):
             raise _invalid("LLM", self.llm, "取值：zhipu / mock")
+        if self.auth_mode not in AUTH_MODES:
+            raise _invalid("AUTH_MODE", self.auth_mode, f"取值：{' / '.join(AUTH_MODES)}")
+        if self.auth_mode == "token" and not self.auth_token.strip():
+            # 选了 token 模式却没给密钥，等于开了一道谁都能过的门 ——
+            # 比 none 更危险，因为它看起来像"已经配了鉴权"。
+            raise _invalid(
+                "AUTH_TOKEN", "", "AUTH_MODE=token 时必须同时设置 AUTH_TOKEN"
+            )
+        if self.auth_token and not self.auth_token.isascii():
+            # 非 ASCII 的密钥永远不可能与 HTTP 请求头里的值相等
+            # （请求头是 latin-1 编码），结果是所有请求都 401 而查不出原因。
+            raise _invalid(
+                "AUTH_TOKEN", "", "不能含非 ASCII 字符（HTTP 请求头无法承载）"
+            )
+        if self.rate_limit_window_seconds < 1:
+            raise _invalid(
+                "RATE_LIMIT_WINDOW_SECONDS", self.rate_limit_window_seconds, "必须为正整数秒"
+            )
+        if self.rate_limit_section_units < 0:
+            raise _invalid(
+                "RATE_LIMIT_SECTION_UNITS", self.rate_limit_section_units, "不能为负数（0 表示不限）"
+            )
+        if self.daily_token_budget < 0:
+            raise _invalid(
+                "DAILY_TOKEN_BUDGET", self.daily_token_budget, "不能为负数（0 表示不限）"
+            )
+        if self.token_reserve_per_section < 1:
+            raise _invalid("TOKEN_RESERVE_PER_SECTION", self.token_reserve_per_section, "必须为正整数")
 
     # ---------------------------------------------------------------- 输出 --
     @property
@@ -349,6 +419,14 @@ class Settings:
             "cacheMaxItems": self.cache_max_items,
             "taskTtl": self.task_ttl,
             "enableModeration": self.enable_moderation,
+            "authMode": self.auth_mode,
+            # 只报"配没配"，与 `apiKeyConfigured` 同一套纪律：
+            # 排障需要知道的是"这道门装没装"，不是钥匙本身。
+            "authTokenConfigured": bool(self.auth_token.strip()),
+            "rateLimitWindowSeconds": self.rate_limit_window_seconds,
+            "rateLimitSectionUnits": self.rate_limit_section_units,
+            "dailyTokenBudget": self.daily_token_budget,
+            "tokenReservePerSection": self.token_reserve_per_section,
             "logLevel": self.log_level,
             "apiKeyConfigured": self.api_key_configured,
         }

@@ -356,6 +356,17 @@ def _cmd_serve(args: argparse.Namespace) -> int:
             "      但生成请求会返回 503 CONFIGURATION_ERROR。请参考 .env.example 配置后重启。",
             file=sys.stderr,
         )
+
+    # 鉴权警告与上面两条**并列**而不是互斥：它们各自独立成立 ——
+    # `mock` 模式下同样可能裸奔着公网地址。默认不鉴权是"谁都没配也能跑"
+    # 的必然代价，那就必须在启动时把它喊出来；靠"记得去配"是防不住事故的。
+    if settings.auth_mode == "none":
+        print(
+            "警告：BAZI_JIEDU_AUTH_MODE=none —— 任何能访问本服务地址的人都可提交解读、\n"
+            "      消耗你的模型额度。公网部署请设为 wx-openid 或 token，并在网关层\n"
+            "      再加一道访问控制。",
+            file=sys.stderr,
+        )
     serve(host=args.host, port=args.port, cors_origin=args.cors)
     return _EXIT_OK
 

@@ -126,7 +126,16 @@ def create_app(
         allow_origins=list(cors_origins),
         allow_credentials=False,
         allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
-        allow_headers=["Content-Type", "Accept"],
+        # 鉴权相关的请求头必须在这里放行，否则浏览器会在**预检**阶段
+        # 就拦掉请求 —— 表现是"什么都没发出去，控制台报 CORS 错误"，
+        # 而服务端日志里一片干净，排查方向会被完全带偏。
+        allow_headers=[
+            "Content-Type",
+            "Accept",
+            "Authorization",
+            "X-Api-Token",
+            "X-WX-OPENID",
+        ],
     )
 
     # `include_in_schema=False` 是**声明式**地把它挡在文档之外，而不是

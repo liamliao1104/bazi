@@ -39,6 +39,7 @@ from urllib.parse import quote
 
 from ... import __version__
 from ...application.dto import ReadingRequest
+from ...application.ports import ANONYMOUS_IDENTITY
 from ...application.service import ReadingService
 from ...domain.constants import (
     AUDIENCE_SECTION_SET,
@@ -53,6 +54,7 @@ from ...domain.constants import (
 )
 from ...domain.errors import InvalidOptionError, JieduError, TaskNotFoundError
 from ..render import to_html, to_markdown
+from .auth import identity_from_headers
 
 __all__ = [
     "Request",
@@ -87,7 +89,15 @@ ERROR_STATUS: Final[dict[str, int]] = {
     "TASK_NOT_FOUND": 404,
     "TASK_EXPIRED": 410,
     "CONTENT_BLOCKED": 422,
+    # 未通过身份校验。401 与 403 的区别在这里是有意义的：401 = "你没带
+    # 有效凭据"（可以自助解决），403 = "凭据有效但不允许"（要去找管理员）。
+    # 本服务的鉴权只有前者，所以只出现 401。
+    "UNAUTHORIZED": 401,
     "RATE_LIMITED": 429,
+    # 与 429 同码但不同因：一个是"太快"，一个是"今日额度用尽"。
+    # 同码是刻意的 —— 两者对调用方的动作都是"退避后再来"，
+    # 区别写在 `code` 与 `Retry-After` 里，不必再占一个状态码。
+    "QUOTA_EXCEEDED": 429,
     "LLM_UNAVAILABLE": 502,
     "LLM_RESPONSE_INVALID": 502,
     "GENERATION_FAILED": 500,
@@ -277,6 +287,16 @@ def _route(request: Request, service: ReadingService) -> Response:
             return _method_not_allowed("GET")
         return _health(service)
 
+    # ---- 以下全部是 `/v1` 下的端点：统一先解析调用者身份 ----------------
+    #
+    # `/` 与 `/health` 刻意留在鉴权之外：它们是运维自检入口，
+    # 必须在"还没配好凭据"的时候就能问出服务是否活着。把健康检查也锁上，
+    # 会让"服务挂了"与"凭据配错了"表现成同一个症状。
+    #
+    # 开启鉴权时，缺凭据一律 401 —— 连"这个 /v1 端点存不存在"都不透露。
+    # 默认模式（`none`）下这一步恒返回匿名身份，对既有行为零影响。
+    identity = _identity(request, service)
+
     if path == f"{_PREFIX}/meta":
         if method != "GET":
             return _method_not_allowed("GET")
@@ -291,7 +311,7 @@ def _route(request: Request, service: ReadingService) -> Response:
     if path == f"{_PREFIX}/readings":
         if method != "POST":
             return _method_not_allowed("POST")
-        return _create_reading(request, service)
+        return _create_reading(request, service, identity)
 
     segments = _reading_segments(path)
     if segments is None:
@@ -329,6 +349,21 @@ def _reading_segments(path: str) -> tuple[str, tuple[str, ...]] | None:
     return parts[0], tuple(parts[1:])
 
 
+def _identity(request: Request, service: ReadingService) -> str:
+    """解析调用者身份。
+
+    只对 `/v1` 下的路径要求凭据。理由是"要求凭据"与"这个地址存不存在"
+    是两件事：随便敲一个不存在的地址也回 401，会让调用方以为是自己没带
+    钥匙，而真正的原因是地址写错了。非 `/v1` 路径直接返回匿名身份，
+    交给后面的 404 兜底去回答。
+    """
+    if request.path != _PREFIX and not request.path.startswith(f"{_PREFIX}/"):
+        return ANONYMOUS_IDENTITY
+    return identity_from_headers(
+        request.headers, mode=service.auth.mode, token=service.auth.token
+    )
+
+
 # --------------------------------------------------------------------------- #
 # 各端点
 # --------------------------------------------------------------------------- #
@@ -360,6 +395,9 @@ def _health(service: ReadingService) -> Response:
             "status": "ok",
             "name": "bazi-jiedu",
             "version": __version__,
+            # 健康检查如实报出"这道门装没装"。它是匿名可访问的，所以
+            # 不能报任何凭据本身 —— 只报模式。
+            "auth": {"mode": service.auth.mode, "enabled": service.auth.enabled},
             "runtime": service.runtime_snapshot(),
         },
     )
@@ -408,6 +446,7 @@ def _meta(service: ReadingService) -> Response:
     snapshot = service.runtime_snapshot()
     cache_stats = snapshot.get("cache") or {}
     runner_stats = snapshot.get("runner") or {}
+    admission = snapshot.get("admission") or {}
     deps = service.deps
 
     return Response(
@@ -442,7 +481,18 @@ def _meta(service: ReadingService) -> Response:
                 "maxAttemptsPerSection": deps.max_attempts,
                 "reportTtlSeconds": service.task_ttl_seconds,
                 "cacheTtlSeconds": int(cache_stats.get("ttlSeconds", 0)),
+                # 配额相关。0 一律表示"不限" —— 调用方据此判断当前实例
+                # 到底有没有在管额度，而不是去猜"0 是真的零还是没配"。
+                "rateLimitWindowSeconds": int(admission.get("windowSeconds", 0)),
+                "maxSectionUnitsPerWindow": int(
+                    admission.get("maxSectionUnitsPerWindow", 0)
+                ),
+                "dailyTokenBudget": int(admission.get("dailyTokenBudget", 0)),
+                "tokensSpentToday": int(admission.get("tokensSpentToday", 0)),
             },
+            # 鉴权模式必须让调用方看得见：它决定了客户端要不要带凭据。
+            # 只报模式，不报任何凭据内容。
+            "auth": {"mode": service.auth.mode, "required": service.auth.enabled},
             "compliance": {
                 "disclaimerRequired": True,
                 "contentModeration": True,
@@ -456,7 +506,7 @@ def _meta(service: ReadingService) -> Response:
     )
 
 
-def _create_reading(request: Request, service: ReadingService) -> Response:
+def _create_reading(request: Request, service: ReadingService, identity: str) -> Response:
     body = request.body
     if body is None:
         raise InvalidOptionError("请求体不能为空", detail={"field": "body"})
@@ -465,7 +515,9 @@ def _create_reading(request: Request, service: ReadingService) -> Response:
             f"请求体必须是 JSON 对象，收到 {type(body).__name__}", detail={"field": "body"}
         )
     reading = ReadingRequest.from_mapping(body)
-    record = service.submit(reading)
+    # 身份一路带到应用层：额度按它计，`RATE_LIMITED` 的判定也在那一层做，
+    # 这样 REST 与 Skill 两条入口不会各自长出一套额度规则。
+    record = service.submit(reading, identity=identity)
 
     payload = dict(record.to_dict())
     payload["sections"] = list(record.requested_sections)

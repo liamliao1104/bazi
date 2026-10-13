@@ -18,7 +18,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Any, Protocol, runtime_checkable
+from typing import Any, Final, Protocol, runtime_checkable
 
 from ..domain.models.report import ReadingReport, Usage
 
@@ -33,6 +33,10 @@ __all__ = [
     "TaskStore",
     "ReportCache",
     "ReadingRepository",
+    "Reservation",
+    "AdmissionController",
+    "AuthPolicy",
+    "ANONYMOUS_IDENTITY",
     "Clock",
     "TASK_STATUSES",
 ]
@@ -40,6 +44,10 @@ __all__ = [
 # 时钟注入：大运定位、任务过期、报告时间戳都依赖"现在"。
 # 注入后测试可固定时间，结果可复现。
 Clock = Callable[[], datetime]
+
+# 未启用鉴权时的身份键。定义在端口层而不是接口层：应用层要用它作
+# 默认参数，而应用层不该 import 接口层（依赖方向只能是 interfaces → application）。
+ANONYMOUS_IDENTITY: Final[str] = "anonymous"
 
 
 # --------------------------------------------------------------------------- #
@@ -252,3 +260,82 @@ class ReadingRepository(Protocol):
     def save(self, report: ReadingReport, *, cache_key: str) -> None: ...
     def find_by_cache_key(self, cache_key: str) -> ReadingReport | None: ...
     def delete(self, report_id: str) -> None: ...
+
+
+# --------------------------------------------------------------------------- #
+# 准入（鉴权后的限流与预算）
+# --------------------------------------------------------------------------- #
+
+@dataclass(frozen=True, slots=True)
+class Reservation:
+    """一次「先占额、后结算」的凭证。
+
+    为什么不是"检查一下然后计数"，而要走预留/结算两步：
+
+        检查→计数 只能防住**串行**的滥用。四个任务同时提交时，
+        "检查"看到的是同一个未增长的计数，四个都会通过 —— 而每一个
+        都是数万 token 的真实开销。熔断会在这一刻失守，且失守的规模
+        恰好等于并发度。
+
+        预留则是在**决定受理的同时**就把额度占掉，"还没跑完"也计入。
+        跑完后用实际用量结算，多退少补。
+
+    `handle` 是不透明的 —— 调用方拿着它结算，不必知道实现内部怎么记账。
+    这样换成 Redis 实现时，调用方的代码一行都不用改。
+    """
+
+    handle: str
+    identity: str
+    units: int
+    reserved_tokens: int
+
+
+@dataclass(frozen=True, slots=True)
+class AuthPolicy:
+    """鉴权策略：由组合根从配置装配，路由层据此解析调用者身份。
+
+    为什么附在服务上、而不是让路由层自己读配置：`router.handle` 是
+    框架无关的内核，测试与嵌入场景会直接调用它，它不该反过来去读环境
+    变量 —— 那会让"同一份请求在不同环境得到不同结果"，也让测试必须先
+    去摆布全局环境。策略随服务进来，内核就只认这一个入参。
+    """
+
+    mode: str = "none"
+    token: str = ""
+
+    @property
+    def enabled(self) -> bool:
+        return self.mode != "none"
+
+
+@runtime_checkable
+class AdmissionController(Protocol):
+    """准入控制：按身份的限流 + 全实例的每日 token 预算。
+
+    两个问题、两把闸门，故意放在同一个端口里：
+
+        限流     "某个调用方刷得太快"   → 按身份、滑动窗口
+        预算     "整体额度快烧完了"     → 按实例、自然日
+
+    它们共享同一份"当前用掉了多少"的状态。分到两个端口里，就得让两处
+    各自持有一份计数，而两份计数迟早不一致。
+
+    实现方在**超出限流**时抛 `RateLimitedError`、**预算耗尽**时抛
+    `QuotaExceededError` —— 两者对调用方的动作不同（退避 vs 今天别试）。
+    """
+
+    def reserve(self, identity: str, units: int) -> Reservation:
+        """占额。超限即抛错，绝不返回一个"待定"的凭证。"""
+        ...
+
+    def settle(self, reservation: Reservation, tokens: int) -> None:
+        """按实际用量结算：把预留换成实耗，多退少补。"""
+        ...
+
+    def release(self, reservation: Reservation) -> None:
+        """退还预留（生成没发生，例如命中缓存或任务直接失败）。"""
+        ...
+
+    def snapshot(self) -> dict[str, Any]:
+        """观测快照，供 `/health` 与 `/v1/meta` 使用。"""
+        ...

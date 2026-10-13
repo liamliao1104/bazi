@@ -23,6 +23,8 @@ __all__ = [
     "TaskNotFoundError",
     "TaskExpiredError",
     "RateLimitedError",
+    "UnauthorizedError",
+    "QuotaExceededError",
 ]
 
 
@@ -149,4 +151,36 @@ class RateLimitedError(JieduError):
     """
 
     code = "RATE_LIMITED"
+    retryable = True
+
+
+class UnauthorizedError(JieduError):
+    """调用方未通过身份校验（缺凭据、凭据无效）。
+
+    **为什么单独成一个码，而不是复用 400 或 403**：它对应一个明确、
+    可自助解决的动作 —— "把凭据加上/换成对的"。400 会被理解成
+    "请求写错了"，403 会被理解成"权限不够"，两者都指不到"你没带钥匙"
+    这件事上，而后者恰恰是唯一要做的事。
+
+    只在服务端显式开启了鉴权模式时才会出现（`BAZI_JIEDU_AUTH_MODE`）。
+    默认模式（`none`）下这条路径不会被走到。
+    """
+
+    code = "UNAUTHORIZED"
+
+
+class QuotaExceededError(JieduError):
+    """本实例的 token 预算已用尽，为保护账单**拒绝一切新的生成请求**。
+
+    与 `RateLimitedError` 的分工：
+
+        RATE_LIMITED        你太快了 —— 等一会儿再来（按身份、按窗口）
+        QUOTA_EXCEEDED      今天没额度了 —— 等预算重置（全实例、按天）
+
+    前者是"节奏问题"，后者是"总量问题"。合并成一个码，调用方就无法
+    区分"退避几秒"与"今天别试了"，只能一律重试 —— 而重试正是
+    额度耗尽时最不该做的事。
+    """
+
+    code = "QUOTA_EXCEEDED"
     retryable = True

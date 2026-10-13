@@ -241,6 +241,34 @@ class ReportCache(Protocol):
     def put(self, key: str, report: ReadingReport) -> None: ...
     def purge_expired(self, now: datetime) -> int: ...
 
+class AdmissionController(Protocol):
+    """准入控制：按身份的限流 + 全实例的每日 token 预算。
+
+    两把闸门放同一个端口，是因为它们共享同一份"当前用掉了多少"的状态；
+    拆成两个端口就得让两处各持一份计数，而两份计数迟早不一致。
+
+    刻意是「预留 → 结算」而不是「检查 → 计数」：后者防不住并发 ——
+    同时进来的请求会一起通过，熔断恰好在最需要它的时候失守。
+    """
+    def reserve(self, identity: str, units: int) -> Reservation:
+        """占额。超限即抛 `RateLimitedError` / `QuotaExceededError`。"""
+    def settle(self, reservation: Reservation, tokens: int) -> None:
+        """按实际用量结算：预留 → 实耗，多退少补。"""
+    def release(self, reservation: Reservation) -> None:
+        """退还预留（生成压根没发生）。"""
+    def snapshot(self) -> dict[str, Any]:
+        """观测快照，供 `/health` 与 `/v1/meta` 使用。"""
+
+@dataclass(frozen=True, slots=True)
+class AuthPolicy:
+    """鉴权策略：由组合根从配置装配，路由层据此解析调用者身份。
+
+    附在服务上而不是让路由层自己读配置 —— `handle()` 是框架无关的内核，
+    测试与嵌入场景会直接调用它，它不该反过来去读环境变量。
+    """
+    mode: str = "none"    # none / wx-openid / token
+    token: str = ""
+
 class GenerationStrategy(Protocol):
     """生成策略。"""
     key: ClassVar[str]
@@ -989,7 +1017,36 @@ python tools/probe_models.py --models a,b,c  # 探控制台里列出的型号
 | `BAZI_JIEDU_ENABLE_MODERATION` | `false` | 是否启用服务层内容安全审核（规则层始终开启） |
 | `BAZI_JIEDU_LOG_LEVEL` | `INFO` | `DEBUG` / `INFO` / `WARNING` / `ERROR` / `CRITICAL` |
 
-### 12.4 三条纪律
+### 12.4 鉴权与配额（账单闸门）
+
+默认全部关闭（`none` + 额度 `0`），此时行为与本节加入前完全一致。
+部署到公网前必须逐项确认 —— 它们不提升报告质量，只决定"谁能在多大程度上烧你的 token"。
+
+| 变量 | 默认值 | 说明 |
+| --- | --- | --- |
+| `BAZI_JIEDU_AUTH_MODE` | `none` | `none` / `wx-openid` / `token`。**对 `/v1` 全部端点生效**；`/` 与 `/health` 恒匿名 |
+| `BAZI_JIEDU_AUTH_TOKEN` | 空 | `token` 模式下的共享密钥；该模式必填，否则启动即报错 |
+| `BAZI_JIEDU_RATE_LIMIT_WINDOW_SECONDS` | `3600` | 限流窗口长度 |
+| `BAZI_JIEDU_RATE_LIMIT_SECTION_UNITS` | `0` | 每身份每窗口的**章节额度**，`0` = 不限 |
+| `BAZI_JIEDU_DAILY_TOKEN_BUDGET` | `0` | 全实例每日 token 预算，`0` = 不限。触顶整体熔断 |
+| `BAZI_JIEDU_TOKEN_RESERVE_PER_SECTION` | `2000` | 提交时按每节预留的 token 估算值 |
+
+三条设计取舍值得记住：
+
+1. **额度按章节单元计，不按提交次数计。** 一次请求最多 16 节、每节最多 3 次尝试，
+   最坏 48 次模型调用。按次数计会让额度的实际防护力缩水数十倍。
+2. **预留 → 结算，而不是检查 → 计数。** 后者防不住并发：同时进来的请求会一起通过，
+   熔断恰好在最需要它的时候失守。提交时先占额（在途也计入），完成时用
+   `meta.totalTokens` 结算，多退少补；命中缓存不占额。
+3. **默认 `none` 不是"安全默认"。** 它是为了不让 Web 端（公网直连、拿不到
+   `X-WX-OPENID`）全线 401 而做的取舍，代价是服务对任何能访问到地址的人开放。
+   这个代价用 `serve` 的启动警告来偿还 —— 与 `llm=mock` 同一套处理方式。
+
+> 单实例边界：准入状态在进程内（与任务表同根因，见 ADR-14）。单实例部署时自洽；
+> 要水平扩容，**限流与任务表必须一起外置**，只换其中一个会让实际额度变成
+> 「配置值 × 实例数」。
+
+### 12.5 三条纪律
 
 1. **非法值立即报错，不做静默纠正。** 把 `TEMPERATURE=abc` 悄悄当成 0.6，
    会让线上跑着一套谁也不知道的参数；宁可启动就失败。报错信息里带上变量名、

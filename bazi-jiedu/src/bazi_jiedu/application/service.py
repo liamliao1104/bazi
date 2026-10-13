@@ -59,11 +59,15 @@ from ..domain.models.report import (
 from ..domain.sections import ReadingSection, SectionRegistry, compute_layers
 from .dto import ReadingRequest
 from .ports import (
+    ANONYMOUS_IDENTITY,
+    AdmissionController,
+    AuthPolicy,
     Clock,
     ContentGuard,
     LLMProvider,
     ReadingRepository,
     ReportCache,
+    Reservation,
     TaskRecord,
     TaskStore,
 )
@@ -299,6 +303,8 @@ class ReadingService:
         repository: ReadingRepository,
         clock: Clock,
         runner: BackgroundRunner,
+        admission: AdmissionController | None = None,
+        auth: AuthPolicy | None = None,
         task_ttl_seconds: int = 1800,
     ) -> None:
         self._inference = inference
@@ -311,6 +317,13 @@ class ReadingService:
         self._repository = repository
         self._clock = clock
         self._runner = runner
+        # 准入控制是**可选**的：CLI / Skill / 库嵌入这些没有"调用者"概念的
+        # 场景不装配它，此时限流与预算两条路径整体空转（不是"顺手关掉检查"，
+        # 而是压根没有这道闸门 —— 进程内调用不存在被外部刷的风险）。
+        self._admission = admission
+        # 默认"不校验"。默认值必须保证"谁都没配也能跑"，否则 Web 端会
+        # 全线 401 —— 详见 `interfaces/api/auth.py`。
+        self._auth = auth or AuthPolicy()
         self._task_ttl = task_ttl_seconds
         # clientRequestId → taskId 的幂等表。与任务表同生共死。
         self._idempotency: dict[str, str] = {}
@@ -332,6 +345,15 @@ class ReadingService:
     @property
     def deps(self) -> GenerationDeps:
         return self._deps
+
+    @property
+    def auth(self) -> AuthPolicy:
+        """鉴权策略。路由层据此解析调用者身份（`interfaces/api/auth.py`）。"""
+        return self._auth
+
+    @property
+    def admission(self) -> AdmissionController | None:
+        return self._admission
 
     @property
     def task_ttl_seconds(self) -> int:
@@ -382,10 +404,32 @@ class ReadingService:
             stats = getattr(port, "stats", None)
             if callable(stats):
                 snapshot[name] = stats()
+        if self._admission is not None:
+            # 当日用量必须能从 `/health` 读到：账单失控时，运维第一个要看
+            # 的就是"今天烧了多少、还剩多少"。藏在日志里等于没有。
+            snapshot["admission"] = self._admission.snapshot()
         return snapshot
 
+    # -------------------------------------------------------------- 准入 --
+    def _reserve(self, identity: str, units: int) -> Reservation | None:
+        if self._admission is None:
+            return None
+        return self._admission.reserve(identity, units)
+
+    def _settle(self, reservation: Reservation | None, tokens: int) -> None:
+        if reservation is None or self._admission is None:
+            return
+        self._admission.settle(reservation, tokens)
+
+    def _release(self, reservation: Reservation | None) -> None:
+        if reservation is None or self._admission is None:
+            return
+        self._admission.release(reservation)
+
     # -------------------------------------------------------------- 同步 --
-    def read(self, request: ReadingRequest) -> ReadingReport:
+    def read(
+        self, request: ReadingRequest, *, identity: str = ANONYMOUS_IDENTITY
+    ) -> ReadingReport:
         """同步执行一次解读。
 
         用于 CLI、Skill 与内部调用。HTTP 主接口走异步路径，
@@ -404,8 +448,16 @@ class ReadingService:
                 return cached
 
         sections = self._sections.select(request.section_keys)
+        # 占额放在缓存命中判断**之后**：命中缓存一个 token 都不花，
+        # 不该吃掉调用方的限流额度，也不该占用全实例的预算。
+        reservation = self._reserve(identity, len(sections))
         started = time.monotonic()
-        outcome = self._generate(request, chart, bundle, sections, sink=NullProgressSink())
+        try:
+            outcome = self._generate(request, chart, bundle, sections, sink=NullProgressSink())
+        except GenerationFailedError:
+            # 连一节都没生成出来，投入的额度全额退还。
+            self._release(reservation)
+            raise
         report = self._build_report(
             request=request,
             chart=chart,
@@ -414,17 +466,24 @@ class ReadingService:
             elapsed_ms=int((time.monotonic() - started) * 1000),
             cached=False,
         )
+        self._settle(reservation, report.meta.total_tokens.total_tokens)
         if request.use_cache:
             self._store(request, chart, report)
         return report
 
     # -------------------------------------------------------------- 异步 --
-    def submit(self, request: ReadingRequest) -> TaskRecord:
+    def submit(
+        self, request: ReadingRequest, *, identity: str = ANONYMOUS_IDENTITY
+    ) -> TaskRecord:
         """提交异步任务。立即返回任务记录，不等待生成完成。
 
         凭据检查放在这里而不是 `_run_task` 里：后者只能告诉调用方
         "任务失败了"，而调用方此时已经拿到过 202，只能靠轮询才知道
         自己白等了一场。在这里拦下来，`POST /v1/readings` 直接回 503。
+
+        `identity` 由接口层从请求头解析后传入（默认匿名）。准入判定放在
+        应用层而不是接口层，是为了让"什么算一次消耗、消耗多少"只有一处定义 ——
+        否则 REST 与 Skill 两条入口迟早给出两套额度。
         """
         self.ensure_ready()
         now = self._clock()
@@ -470,6 +529,11 @@ class ReadingService:
         # 永远不会被执行的僵尸任务，查询时还会显示成 queued，误导用户。
         self.admit()
 
+        # 占额必须排在并发准入**之后**：`admit()` 不消耗任何额度，
+        # 而 reserve 会。顺序反过来的话，一次被并发拒掉的提交会白白
+        # 吃掉调用方的章节额度 —— 报错说"你没通过"，额度却已经扣了。
+        reservation = self._reserve(identity, len(sections))
+
         record = TaskRecord(
             task_id=self._new_task_id(),
             chart_fingerprint=chart.fingerprint,
@@ -480,17 +544,23 @@ class ReadingService:
             progress_total=len(sections),
             redacted=request.redacted,
         )
-        self._tasks.create(record)
-        self._remember_idempotency(request.client_request_id, record.task_id)
-
-        self._runner.submit(
-            self._run_task,
-            record.task_id,
-            request,
-            chart,
-            bundle,
-            sections,
-        )
+        try:
+            self._tasks.create(record)
+            self._remember_idempotency(request.client_request_id, record.task_id)
+            self._runner.submit(
+                self._run_task,
+                record.task_id,
+                request,
+                chart,
+                bundle,
+                sections,
+                reservation,
+            )
+        except BaseException:
+            # 任务没能真正交出去（建表或入池失败）⇒ 额度必须原样退还，
+            # 否则调用方会在"什么都没跑"的情况下被扣一次配额。
+            self._release(reservation)
+            raise
         return record
 
     def get_task(self, task_id: str) -> TaskRecord:
@@ -518,6 +588,7 @@ class ReadingService:
         chart: ChartView,
         bundle: EvidenceBundle,
         sections: tuple[ReadingSection, ...],
+        reservation: Reservation | None = None,
     ) -> None:
         started = time.monotonic()
         self._tasks.update(
@@ -542,6 +613,10 @@ class ReadingService:
             if request.use_cache:
                 self._store(request, chart, report)
 
+            # 结算放在"报告已经成型"之后：`meta.totalTokens` 是本次真实
+            # 花掉的量，用它把提交时的估算预留置换掉（多退少补）。
+            self._settle(reservation, report.meta.total_tokens.total_tokens)
+
             warnings = [
                 {
                     "section": item.key,
@@ -559,6 +634,9 @@ class ReadingService:
                 current_section=None,
             )
         except GenerationFailedError as exc:
+            # 一节都没成 ⇒ 退还预留。窗口占用不退还（生成确实发生过，
+            # 模型调用已经打出去了），理由见 MemoryAdmissionController.settle。
+            self._release(reservation)
             self._tasks.update(
                 task_id,
                 status="failed",
@@ -567,6 +645,7 @@ class ReadingService:
                 current_section=None,
             )
         except Exception as exc:  # noqa: BLE001 - 任务级兜底，避免线程静默死亡
+            self._release(reservation)
             self._tasks.update(
                 task_id,
                 status="failed",
@@ -759,6 +838,8 @@ def create_default_service(
     guard: ContentGuard | None = None,
     clock: Clock | None = None,
     runner: BackgroundRunner | None = None,
+    admission: AdmissionController | None = None,
+    auth: AuthPolicy | None = None,
     require_api_key: bool = True,
 ) -> ReadingService:
     """组合根：在这里完成端口与实现的绑定。
@@ -780,6 +861,7 @@ def create_default_service(
     from ..domain.sections import default_registry as default_sections
     from ..infrastructure.config import Settings, validate_api_key
     from ..infrastructure.guard.rules import RuleBasedGuard
+    from ..infrastructure.limits.memory_admission import MemoryAdmissionController
     from ..infrastructure.llm.missing_key import MissingApiKeyProvider
     from ..infrastructure.llm.zhipu import ZhipuLLMProvider
     from ..infrastructure.store.memory_cache import MemoryReportCache
@@ -873,6 +955,15 @@ def create_default_service(
             max_workers=max(2, settings.max_concurrency),
             max_concurrency=settings.max_concurrency,
         ),
+        admission=admission
+        or MemoryAdmissionController(
+            clock=moment,
+            window_seconds=settings.rate_limit_window_seconds,
+            max_section_units=settings.rate_limit_section_units,
+            daily_token_budget=settings.daily_token_budget,
+            token_reserve_per_section=settings.token_reserve_per_section,
+        ),
+        auth=auth or AuthPolicy(mode=settings.auth_mode, token=settings.auth_token),
         task_ttl_seconds=settings.task_ttl,
     )
 

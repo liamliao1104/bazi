@@ -29,10 +29,11 @@
 | 200 | 成功 |
 | 202 | 任务已受理（异步） |
 | 400 | 请求非法（chart 契约不符、章节不存在、参数越界） |
+| 401 | 未通过身份校验（`auth.mode != none` 时缺少或错误的凭据） |
 | 404 | 任务不存在 |
 | 410 | 任务已过期 |
 | 422 | 内容被安全策略拦截 |
-| 429 | 触发限流 |
+| 429 | 触发限流或配额耗尽（见 `error.code`） |
 | 500 | 服务内部错误 |
 | 502 / 503 | 上游大模型不可用 |
 
@@ -490,8 +491,13 @@ data: {"status":"succeeded","reportUrl":"/v1/readings/rd_9f2c7ab41d8e"}
     "sectionTimeoutSeconds": 180,
     "maxAttemptsPerSection": 3,
     "reportTtlSeconds": 1800,
-    "cacheTtlSeconds": 21600
+    "cacheTtlSeconds": 21600,
+    "rateLimitWindowSeconds": 3600,
+    "maxSectionUnitsPerWindow": 0,
+    "dailyTokenBudget": 0,
+    "tokensSpentToday": 0
   },
+  "auth": { "mode": "none", "required": false },
   "compliance": {
     "disclaimerRequired": true,
     "contentModeration": true,
@@ -516,6 +522,9 @@ data: {"status":"succeeded","reportUrl":"/v1/readings/rd_9f2c7ab41d8e"}
 | `sections` | 仅**默认那一套**（`audience=beginner` 时是 life 的 6 节）。它不是"全部 16 节" |
 | `models.provider` | **必看**。取值为 `mock` 时，报告的结构、字段、依据全是真的，只有正文是假的 —— 接口通、报告有、内容假，是最难被发现的一类故障 |
 | `limits.maxSectionsPerRequest` | 注册表里的章节总数（当前 16），**不是**单次默认生成数（4～6）|
+| `limits.maxSectionUnitsPerWindow` | 每个身份每窗口可用的**章节额度**。`0` = 不限。见第 12 节 |
+| `limits.dailyTokenBudget` | 本实例每日 token 预算；`0` = 不限。`tokensSpentToday` 是已用掉的量 |
+| `auth.mode` | `none` / `wx-openid` / `token`。`required` 为 `true` 时所有 `/v1` 端点都要求凭据 |
 | `sectionSchemaVersion` | 报告内单节 JSON 的形态版本。加字段（如 `verdicts[].counter`）也会升它 |
 
 ---
@@ -657,7 +666,9 @@ ADR-19 / ADR-20 之后有三套章节集，写死的清单会随默认集变化�
 | `TASK_NOT_FOUND` | 404 | 任务不存在 | 检查 taskId |
 | `TASK_EXPIRED` | 410 | 任务结果已过保留期 | 重新提交 |
 | `CONTENT_BLOCKED` | 422 | 输出被安全策略拦截 | 展示 `reason`，可换风格重试 |
-| `RATE_LIMITED` | 429 | 超出并发上限 | 按 `Retry-After` 退避重试 |
+| `UNAUTHORIZED` | 401 | 缺少或错误的调用凭据 | 按 `detail.expectedHeader` 补上凭据；**不要重试** |
+| `RATE_LIMITED` | 429 | 该身份在本窗口内的章节额度已用尽 | 按 `Retry-After` 退避重试 |
+| `QUOTA_EXCEEDED` | 429 | 本实例当日的 token 预算已耗尽 | 等额度按自然日重置，**不要立即重试** |
 | `LLM_UNAVAILABLE` | 502 | 上游大模型不可用 | 稍后重试 |
 | `GENERATION_FAILED` | 500 | 全部章节生成失败 | 展示 `warnings`，可重试 |
 | `INTERNAL_ERROR` | 500 | 未预期的内部错误 | 记录 taskId 反馈 |
@@ -724,3 +735,62 @@ curl -s "http://localhost:8001/v1/readings/$TASK_ID/export?format=markdown&redac
   "options": { "cache": false }
 }
 ```
+
+---
+
+## 12. 鉴权与配额
+
+这一节描述**部署在公网时**服务端如何保护模型额度。默认配置下（`auth.mode = none`、
+额度全为 `0`）两项均不生效，行为与本节加入前完全一致。
+
+### 12.1 鉴权
+
+由 `BAZI_JIEDU_AUTH_MODE` 决定，取值三选一：
+
+| mode | 身份来源 | 适用 |
+| --- | --- | --- |
+| `none`（默认） | 无，视为匿名 | 本地开发；或已在网关层做了访问控制的部署 |
+| `wx-openid` | `X-WX-OPENID` 请求头（微信云托管容器自动注入） | 小程序云托管 |
+| `token` | `Authorization: Bearer <token>` 或 `X-Api-Token` | Web / 自建服务 |
+
+两点必须知道：
+
+- **鉴权只覆盖 `/v1` 下的端点。** `/` 与 `/health` 恒为匿名可访问 ——
+  健康检查若也要凭据，"还没配好凭据"与"服务挂了"会表现成同一个症状。
+- **`none` 是默认值，不是"安全默认"。** 它是为了不让 Web 端（公网直连、
+  拿不到 `X-WX-OPENID`）全线 401 而做的取舍，代价是服务对任何能访问到
+  地址的人开放。`bazi-jiedu serve` 会在启动时打醒目警告。
+
+失败一律返回 `401 UNAUTHORIZED`，`detail.expectedHeader` 指明该补哪个头。
+
+### 12.2 限流与配额
+
+两把闸门，解决的问题不同：
+
+| 闸门 | 配置 | 触发码 | 语义 |
+| --- | --- | --- | --- |
+| 按身份限流 | `BAZI_JIEDU_RATE_LIMIT_SECTION_UNITS` | `RATE_LIMITED` | "你太快了" —— 该身份在本窗口内的章节额度用尽 |
+| 每日预算熔断 | `BAZI_JIEDU_DAILY_TOKEN_BUDGET` | `QUOTA_EXCEEDED` | "今天没额度了" —— 本实例当日 token 预算耗尽，整体熔断 |
+
+**额度按「章节单元」计，不按提交次数计。** 一次请求最多可选 16 个章节，
+叠加每节 3 次重试，最坏触发 48 次模型调用；按次数计会让额度的实际
+防护力缩水数十倍。
+
+**额度采用「预留 → 结算」而非「检查 → 计数」。** 提交时按
+`章节数 × BAZI_JIEDU_TOKEN_RESERVE_PER_SECTION` 先占额（在途任务也计入），
+任务完成后用报告 `meta.totalTokens.totalTokens` 的实际值结算，多退少补。
+"检查 → 计数"防不住并发：四个请求同时进来时会一起通过，熔断恰好在
+最需要它的时候失守。命中缓存不占用额度（一个 token 都没花）。
+
+两者都返回 `429` 并带 `Retry-After`（秒）。调用方请据此退避；
+`QUOTA_EXCEEDED` 的 `Retry-After` 是到次日零点的秒数，**不要立即重试**。
+
+### 12.3 观测
+
+- `GET /health` → `runtime.admission`：`tokensSpentToday`、`tokensReservedInFlight`、
+  `identitiesTracked` 等。账单异常时第一个该看的地方。
+- `GET /v1/meta` → `limits` 与 `auth`：当前实例的额度和鉴权模式。
+
+> 单实例边界：准入状态在进程内，与任务表同根因。单实例部署时自洽；
+> 要水平扩容，限流与任务表必须**一起**外置，否则实际额度会变成
+> 「配置值 × 实例数」。
