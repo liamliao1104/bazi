@@ -30,7 +30,21 @@ from ..models.pillar import Pillar, PillarRole
 from .four_pillars import PillarBasis, year_ganzhi_index
 
 DEFAULT_LUCK_CYCLE_COUNT: int = 10      # 默认排 10 步大运 = 100 年
-DEFAULT_ANNUAL_LUCK_SPAN: int = 10      # 默认列 10 个流年
+DEFAULT_ANNUAL_LUCK_SPAN: int = 10      # 纯函数 `compute_annual_lucks` 的域默认：自出生年起 10 个
+
+# --------------------------------------------------------------------------- #
+# 近期流年窗口 —— **全项目唯一的窗口定义**
+#
+# 「近期流年」锚在**当前年**，而不是出生年：读命盘的人关心的是眼下与往后几年。
+# 自出生年起排 10 个流年，对 1990 年生的人只覆盖到 1999 年 —— 与「近期」毫无交集，
+# 于是排盘与解读之间会静默地取不到数据：接口仍返回 200，只是那一节变空。
+#
+# 此前的做法是让每个调用方（Web / 小程序 / 解读后端）各写一份常量，并在注释里
+# 互相提醒「改这里就要同步改那边」。漏改一处就是最难发现的那类故障。
+# 现在收敛到这里：**只在本处定义**，接口默认值由它派生，调用方不必再各写一份。
+RECENT_ANNUAL_LOOKBACK: int = 1         # 往前回溯几年
+RECENT_ANNUAL_LOOKAHEAD: int = 4        # 往后展望几年
+RECENT_ANNUAL_SPAN: int = RECENT_ANNUAL_LOOKBACK + RECENT_ANNUAL_LOOKAHEAD + 1
 
 # 传统折算比例：实际日 -> 命理日
 _EPHEMERIS_DAYS_PER_REAL_DAY: float = 120.0
@@ -196,11 +210,25 @@ def compute_annual_lucks(
     return tuple(results)
 
 
+def recent_annual_window(now_year: int) -> tuple[int, int]:
+    """近期流年窗口（闭区间），锚在给定的当前年。
+
+    这是**唯一的窗口算法**。排盘接口在调用方未显式指定窗口时取它，
+    因此 Web / 小程序 / 解读后端都不必再各自定义一份常量。
+    纯函数：年份由调用方注入，便于测试固定时间。
+    """
+    return now_year - RECENT_ANNUAL_LOOKBACK, now_year + RECENT_ANNUAL_LOOKAHEAD
+
+
 __all__ = [
     "compute_luck_cycles",
     "compute_annual_lucks",
     "luck_direction",
     "resolve_luck_start",
+    "recent_annual_window",
     "DEFAULT_LUCK_CYCLE_COUNT",
     "DEFAULT_ANNUAL_LUCK_SPAN",
+    "RECENT_ANNUAL_LOOKBACK",
+    "RECENT_ANNUAL_LOOKAHEAD",
+    "RECENT_ANNUAL_SPAN",
 ]

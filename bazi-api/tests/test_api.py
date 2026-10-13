@@ -17,10 +17,16 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Mapping
+from datetime import date
 from http.server import ThreadingHTTPServer
 from typing import Any
 
 from bazi import __version__
+from bazi.domain.calculators.luck_cycle import (
+    RECENT_ANNUAL_LOOKAHEAD,
+    RECENT_ANNUAL_LOOKBACK,
+    RECENT_ANNUAL_SPAN,
+)
 from bazi.interfaces.api.router import Response, build_router
 from bazi.interfaces.api.stdlib_server import create_server
 
@@ -242,6 +248,43 @@ class TestRouterKernel(unittest.TestCase):
         # default=str 兜住 datetime 之类的非原生类型
         text = json.dumps(body, ensure_ascii=False, default=str)
         self.assertIn("庚午", text)
+
+    # -------------------------------------------------------------- 流年窗口 --
+    def test_meta_exposes_annual_window(self) -> None:
+        """窗口只在本服务定义一次，因此对外公布，调用方不必自己维护常量。"""
+        body = self.handle("GET", "/v1/meta").body
+        window = body["annualWindow"]
+        self.assertEqual(window["anchor"], "current-year")
+        self.assertEqual(window["lookback"], RECENT_ANNUAL_LOOKBACK)
+        self.assertEqual(window["lookahead"], RECENT_ANNUAL_LOOKAHEAD)
+        self.assertEqual(window["span"], RECENT_ANNUAL_SPAN)
+
+    def test_annual_lucks_default_to_recent_window(self) -> None:
+        """不传窗口时默认排「当前年前后」，而不是自出生年起 10 个。"""
+        body = self.handle("POST", "/v1/charts", body=SAMPLE_PAYLOAD).body
+        now_year = date.today().year
+        self.assertEqual(
+            [a["year"] for a in body["annualLucks"]],
+            list(range(now_year - RECENT_ANNUAL_LOOKBACK,
+                       now_year + RECENT_ANNUAL_LOOKAHEAD + 1)),
+        )
+        # input 回显生效后的窗口
+        self.assertEqual(body["input"]["annualLuckStartYear"], now_year - RECENT_ANNUAL_LOOKBACK)
+        self.assertEqual(body["input"]["annualLuckSpan"], RECENT_ANNUAL_SPAN)
+
+    def test_annual_lucks_honour_explicit_window(self) -> None:
+        body = self.handle("POST", "/v1/charts", body={
+            **SAMPLE_PAYLOAD, "annualLuckStartYear": 1990, "annualLuckSpan": 3}).body
+        self.assertEqual([a["year"] for a in body["annualLucks"]], [1990, 1991, 1992])
+
+    def test_cast_get_preview_defaults_to_recent_window(self) -> None:
+        """GET 便捷版与 POST 走同一条服务路径，窗口口径一致。"""
+        body = self.handle("GET", "/v1/charts/preview", {
+            "birthTime": ["1990-05-20 14:30"],
+            "gender": ["女"],
+            "city": ["杭州"],
+        }).body
+        self.assertEqual(len(body["annualLucks"]), RECENT_ANNUAL_SPAN)
 
     # -------------------------------------------------------------- 错误路径 --
     def test_unknown_route(self) -> None:

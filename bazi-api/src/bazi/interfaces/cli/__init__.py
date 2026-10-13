@@ -49,8 +49,8 @@ def _build_parser() -> argparse.ArgumentParser:
     cast.add_argument("--no-dst", action="store_true", help="关闭夏令时修正")
     cast.add_argument("--early-zi", action="store_true", help="晚子时不进位（早子时派）")
     cast.add_argument("--luck-cycles", type=int, default=10, help="排多少步大运（默认 10）")
-    cast.add_argument("--annual-span", type=int, default=10, help="排多少个流年（默认 10）")
-    cast.add_argument("--annual-start", type=int, help="流年起始公历年")
+    cast.add_argument("--annual-span", type=int, default=None, help="排多少个流年（默认：近期窗口，6 个）")
+    cast.add_argument("--annual-start", type=int, help="流年起始公历年（默认：当前年往前 1 年）")
 
     # ----------------------------------------------------------- serve ----- #
     serve = sub.add_parser("serve", help="启动 REST 服务")

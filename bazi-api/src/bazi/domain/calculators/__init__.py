@@ -18,9 +18,13 @@ from .four_pillars import (
 from .luck_cycle import (
     DEFAULT_ANNUAL_LUCK_SPAN,
     DEFAULT_LUCK_CYCLE_COUNT,
+    RECENT_ANNUAL_LOOKAHEAD,
+    RECENT_ANNUAL_LOOKBACK,
+    RECENT_ANNUAL_SPAN,
     compute_annual_lucks,
     compute_luck_cycles,
     luck_direction,
+    recent_annual_window,
     resolve_luck_start,
 )
 
@@ -38,6 +42,10 @@ __all__ = [
     "compute_annual_lucks",
     "luck_direction",
     "resolve_luck_start",
+    "recent_annual_window",
     "DEFAULT_LUCK_CYCLE_COUNT",
     "DEFAULT_ANNUAL_LUCK_SPAN",
+    "RECENT_ANNUAL_LOOKBACK",
+    "RECENT_ANNUAL_LOOKAHEAD",
+    "RECENT_ANNUAL_SPAN",
 ]

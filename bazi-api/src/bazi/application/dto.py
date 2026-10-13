@@ -457,7 +457,9 @@ class CastRequest:
     options: CastOptions = field(default_factory=CastOptions)
     analyzers: tuple[str, ...] | None = None      # None 表示执行全部
     luck_cycle_count: int = 10
-    annual_luck_span: int = 10
+    # 流年窗口：两者都留 None 表示「按近期流年窗口」，由服务层补齐（见
+    # BaziService._resolve_annual_window）。显式给值则原样使用。
+    annual_luck_span: int | None = None
     annual_luck_start_year: int | None = None
     include_raw_input: bool = True
 
@@ -531,7 +533,7 @@ class CastRequest:
             options=_collect_options(get),
             analyzers=analyzers,
             luck_cycle_count=int(get("luckCycleCount") or 10),
-            annual_luck_span=int(get("annualLuckSpan") or 10),
+            annual_luck_span=_opt_int(get("annualLuckSpan")),
             annual_luck_start_year=_opt_int(get("annualLuckStartYear")),
         )
 
@@ -558,6 +560,7 @@ class CastRequest:
             "analyzers": list(self.analyzers) if self.analyzers else None,
             "luckCycleCount": self.luck_cycle_count,
             "annualLuckSpan": self.annual_luck_span,
+            "annualLuckStartYear": self.annual_luck_start_year,
         }
 
 

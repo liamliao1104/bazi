@@ -166,7 +166,17 @@ run({"birthTime": "1990-05-20 14:30", "gender": "女", "city": "杭州",
 | `longitude` / `latitude` | `lng` / `lat` | 直接给经纬度最精确，优先于 `city` |
 | `timezoneOffset` | `timezone` / `tz` | 时区偏移（小时），默认 8 |
 | `analyzers` | `analyze` | 只返回指定分析器，支持 key（`kongWang`）或中文名（`空亡`）；逗号分隔或数组 |
+| `luckCycleCount` | — | 排多少步大运，默认 10 |
+| `annualLuckStartYear` | — | 流年起始公历年。**省略即取「近期流年窗口」**（当前年往前 1 年） |
+| `annualLuckSpan` | — | 排多少个流年，默认 6（与起始年成对；只给其中一个时，另一个用默认值） |
 | `options` | — | 排盘口径选项，见下表 |
+
+> **流年窗口（近期流年）**：`annualLuckStartYear` / `annualLuckSpan` 都不传时，
+> 排 **当前年前后**共 6 个流年（往前 1、往后 4，以立春为界换年），而不是自出生年起 10 个。
+> 理由是读盘的人关心眼下与往后几年。窗口常量**只在本服务定义一处**
+> （`domain/calculators/luck_cycle.py` 的 `RECENT_ANNUAL_*`），
+> 调用方不必自行维护 —— 需要知道当前口径时读 `GET /v1/meta` 的 `annualWindow` 字段。
+> 显式传值则完全按传入值排（响应 `input.annualLuckStartYear` / `annualLuckSpan` 回显生效值）。
 
 支持的出生时间格式（公历）：
 
@@ -213,7 +223,8 @@ run({"birthTime": "1990-05-20 14:30", "gender": "女", "city": "杭州",
                     "startAge": 6, "startAgeReal": 4, "description": "..." },
   "luckCycles":   [ { "index": 1, "ganZhi": "庚辰", "tenGod": "正官",
                       "startAge": 6, "endAge": 15, "startYear": 1995, "endYear": 2004 } ],
-  "annualLucks":  [ { "year": 1990, "age": 1, "ganZhi": "庚午", "tenGod": "正官" } ],
+  "annualLucks":  [ { "year": 2025, "age": 36, "ganZhi": "乙巳", "tenGod": "比肩" },
+                    /* … 近期流年窗口：当前年前后共 6 个 … */ ],
   "extras":       { "kongWang": {...}, "tenGods": {...}, "shenSha": {...}, ... },
   "input":            { /* 归一化后的请求 */ },
   "availableAnalyzers": [ { "key": "kongWang", "label": "空亡" } ]

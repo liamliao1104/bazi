@@ -20,6 +20,11 @@ from typing import Any
 from ... import __version__
 from ...application.dto import SUPPORTED_DATE_RANGE
 from ...application.service import BaziService
+from ...domain.calculators.luck_cycle import (
+    RECENT_ANNUAL_LOOKAHEAD,
+    RECENT_ANNUAL_LOOKBACK,
+    RECENT_ANNUAL_SPAN,
+)
 from ...domain.calendar.lunar import LunarDate
 from ...domain.errors import BaziError
 from ...domain.models.profile import CALENDAR_LUNAR, CALENDAR_SOLAR
@@ -168,6 +173,17 @@ class Router:
                     "applyDst": "是否套用夏令时修正（默认 true，覆盖中国大陆 1986—1991）",
                 },
                 "analyzers": [*self._service.analyzer_registry.available()],
+                "annualWindow": {
+                    "anchor": "current-year",
+                    "lookback": RECENT_ANNUAL_LOOKBACK,
+                    "lookahead": RECENT_ANNUAL_LOOKAHEAD,
+                    "span": RECENT_ANNUAL_SPAN,
+                    "note": (
+                        "annualLuckStartYear / annualLuckSpan 都不传时的默认流年窗口："
+                        "自当前年往前 lookback 年、往后 lookahead 年，共 span 个。"
+                        "窗口只在本服务定义一次，调用方无需自行维护常量。"
+                    ),
+                },
             },
         )
 

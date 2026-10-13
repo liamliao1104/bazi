@@ -8,14 +8,19 @@
 from __future__ import annotations
 
 import unittest
+from datetime import date
 from itertools import pairwise
 
 from bazi.application.service import create_default_service
 from bazi.domain.calculators.luck_cycle import (
     DEFAULT_ANNUAL_LUCK_SPAN,
+    RECENT_ANNUAL_LOOKAHEAD,
+    RECENT_ANNUAL_LOOKBACK,
+    RECENT_ANNUAL_SPAN,
     _diff_to_elapsed,
     compute_annual_lucks,
     luck_direction,
+    recent_annual_window,
 )
 from bazi.domain.constants import HEAVENLY_STEMS, STEM_IS_YANG
 
@@ -218,6 +223,51 @@ class TestAnnualLuck(unittest.TestCase):
         """流年柱也带十神，口径与四柱一致。"""
         lucks = compute_annual_lucks(solar_year=2024, day_master=0, span=1)
         self.assertEqual(lucks[0].pillar.ten_god, "比肩")  # 甲日见甲辰
+
+
+class TestRecentAnnualWindow(unittest.TestCase):
+    """近期流年窗口 —— 全项目唯一的窗口定义。
+
+    这组用例存在的意义：窗口常量原先在 Web / 小程序 / 解读后端各写一份，
+    漏改一处就会「流年章节静默变空、接口仍返回 200」。现在只有本服务定义，
+    因此把「默认窗口 = 当前年前后」钉死在测试里。
+    """
+
+    def test_pure_window_is_anchored_on_current_year(self) -> None:
+        self.assertEqual(recent_annual_window(2026), (2025, 2030))
+        self.assertEqual(RECENT_ANNUAL_LOOKBACK, 1)
+        self.assertEqual(RECENT_ANNUAL_LOOKAHEAD, 4)
+        self.assertEqual(RECENT_ANNUAL_SPAN, 6)
+        self.assertEqual(recent_annual_window(2026)[1] - recent_annual_window(2026)[0] + 1,
+                         RECENT_ANNUAL_SPAN)
+
+    def test_service_defaults_to_recent_window(self) -> None:
+        """不传窗口时，排盘结果覆盖当前年前后几年，而不是自出生年起 10 个。"""
+        service = create_default_service(today=lambda: date(2026, 10, 13))
+        result = service.cast_dict({
+            "birthTime": "1990-05-20 14:30", "gender": "女", "city": "杭州"})
+        years = [a["year"] for a in result["annualLucks"]]
+        self.assertEqual(years, [2025, 2026, 2027, 2028, 2029, 2030])
+        # 回显的是生效后的窗口，不是原始的空值
+        self.assertEqual(result["input"]["annualLuckStartYear"], 2025)
+        self.assertEqual(result["input"]["annualLuckSpan"], RECENT_ANNUAL_SPAN)
+
+    def test_explicit_window_wins_over_default(self) -> None:
+        service = create_default_service(today=lambda: date(2026, 10, 13))
+        result = service.cast_dict({
+            "birthTime": "1990-05-20 14:30", "gender": "女", "city": "杭州",
+            "annualLuckStartYear": 1990, "annualLuckSpan": 3,
+        })
+        self.assertEqual([a["year"] for a in result["annualLucks"]], [1990, 1991, 1992])
+
+    def test_partial_window_fills_only_the_missing_half(self) -> None:
+        service = create_default_service(today=lambda: date(2026, 10, 13))
+        result = service.cast_dict({
+            "birthTime": "1990-05-20 14:30", "gender": "女", "city": "杭州",
+            "annualLuckStartYear": 2000,
+        })
+        years = [a["year"] for a in result["annualLucks"]]
+        self.assertEqual(years, list(range(2000, 2000 + RECENT_ANNUAL_SPAN)))
 
 
 if __name__ == "__main__":

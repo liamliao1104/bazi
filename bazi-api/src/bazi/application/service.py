@@ -23,14 +23,20 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
-from datetime import datetime, time, timedelta
+from dataclasses import replace
+from datetime import date, datetime, time, timedelta
 from typing import Any
 
 from ..domain.analyzers import AnalyzerRegistry
 from ..domain.analyzers.base import AnalysisContext
 from ..domain.calculators.context import CalendarEnv
 from ..domain.calculators.four_pillars import PillarBasis, compute_four_pillars
-from ..domain.calculators.luck_cycle import compute_annual_lucks, compute_luck_cycles
+from ..domain.calculators.luck_cycle import (
+    RECENT_ANNUAL_LOOKBACK,
+    RECENT_ANNUAL_SPAN,
+    compute_annual_lucks,
+    compute_luck_cycles,
+)
 from ..domain.errors import InvalidBirthInputError
 from ..domain.models.chart import BaziChart, CalendarContext
 from ..domain.models.pillar import Pillar, PillarRole
@@ -53,12 +59,16 @@ class BaziService:
         analyzer_registry: AnalyzerRegistry,
         dst_resolver: DstResolver | None = None,
         lunar_calendar: Any | None = None,
+        today: Callable[[], date] | None = None,
     ) -> None:
         self._cities = city_repository
         self._solar = solar_provider
         self._analyzers = analyzer_registry
         self._dst = dst_resolver or (lambda _moment, _region: 0.0)
         self._lunar = lunar_calendar or _default_lunar_calendar(solar_provider)
+        # 「今天」是外界事实，注入进来以便测试固定时间。
+        # 唯一用途是给「近期流年窗口」定锚，不影响其余排盘结果。
+        self._today = today or date.today
 
     # ------------------------------------------------------------------ 依赖 --
     @property
@@ -74,6 +84,10 @@ class BaziService:
         """执行一次完整排盘。"""
         # 0. 农历 -> 公历
         moment = self._resolve_birth_time(request)
+
+        # 「近期流年窗口」的锚点。窗口常量只有一份，在领域层
+        # （见 `domain/calculators/luck_cycle.py`），调用方不必各自定义。
+        now_year = self._today().year
 
         # 1. 出生地
         location, city = self._cities.resolve(
@@ -112,7 +126,7 @@ class BaziService:
         )
 
         # 6. 大运与流年
-        self._populate_luck(chart, basis, request)
+        self._populate_luck(chart, basis, request, now_year)
 
         # 7. 分析器
         context = AnalysisContext(
@@ -139,9 +153,34 @@ class BaziService:
         request = CastRequest.from_mapping(payload)
         chart = self.cast(request)
         result = chart.to_dict()
-        result["input"] = request.to_dict()
+        # 回显的是**生效后的**窗口，而不是原始请求里的空值 ——
+        # 调用方据此就能看到排盘实际用了哪一段流年。
+        start_year, span = self.resolve_annual_window(request, self._today().year)
+        result["input"] = replace(
+            request,
+            annual_luck_start_year=start_year,
+            annual_luck_span=span,
+        ).to_dict()
         result["availableAnalyzers"] = list(self._analyzers.available())
         return result
+
+    @staticmethod
+    def resolve_annual_window(request: CastRequest, now_year: int) -> tuple[int, int]:
+        """把请求里的流年窗口解析为具体值，返回 `(start_year, span)`。
+
+        请求未指定时取**近期流年窗口**（锚在当前年）——这样 Web、小程序与
+        解读后端都不必各自维护一份窗口常量，也就不会有「漏改一处、
+        那一节静默变空」的故障。显式指定的值原样使用。
+
+        纯函数：`now_year` 由调用方注入，便于测试固定时间。
+        """
+        start_year = request.annual_luck_start_year
+        if start_year is None:
+            start_year = now_year - RECENT_ANNUAL_LOOKBACK
+        span = request.annual_luck_span
+        if span is None:
+            span = RECENT_ANNUAL_SPAN
+        return start_year, span
 
     # -------------------------------------------------------------- 农历换算 --
     def _resolve_birth_time(self, request: CastRequest) -> datetime:
@@ -227,8 +266,13 @@ class BaziService:
 
         return BaziChart(profile=profile, calendar=calendar, pillars=pillars)
 
-    @staticmethod
-    def _populate_luck(chart: BaziChart, basis: PillarBasis, request: CastRequest) -> None:
+    def _populate_luck(
+        self,
+        chart: BaziChart,
+        basis: PillarBasis,
+        request: CastRequest,
+        now_year: int,
+    ) -> None:
         day_master = basis.day.stem
 
         start, cycles = compute_luck_cycles(
@@ -241,11 +285,13 @@ class BaziService:
         chart.luck_start = start
         chart.luck_cycles = cycles
 
+        start_year, span = self.resolve_annual_window(request, now_year)
+
         chart.annual_lucks = compute_annual_lucks(
             solar_year=basis.solar_year,
             day_master=day_master,
-            span=request.annual_luck_span,
-            start_year=request.annual_luck_start_year,
+            span=span,
+            start_year=start_year,
         )
 
 
@@ -261,12 +307,15 @@ def _default_lunar_calendar(solar_provider: Any) -> Any:
     return MeeusLunarCalendar(solar_provider.terms_of_year)
 
 
-def create_default_service() -> BaziService:
+def create_default_service(today: Callable[[], date] | None = None) -> BaziService:
     """组合根：在这里完成领域端口与基础设施实现的绑定。
 
     应用层内部只依赖抽象端口，具体实现全部在本函数中注入，
     因此替换任何一个实现（城市库、节气算法、农历日历、夏令时规则、分析器集合）
     都不需要改动业务代码。
+
+    :param today: 注入「今天」，仅用于给近期流年窗口定锚；缺省取系统日期。
+                  测试可传入固定日期，使流年窗口可复现。
     """
     from ..infrastructure.geo.city_repository import default_repository
     from ..infrastructure.geo.dst import dst_offset_hours
@@ -280,4 +329,5 @@ def create_default_service() -> BaziService:
         analyzer_registry=AnalyzerRegistry.default(),
         dst_resolver=dst_offset_hours,
         lunar_calendar=MeeusLunarCalendar(solar_provider.terms_of_year),
+        today=today,
     )

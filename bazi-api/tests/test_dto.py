@@ -178,7 +178,9 @@ class TestCastRequest(unittest.TestCase):
         self.assertEqual(request.gender, "female")
         self.assertIsNone(request.city)
         self.assertEqual(request.luck_cycle_count, 10)
-        self.assertEqual(request.annual_luck_span, 10)
+        # 流年窗口不写死在 DTO：留 None 表示「按近期流年窗口」，由服务层补齐。
+        self.assertIsNone(request.annual_luck_span)
+        self.assertIsNone(request.annual_luck_start_year)
 
     def test_key_aliases(self) -> None:
         for key in ("birthTime", "birth_time", "birthday", "datetime", "date"):
