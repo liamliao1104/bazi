@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bazi-jiedu"
+version = "0.1.0"
+description = "八字解读引擎：消费排盘结果，确定性事实推导 + 大模型推理，产出过程可追溯的解读报告"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["bazi", "八字", "命理", "解读", "llm", "zhipu", "glm"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+# 核心运行时依赖：刻意保持为空。
+# 大模型调用用标准库 urllib 完成，使得核心可以被
+# Web 服务、Serverless 函数、小程序后端、WorkBuddy Skill 直接嵌入。
+dependencies = []
+
+[project.optional-dependencies]
+# 可选：生产级 HTTP 服务（自动 OpenAPI 文档、异步并发）
+server = ["fastapi>=0.100", "uvicorn>=0.23"]
+dev = ["fastapi>=0.100", "uvicorn>=0.23", "httpx>=0.24"]
+
+[project.urls]
+Documentation = "https://github.com/example/bazi-jiedu#readme"
+Source = "https://github.com/example/bazi-jiedu"
+
+[project.scripts]
+bazi-jiedu = "bazi_jiedu.interfaces.cli:main"
+bazi-jiedu-skill = "bazi_jiedu.interfaces.skill:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bazi_jiedu*"]
+
+[tool.setuptools.package-data]
+bazi_jiedu = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "N", "ANN"]
+ignore = [
+    "ANN401",  # 插件体系与动态适配层需要 Any
+]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["bazi_jiedu"]
+mypy_path = "src"
+strict = true
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+# 可选依赖缺失时模块级名字为 None，静态检查放宽
+module = ["bazi_jiedu.interfaces.api.fastapi_app"]
+disallow_untyped_defs = false

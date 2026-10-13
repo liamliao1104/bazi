@@ -1,0 +1,97 @@
+<!-- 输入表单 -->
+<view class="card" wx:if="{{phase === 'idle' || phase === 'error'}}">
+  <view class="row">
+    <text class="label">出生日期</text>
+    <picker mode="date" value="{{birth.date}}" start="1900-01-01" end="2100-12-31" bindchange="onDateChange">
+      <view class="picker">{{birth.date}}（公历）</view>
+    </picker>
+  </view>
+  <view class="row">
+    <text class="label">出生时间</text>
+    <picker mode="time" value="{{birth.time}}" bindchange="onTimeChange">
+      <view class="picker">{{birth.time}}</view>
+    </picker>
+  </view>
+  <view class="row">
+    <text class="label">性别</text>
+    <radio-group class="radios" bindchange="onGenderChange">
+      <label><radio value="male" checked="{{birth.gender === 'male'}}" />男</label>
+      <label><radio value="female" checked="{{birth.gender === 'female'}}" />女</label>
+    </radio-group>
+  </view>
+  <view class="row">
+    <text class="label">出生城市</text>
+    <input class="input" value="{{birth.city}}" placeholder="如：雅安" bindinput="onCityInput" />
+  </view>
+  <view class="row">
+    <text class="label">解读方式</text>
+    <picker range="{{audienceOptions}}" range-key="label" value="{{audienceIndex}}" bindchange="onAudienceChange">
+      <view class="picker">{{audienceOptions[audienceIndex].label}}</view>
+    </picker>
+  </view>
+  <view class="hint">按真太阳时排盘，经度按城市自动校正。</view>
+  <button class="primary" bindtap="onSubmit" loading="{{phase === 'running'}}">生成解读</button>
+  <view class="error" wx:if="{{phase === 'error'}}">{{errorMsg}}</view>
+</view>
+
+<!-- 进度 -->
+<view class="card" wx:if="{{phase === 'running'}}">
+  <view class="progress-text">正在解读…{{progress.percent}}%</view>
+  <progress percent="{{progress.percent}}" stroke-width="6" activeColor="#8b5e3c" />
+  <view class="hint">已完成 {{progress.done}} / {{progress.total}} 节</view>
+  <view class="hint" wx:if="{{progress.total > 1}}">共需 1–3 分钟，可以离开页面稍后回来</view>
+</view>
+
+<!-- 报告 -->
+<block wx:if="{{phase === 'done' && report}}">
+  <view class="card head">
+    <view class="h1">{{report.chartSummary.eightCharacters}}</view>
+    <view class="meta">
+      日主 {{report.chartSummary.dayMaster}}（{{report.chartSummary.dayMasterElement}}） ｜
+      日主旺衰 {{report.chartSummary.dayMasterStrength.level}}
+    </view>
+    <view class="meta" wx:if="{{report.meta}}">
+      生成策略 {{report.meta.strategy}} ｜ 模型调用 {{report.meta.llmCalls}} 次
+    </view>
+  </view>
+
+  <view class="card warn" wx:if="{{warnings.length}}">
+    <view wx:for="{{warnings}}" wx:key="index" class="hint">
+      {{item.section}}：{{item.reason}}
+    </view>
+  </view>
+
+  <view class="card chapter" wx:for="{{report.sections}}" wx:key="key">
+    <view class="h2">{{index + 1}}. {{item.title}}</view>
+
+    <view class="unavailable" wx:if="{{item.status !== 'ok'}}">本节未能生成，已如实标注。</view>
+
+    <block wx:else>
+      <view class="takeaway" wx:if="{{item.summary}}">{{item.summary}}</view>
+
+      <view class="verdict" wx:for="{{item.verdicts}}" wx:for-item="v" wx:key="index">
+        <view class="verdict-text">{{v.index}}. {{v.verdict}}</view>
+        <view class="because">{{v.because}}</view>
+        <view class="counter" wx:if="{{v.counter}}">反证：{{v.counter}}</view>
+      </view>
+
+      <view class="conclusion" wx:if="{{item.conclusion}}">{{item.conclusion}}</view>
+
+      <view class="terms" wx:if="{{item.terms.length}}">
+        <view class="terms-title">术语说明（{{item.terms.length}} 条）</view>
+        <view class="term" wx:for="{{item.terms}}" wx:for-item="t" wx:key="term">
+          <text class="term-name">{{t.term}}</text>{{t.explain}}
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="card disclaimer">
+    <view class="disclaimer-title">免责声明</view>
+    {{report.disclaimer.text}}
+  </view>
+
+  <view class="tools">
+    <button bindtap="onReset">再算一个</button>
+  </view>
+</block>

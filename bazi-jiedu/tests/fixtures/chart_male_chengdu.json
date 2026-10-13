@@ -1,0 +1,738 @@
+{
+  "profile": {
+    "localTime": "1985-11-08 06:15:00",
+    "solarDate": "1985-11-08",
+    "gender": "male",
+    "genderLabel": "男",
+    "location": {
+      "name": "四川省成都",
+      "longitude": 104.0668,
+      "latitude": 30.5728,
+      "timezoneOffset": 8.0
+    },
+    "lunar": {
+      "year": 1985,
+      "month": 9,
+      "day": 26,
+      "isLeapMonth": false,
+      "monthName": "九月",
+      "dayName": "廿六",
+      "yearGanZhi": "乙丑",
+      "zodiac": "牛",
+      "text": "农历乙丑年九月廿六"
+    }
+  },
+  "calendar": {
+    "clockTime": "1985-11-08 06:15:00",
+    "standardTime": "1985-11-08 06:15:00",
+    "trueSolarTime": "1985-11-08 05:27:34",
+    "utcTime": "1985-11-07 22:15:00",
+    "longitudeOffsetMinutes": -63.73,
+    "equationOfTimeMinutes": 16.31,
+    "dstOffsetHours": 0.0,
+    "useTrueSolarTime": true,
+    "solarTerm": "立冬",
+    "jieStartTime": "1985-11-07 19:29:30",
+    "nextJieTime": "1985-12-07 12:16:21",
+    "solarYear": 1985,
+    "isLateZi": false,
+    "dayBasisDate": "1985-11-08"
+  },
+  "pillars": {
+    "year": {
+      "role": "year",
+      "label": "年柱",
+      "ganZhi": "乙丑",
+      "stem": "乙",
+      "branch": "丑",
+      "stemElement": "木",
+      "branchElement": "土",
+      "tenGod": "偏财",
+      "naYin": "海中金",
+      "starStage": "养",
+      "selfStage": "衰",
+      "hiddenStems": [
+        {
+          "stem": "己",
+          "tenGod": "偏印",
+          "level": "本气",
+          "weight": 60
+        },
+        {
+          "stem": "癸",
+          "tenGod": "食神",
+          "level": "中气",
+          "weight": 25
+        },
+        {
+          "stem": "辛",
+          "tenGod": "比肩",
+          "level": "余气",
+          "weight": 15
+        }
+      ]
+    },
+    "month": {
+      "role": "month",
+      "label": "月柱",
+      "ganZhi": "丁亥",
+      "stem": "丁",
+      "branch": "亥",
+      "stemElement": "火",
+      "branchElement": "水",
+      "tenGod": "七杀",
+      "naYin": "屋上土",
+      "starStage": "沐浴",
+      "selfStage": "胎",
+      "hiddenStems": [
+        {
+          "stem": "壬",
+          "tenGod": "伤官",
+          "level": "本气",
+          "weight": 70
+        },
+        {
+          "stem": "甲",
+          "tenGod": "正财",
+          "level": "中气",
+          "weight": 30
+        }
+      ]
+    },
+    "day": {
+      "role": "day",
+      "label": "日柱",
+      "ganZhi": "辛亥",
+      "stem": "辛",
+      "branch": "亥",
+      "stemElement": "金",
+      "branchElement": "水",
+      "tenGod": "日主",
+      "naYin": "钗钏金",
+      "starStage": "沐浴",
+      "selfStage": "沐浴",
+      "hiddenStems": [
+        {
+          "stem": "壬",
+          "tenGod": "伤官",
+          "level": "本气",
+          "weight": 70
+        },
+        {
+          "stem": "甲",
+          "tenGod": "正财",
+          "level": "中气",
+          "weight": 30
+        }
+      ]
+    },
+    "hour": {
+      "role": "hour",
+      "label": "时柱",
+      "ganZhi": "辛卯",
+      "stem": "辛",
+      "branch": "卯",
+      "stemElement": "金",
+      "branchElement": "木",
+      "tenGod": "比肩",
+      "naYin": "松柏木",
+      "starStage": "绝",
+      "selfStage": "绝",
+      "hiddenStems": [
+        {
+          "stem": "乙",
+          "tenGod": "偏财",
+          "level": "本气",
+          "weight": 100
+        }
+      ]
+    }
+  },
+  "summary": {
+    "eightCharacters": "乙丑 丁亥 辛亥 辛卯",
+    "dayMaster": "辛",
+    "dayMasterElement": "金",
+    "elementDistribution": {
+      "木": 2,
+      "火": 1,
+      "土": 1,
+      "金": 2,
+      "水": 2
+    },
+    "elementWeights": {
+      "木": 32.5,
+      "火": 12.5,
+      "土": 7.5,
+      "金": 26.9,
+      "水": 20.6
+    }
+  },
+  "luckStart": {
+    "direction": "backward",
+    "directionLabel": "逆行",
+    "years": 0,
+    "months": 1,
+    "days": 24,
+    "startYear": 1986,
+    "startAge": 2,
+    "startAgeReal": 0,
+    "description": "出生后 0 年 1 个月 24 天起运（虚岁 2 岁）"
+  },
+  "luckCycles": [
+    {
+      "index": 1,
+      "ganZhi": "丙戌",
+      "tenGod": "正官",
+      "starStage": "冠带",
+      "startAge": 2,
+      "endAge": 11,
+      "startYear": 1986,
+      "endYear": 1995
+    },
+    {
+      "index": 2,
+      "ganZhi": "乙酉",
+      "tenGod": "偏财",
+      "starStage": "临官",
+      "startAge": 12,
+      "endAge": 21,
+      "startYear": 1996,
+      "endYear": 2005
+    },
+    {
+      "index": 3,
+      "ganZhi": "甲申",
+      "tenGod": "正财",
+      "starStage": "帝旺",
+      "startAge": 22,
+      "endAge": 31,
+      "startYear": 2006,
+      "endYear": 2015
+    },
+    {
+      "index": 4,
+      "ganZhi": "癸未",
+      "tenGod": "食神",
+      "starStage": "衰",
+      "startAge": 32,
+      "endAge": 41,
+      "startYear": 2016,
+      "endYear": 2025
+    },
+    {
+      "index": 5,
+      "ganZhi": "壬午",
+      "tenGod": "伤官",
+      "starStage": "病",
+      "startAge": 42,
+      "endAge": 51,
+      "startYear": 2026,
+      "endYear": 2035
+    },
+    {
+      "index": 6,
+      "ganZhi": "辛巳",
+      "tenGod": "比肩",
+      "starStage": "死",
+      "startAge": 52,
+      "endAge": 61,
+      "startYear": 2036,
+      "endYear": 2045
+    },
+    {
+      "index": 7,
+      "ganZhi": "庚辰",
+      "tenGod": "劫财",
+      "starStage": "墓",
+      "startAge": 62,
+      "endAge": 71,
+      "startYear": 2046,
+      "endYear": 2055
+    },
+    {
+      "index": 8,
+      "ganZhi": "己卯",
+      "tenGod": "偏印",
+      "starStage": "绝",
+      "startAge": 72,
+      "endAge": 81,
+      "startYear": 2056,
+      "endYear": 2065
+    },
+    {
+      "index": 9,
+      "ganZhi": "戊寅",
+      "tenGod": "正印",
+      "starStage": "胎",
+      "startAge": 82,
+      "endAge": 91,
+      "startYear": 2066,
+      "endYear": 2075
+    },
+    {
+      "index": 10,
+      "ganZhi": "丁丑",
+      "tenGod": "七杀",
+      "starStage": "养",
+      "startAge": 92,
+      "endAge": 101,
+      "startYear": 2076,
+      "endYear": 2085
+    }
+  ],
+  "annualLucks": [
+    {
+      "year": 2024,
+      "age": 40,
+      "ganZhi": "甲辰",
+      "tenGod": "正财",
+      "starStage": "墓",
+      "naYin": "覆灯火"
+    },
+    {
+      "year": 2025,
+      "age": 41,
+      "ganZhi": "乙巳",
+      "tenGod": "偏财",
+      "starStage": "死",
+      "naYin": "覆灯火"
+    },
+    {
+      "year": 2026,
+      "age": 42,
+      "ganZhi": "丙午",
+      "tenGod": "正官",
+      "starStage": "病",
+      "naYin": "天河水"
+    },
+    {
+      "year": 2027,
+      "age": 43,
+      "ganZhi": "丁未",
+      "tenGod": "七杀",
+      "starStage": "衰",
+      "naYin": "天河水"
+    },
+    {
+      "year": 2028,
+      "age": 44,
+      "ganZhi": "戊申",
+      "tenGod": "正印",
+      "starStage": "帝旺",
+      "naYin": "大驿土"
+    },
+    {
+      "year": 2029,
+      "age": 45,
+      "ganZhi": "己酉",
+      "tenGod": "偏印",
+      "starStage": "临官",
+      "naYin": "大驿土"
+    },
+    {
+      "year": 2030,
+      "age": 46,
+      "ganZhi": "庚戌",
+      "tenGod": "劫财",
+      "starStage": "冠带",
+      "naYin": "钗钏金"
+    },
+    {
+      "year": 2031,
+      "age": 47,
+      "ganZhi": "辛亥",
+      "tenGod": "比肩",
+      "starStage": "沐浴",
+      "naYin": "钗钏金"
+    }
+  ],
+  "extras": {
+    "kongWang": {
+      "day": {
+        "basis": "日柱（辛亥）",
+        "xun": "甲辰",
+        "voidBranches": [
+          "寅",
+          "卯"
+        ],
+        "hitPillars": [
+          "时柱"
+        ],
+        "description": "以日柱起旬，空亡在寅、卯，命中时柱"
+      },
+      "year": {
+        "basis": "年柱（乙丑）",
+        "xun": "甲子",
+        "voidBranches": [
+          "戌",
+          "亥"
+        ],
+        "hitPillars": [
+          "月柱",
+          "日柱"
+        ],
+        "description": "以年柱起旬，空亡在戌、亥，命中月柱、日柱"
+      }
+    },
+    "tenGods": {
+      "dayMaster": "辛",
+      "dayMasterElement": "金",
+      "stemCounts": {
+        "比肩": 1,
+        "劫财": 0,
+        "食神": 0,
+        "伤官": 0,
+        "偏财": 1,
+        "正财": 0,
+        "七杀": 1,
+        "正官": 0,
+        "偏印": 0,
+        "正印": 0
+      },
+      "hiddenCounts": {
+        "比肩": 1,
+        "劫财": 0,
+        "食神": 1,
+        "伤官": 2,
+        "偏财": 1,
+        "正财": 2,
+        "七杀": 0,
+        "正官": 0,
+        "偏印": 1,
+        "正印": 0
+      },
+      "distribution": [
+        {
+          "pillar": "year",
+          "position": "天干",
+          "stem": "乙",
+          "tenGod": "偏财"
+        },
+        {
+          "pillar": "year",
+          "position": "本气",
+          "stem": "己",
+          "tenGod": "偏印"
+        },
+        {
+          "pillar": "year",
+          "position": "中气",
+          "stem": "癸",
+          "tenGod": "食神"
+        },
+        {
+          "pillar": "year",
+          "position": "余气",
+          "stem": "辛",
+          "tenGod": "比肩"
+        },
+        {
+          "pillar": "month",
+          "position": "天干",
+          "stem": "丁",
+          "tenGod": "七杀"
+        },
+        {
+          "pillar": "month",
+          "position": "本气",
+          "stem": "壬",
+          "tenGod": "伤官"
+        },
+        {
+          "pillar": "month",
+          "position": "中气",
+          "stem": "甲",
+          "tenGod": "正财"
+        },
+        {
+          "pillar": "day",
+          "position": "本气",
+          "stem": "壬",
+          "tenGod": "伤官"
+        },
+        {
+          "pillar": "day",
+          "position": "中气",
+          "stem": "甲",
+          "tenGod": "正财"
+        },
+        {
+          "pillar": "hour",
+          "position": "天干",
+          "stem": "辛",
+          "tenGod": "比肩"
+        },
+        {
+          "pillar": "hour",
+          "position": "本气",
+          "stem": "乙",
+          "tenGod": "偏财"
+        }
+      ]
+    },
+    "hiddenStems": {
+      "year": {
+        "branch": "丑",
+        "items": [
+          {
+            "stem": "己",
+            "element": "土",
+            "tenGod": "偏印",
+            "level": "本气",
+            "weight": 60
+          },
+          {
+            "stem": "癸",
+            "element": "水",
+            "tenGod": "食神",
+            "level": "中气",
+            "weight": 25
+          },
+          {
+            "stem": "辛",
+            "element": "金",
+            "tenGod": "比肩",
+            "level": "余气",
+            "weight": 15
+          }
+        ]
+      },
+      "month": {
+        "branch": "亥",
+        "items": [
+          {
+            "stem": "壬",
+            "element": "水",
+            "tenGod": "伤官",
+            "level": "本气",
+            "weight": 70
+          },
+          {
+            "stem": "甲",
+            "element": "木",
+            "tenGod": "正财",
+            "level": "中气",
+            "weight": 30
+          }
+        ]
+      },
+      "day": {
+        "branch": "亥",
+        "items": [
+          {
+            "stem": "壬",
+            "element": "水",
+            "tenGod": "伤官",
+            "level": "本气",
+            "weight": 70
+          },
+          {
+            "stem": "甲",
+            "element": "木",
+            "tenGod": "正财",
+            "level": "中气",
+            "weight": 30
+          }
+        ]
+      },
+      "hour": {
+        "branch": "卯",
+        "items": [
+          {
+            "stem": "乙",
+            "element": "木",
+            "tenGod": "偏财",
+            "level": "本气",
+            "weight": 100
+          }
+        ]
+      }
+    },
+    "naYin": {
+      "year": {
+        "ganZhi": "乙丑",
+        "naYin": "海中金"
+      },
+      "month": {
+        "ganZhi": "丁亥",
+        "naYin": "屋上土"
+      },
+      "day": {
+        "ganZhi": "辛亥",
+        "naYin": "钗钏金"
+      },
+      "hour": {
+        "ganZhi": "辛卯",
+        "naYin": "松柏木"
+      }
+    },
+    "twelveStages": {
+      "dayMasterStage": {
+        "stem": "辛",
+        "items": {
+          "year": "养",
+          "month": "沐浴",
+          "day": "沐浴",
+          "hour": "绝"
+        }
+      },
+      "selfStage": {
+        "year": "衰",
+        "month": "胎",
+        "day": "沐浴",
+        "hour": "绝"
+      },
+      "hiddenStage": {
+        "year": {
+          "己": "墓",
+          "癸": "冠带",
+          "辛": "养"
+        },
+        "month": {
+          "壬": "临官",
+          "甲": "长生"
+        },
+        "day": {
+          "壬": "临官",
+          "甲": "长生"
+        },
+        "hour": {
+          "乙": "临官"
+        }
+      },
+      "dayMasterIndex": 7
+    },
+    "elementStrength": {
+      "rawCounts": {
+        "木": 2,
+        "火": 1,
+        "土": 1,
+        "金": 2,
+        "水": 2
+      },
+      "weights": {
+        "木": 32.5,
+        "火": 12.5,
+        "土": 7.5,
+        "金": 26.9,
+        "水": 20.6
+      },
+      "strongest": "木",
+      "weakest": "土",
+      "present": [
+        "木",
+        "火",
+        "土",
+        "金",
+        "水"
+      ],
+      "missing": [],
+      "dayMasterElement": "金"
+    },
+    "shenSha": {
+      "items": [
+        {
+          "name": "太极贵人",
+          "category": "贵人",
+          "note": "口诀：甲乙生人子午中，丙丁鸡兔定亨通，戊己两干临四季，庚辛寅亥禄丰隆",
+          "hits": [
+            {
+              "pillar": "year",
+              "position": "年柱地支",
+              "symbol": "丑"
+            }
+          ]
+        },
+        {
+          "name": "天德贵人",
+          "category": "贵人",
+          "note": "以月支查天干或地支，主福德庇佑",
+          "hits": [
+            {
+              "pillar": "year",
+              "position": "年柱地支",
+              "symbol": "丑"
+            }
+          ]
+        },
+        {
+          "name": "驿马",
+          "category": "出行",
+          "note": "主奔波、迁徙、变动",
+          "hits": [
+            {
+              "pillar": "month",
+              "position": "月柱地支",
+              "symbol": "亥"
+            },
+            {
+              "pillar": "day",
+              "position": "日柱地支",
+              "symbol": "亥"
+            }
+          ]
+        },
+        {
+          "name": "华盖",
+          "category": "文艺",
+          "note": "主孤高、艺术、宗教哲学缘",
+          "hits": [
+            {
+              "pillar": "year",
+              "position": "年柱地支",
+              "symbol": "丑"
+            }
+          ]
+        },
+        {
+          "name": "灾煞",
+          "category": "凶煞",
+          "note": "主血光疾病之扰",
+          "hits": [
+            {
+              "pillar": "hour",
+              "position": "时柱地支",
+              "symbol": "卯"
+            }
+          ]
+        },
+        {
+          "name": "金舆",
+          "category": "福禄",
+          "note": "主配偶得力、坐享其成",
+          "hits": [
+            {
+              "pillar": "month",
+              "position": "月柱地支",
+              "symbol": "亥"
+            },
+            {
+              "pillar": "day",
+              "position": "日柱地支",
+              "symbol": "亥"
+            }
+          ]
+        }
+      ],
+      "byPillar": {
+        "year": [
+          "太极贵人（年柱地支）",
+          "天德贵人（年柱地支）",
+          "华盖（年柱地支）"
+        ],
+        "month": [
+          "驿马（月柱地支）",
+          "金舆（月柱地支）"
+        ],
+        "day": [
+          "驿马（日柱地支）",
+          "金舆（日柱地支）"
+        ],
+        "hour": [
+          "灾煞（时柱地支）"
+        ]
+      },
+      "totalCount": 8
+    }
+  }
+}
