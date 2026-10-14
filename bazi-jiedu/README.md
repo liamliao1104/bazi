@@ -75,6 +75,10 @@ cp .env.example .env && ${EDITOR:-vi} .env      # 填 BAZI_JIEDU_ZHIPU_API_KEY
 #     而那个错误要到主力档真正失败时才暴露。这个脚本提前问清楚。
 python tools/probe_models.py
 
+# 1c. 可选：觉得生成太慢时，先量一遍再动手（换模型/改层数后复测同一命令即可）。
+#     走生产代码路径真实调用，会计费：单节约 5 千 token、整份约 3.5 万/模型。
+python tools/bench_latency.py --models glm-4.6,glm-4.5-air --sections life_blueprint
+
 # 2. 拿到一份排盘结果。本项目**不自行排盘**，排盘永远由 bazi-api 负责。
 cd ../bazi-api
 PYTHONPATH=src python3 -m bazi cast \
@@ -152,6 +156,7 @@ print(report.redacted().to_dict())          # 脱敏版（JSON 导出与 Markdow
 | [提示词工程](./docs/prompt-design.md) | 系统提示词模板、事实注入格式、输出校验、安全防线、成本优化 |
 | [小程序接入](./docs/miniprogram.md) | 域名/备案/HTTPS 约束、轮询而非 SSE 的理由、必须显式传的三个参数、鉴权与部署清单 |
 | [趣味解读方案](./docs/proposal-fun-reading.md) | 第三套章节集的评估过程与落地偏差记录（已实施） |
+| [生成耗时](./docs/perf-latency.md) | 端到端实测基线（现状 100 秒）、层结构为何是瓶颈、压到 30 秒的路径与代价 |
 
 ---
 
