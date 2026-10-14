@@ -11,7 +11,15 @@
 #   解读是异步任务+轮询模型，HTTP 请求都是立即返回的短请求，
 #   长耗时的活在后台上作线程里，用不上异步框架。）
 
-FROM python:3.12-slim
+# 基础镜像**钉到摘要**，不用浮动 tag。
+# 理由（2026-10-14 实测）：`python:3.12-slim` 是浮动 tag，上游一更新，平台侧缓存的
+# 清单就可能与仓库里的 blob 对不上，推送阶段报
+#   error from registry: blob unknown to registry - sha256:...
+# 本次即踩此坑（08:54 失败、原样重试 09:03 成功）。钉摘要后基础层永远解析到同一份，
+# 推送时稳定命中「Layer already exists」，这类"重试就好"的瞬时错误不再出现。
+# 代价：不再自动吃到基础镜像的安全更新 —— 升级即改下面这行摘要，取值方法：
+#   docker buildx imagetools inspect python:3.12-slim   → 取 Digest
+FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
 
 WORKDIR /app
 
@@ -42,4 +50,10 @@ EXPOSE 8080
 # 云托管通过 PORT 环境变量告知监听端口，缺省 8080。
 # --cors 取自 BAZI_JIEDU_CORS，缺省 *（CORS 不是访问控制，
 # 访问控制由 AUTH_MODE 与"是否开放公网"两件事决定；如需收紧可在控制台设）。
-CMD ["sh", "-c", "python3 -m bazi_jiedu serve --host 0.0.0.0 --port ${PORT:-8080} --cors ${BAZI_JIEDU_CORS:-*}"]
+#
+# ⚠️ `"${BAZI_JIEDU_CORS:-*}"` 的**引号不能去掉**（2026-10-14 发现并修复）：
+# 未加引号时 sh 会对展开结果做路径展开，而该变量在容器里未设置 → 得到裸 `*`
+# → 在 WORKDIR /app 下被展开成目录 `src`，于是服务实际启动参数是 `--cors src`。
+# 表现为：服务照常起来、日志无异常，但 CORS 只放行来源 "src"（等于配错）。
+# 实测复现：mkdir src && sh -c 'echo ${X:-*}' → src；加引号 → *。
+CMD ["sh", "-c", "python3 -m bazi_jiedu serve --host 0.0.0.0 --port ${PORT:-8080} --cors \"${BAZI_JIEDU_CORS:-*}\""]
