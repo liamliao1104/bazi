@@ -2,8 +2,11 @@
  * 命局简评 —— 由命盘数据自动归纳的提示性文字。
  *
  * 说明：后端只负责「排盘 + 客观分析」（四柱、五行力量、十神、神煞、大运），
- * 不做主观断语。这里的简评是把这些**客观指标**串成一段便于阅读的归纳，
+ * 不做主观断语。这里的简评从这些**客观指标**里挑一部分串成便于阅读的归纳，
  * 不引入任何额外命理判断，因此措辞保持克制，仅供学习参考。
+ *
+ * 刻意不纳入神煞：排盘结果自 2026-10-14 起不再展示「神煞 · 空亡」，
+ * 简评里也就不提神煞 —— 否则会出现「文字提了、界面上却没有对应可看」的悬空描述。
  */
 
 import type { ChartResponse } from '../api/types'
@@ -59,16 +62,7 @@ export function buildInterpretation(chart: ChartResponse): string {
     }
   }
 
-  // 4. 神煞提示
-  const shenSha = extras.shenSha
-  if (shenSha && shenSha.items.length > 0) {
-    const names = shenSha.items.slice(0, 5).map((i) => i.name)
-    sentences.push(
-      `命局见${names.join('、')}${shenSha.items.length > names.length ? '等' : ''}神煞，具体取用需结合格局喜忌综合判断。`,
-    )
-  }
-
-  // 5. 大运走向
+  // 4. 大运走向
   if (luckStart) {
     const first = luckCycles[0]
     const tail = first
@@ -79,7 +73,7 @@ export function buildInterpretation(chart: ChartResponse): string {
     )
   }
 
-  // 6. 五行数据一览（保证至少有一句实质内容）
+  // 5. 五行数据一览（保证至少有一句实质内容）
   if (sentences.length === 1) {
     const dist = ELEMENT_ORDER.map((e) => `${e}${summary.elementWeights[e] ?? 0}%`).join('、')
     sentences.push(`五行力量分布：${dist}。`)

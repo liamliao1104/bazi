@@ -33,7 +33,7 @@ bazi-miniapp/
 │   │   └── readingSession.ts # 命盘跨页传递 + 解读结果会话内缓存
 │   ├── components/
 │   │   ├── BirthForm/       # 出生信息表单（含农历三段选择器、城市联想）
-│   │   ├── ChartResult/     # 排盘结果（四柱/神煞/五行/真太阳时/简评/大运/流年）
+│   │   ├── ChartResult/     # 排盘结果（四柱/五行/真太阳时/简评/大运/流年；不含神煞空亡，见下）
 │   │   ├── ReadingReport/   # 解读报告渲染（章节/断语/理由/反证/术语/免责声明）
 │   │   └── AppFooter/       # 页脚
 │   ├── pages/
@@ -144,6 +144,22 @@ npm run typecheck      # tsc --noEmit
 | `web/src/pages/Home.tsx` | `src/pages/index/` | Hero / 示例命盘 / 排盘流程 |
 | `web/src/pages/Paipan.tsx` | `src/pages/paipan/` + `components/BirthForm` | 表单校验、农历预选、防抖联想等逻辑一致 |
 | `web/src/components/ChartResult.tsx` | `src/components/ChartResult/` | 桌面双栏 → 移动单列；大运/流年改横向滚动 |
+| `web/src/components/Footer.tsx` | `src/components/AppFooter/` | 措辞与署名一致 |
+
+**两端一致的口径（2026-10-14 起）**：
+
+- **品牌署名统一为「真我能量」**：web 版 `Footer.tsx` 与 `index.html` 的 `<title>`、
+  小程序 `AppFooter/` 三处同口径（web 侧原为「乾坤学堂」）。
+  页脚那句「一柱知命，八字观乾坤」里的「乾坤」是天地之意，与旧品牌名无关，两端口径一致、均未改动。
+- **都不展示「神煞 · 空亡」**（产品决定）。接口照常返回
+  `extras.shenSha` / `extras.kongWang`，只是不渲染；页面文案与「命局简评」
+  （`lib/interpret.ts`）也已同步去掉神煞相关描述 —— 该文件与 web 版**逐行一致**，
+  改动必须两侧同步。要恢复展示，把那段 JSX 加回 web 版 `ChartResult.tsx` 与
+  小程序 `components/ChartResult/index.tsx` 的 `PillarBoard` 末尾（样式在 git 历史里），
+  并把神煞归纳句一并加回两端。
+
+**仍属刻意的差异**：小程序**接入了命理解读**（见下节），web 版不接
+（2026-10-13 项目 owner 决策，原因见 `../bazi-jiedu/deploy/cloudrun/README.md` 第四节）。
 
 移动端交互适配：
 

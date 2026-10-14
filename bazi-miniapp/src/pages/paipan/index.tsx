@@ -80,7 +80,7 @@ export default function Paipan() {
         <Text className='paipan-eyebrow'>排 盘 · 起 局</Text>
         <Text className='paipan-title'>生辰排盘</Text>
         <Text className='paipan-sub'>
-          填写出生信息，由排盘引擎换算真太阳时并定盘，生成四柱、五行强弱、十神神煞与大运流年。
+          填写出生信息，由排盘引擎换算真太阳时并定盘，生成四柱、五行强弱、十神与大运流年。
         </Text>
       </View>
 
@@ -126,7 +126,7 @@ export default function Paipan() {
           <View className='card result-placeholder'>
             <Text className='card-title'>命盘将在此生成</Text>
             <Text className='result-text'>
-              填写上方出生信息后点击「开始排盘」，将展示四柱命盘、命局简评、五行强弱、真太阳时换算、大运流年与神煞空亡。
+              填写上方出生信息后点击「开始排盘」，将展示四柱命盘、命局简评、五行强弱、真太阳时换算与大运流年。
             </Text>
             <View className='placeholder-pillars'>
               {PLACEHOLDER_PILLARS.map((label) => (

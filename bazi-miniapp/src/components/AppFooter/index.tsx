@@ -18,7 +18,7 @@ export default function AppFooter() {
       </Text>
       <View className='footer-divider' />
       <View className='footer-bottom'>
-        <Text>2026 八字命理 · 乾坤学堂 版权所有</Text>
+        <Text>2026 八字命理 · 真我能量 版权所有</Text>
         <Text>本页内容仅供传统文化学习参考，不构成任何决策依据</Text>
       </View>
     </View>

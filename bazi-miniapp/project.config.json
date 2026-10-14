@@ -1,7 +1,7 @@
 {
   "miniprogramRoot": "dist/",
   "projectname": "bazi-miniapp",
-  "description": "八字排盘小程序 · 四柱 / 五行 / 神煞 / 大运流年",
+  "description": "八字排盘小程序 · 四柱 / 五行 / 大运流年",
   "appid": "wxce3583414bf9cb61",
   "setting": {
     "urlCheck": false,

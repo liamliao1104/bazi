@@ -34,7 +34,7 @@ export default function Footer() {
       </div>
       <div className="footer-divider" />
       <div className="footer-bottom">
-        <span>2026 八字命理 · 乾坤学堂 版权所有</span>
+        <span>2026 八字命理 · 真我能量 版权所有</span>
         <span>本页内容仅供传统文化学习参考，不构成任何决策依据</span>
       </div>
     </footer>

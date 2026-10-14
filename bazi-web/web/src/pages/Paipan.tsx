@@ -314,7 +314,7 @@ export default function Paipan() {
         <span className="paipan-eyebrow">排 盘 · 起 局</span>
         <h1 className="paipan-title">生辰排盘</h1>
         <p className="paipan-sub">
-          填写出生信息，由排盘引擎换算真太阳时并定盘，生成四柱、五行强弱、十神神煞与大运流年。
+          填写出生信息，由排盘引擎换算真太阳时并定盘，生成四柱、五行强弱、十神与大运流年。
         </p>
       </section>
 
@@ -563,7 +563,7 @@ export default function Paipan() {
               <span className="result-title">命盘将在此生成</span>
               <p className="result-text">
                 填写左侧出生信息后点击「开始排盘」，将展示四柱命盘、命局简评、五行强弱、
-                真太阳时换算、大运流年与神煞空亡。
+                真太阳时换算与大运流年。
               </p>
               <div className="pillars">
                 {['年柱', '月柱', '日柱', '时柱'].map((label) => (

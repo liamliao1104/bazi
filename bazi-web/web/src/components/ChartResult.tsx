@@ -1,3 +1,11 @@
+/**
+ * 结果区各卡片。
+ *
+ * ⚠️ 「神煞 · 空亡」区块**刻意不渲染**（2026-10-14 产品决定，两端一致）。
+ *   接口照常返回 extras.shenSha / extras.kongWang，只是不展示 ——
+ *   要恢复就把下面 PillarBoard 末尾那段加回来（样式 .ss-* 在 git 历史里）。
+ */
+
 import type { ChartResponse, Element, PillarRole } from '../api/types'
 import { ELEMENT_COLOR, ELEMENT_ORDER, elementColorOf } from '../lib/element'
 import { buildInterpretation } from '../lib/interpret'
@@ -8,11 +16,9 @@ interface Props {
   chart: ChartResponse
 }
 
-/** 四柱命盘 + 干支明细 + 神煞空亡（神煞紧接纳音之后，同处一张卡） */
+/** 四柱命盘 + 干支明细 */
 function PillarBoard({ chart }: Props) {
   const { summary, pillars, calendar } = chart
-  const shenSha = chart.extras.shenSha
-  const kongWang = chart.extras.kongWang
 
   return (
     <div className="result-card">
@@ -94,36 +100,6 @@ function PillarBoard({ chart }: Props) {
           ))}
         </div>
       </div>
-
-      <div className="chart-divider" />
-
-      {/* 神煞 · 空亡：并入四柱命盘，紧接纳音之后 */}
-      <div className="result-head">
-        <span className="result-subtitle">神煞 · 空亡</span>
-        <span className="result-note">共命中 {shenSha?.totalCount ?? 0} 处</span>
-      </div>
-
-      {kongWang && (
-        <p className="result-text">
-          {kongWang.day.description}；{kongWang.year.description}。
-        </p>
-      )}
-
-      {shenSha && shenSha.items.length > 0 ? (
-        <div className="ss-list">
-          {shenSha.items.map((item) => (
-            <div key={item.name} className="ss-row">
-              <span className="ss-name">{item.name}</span>
-              <span className="ss-cat">{item.category}</span>
-              <span className="ss-hits">
-                {item.hits.map((h) => `${h.position}${h.symbol ? `（${h.symbol}）` : ''}`).join('、')}
-              </span>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <p className="result-text">四柱未见规则内的神煞。</p>
-      )}
     </div>
   )
 }

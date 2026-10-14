@@ -71,6 +71,15 @@ echo "[bazi] 以可编辑模式安装 bazi-jiedu（解读后端）"
 if [ "$DEV" -eq 1 ]; then
   echo "[bazi] --dev：安装自检工具链（pytest / ruff / mypy，见 requirements-dev.txt）"
   "$VENV/bin/python" -m pip install -q -r "$ROOT/requirements-dev.txt"
+
+  # 还要装两个包自己的 dev 可选依赖（fastapi / uvicorn / httpx）。
+  # 理由：mypy --strict 会检查 interfaces/api/fastapi_app.py —— 那是 FastAPI 适配器，
+  # 生产镜像刻意不用它（核心零第三方依赖），但源码在仓库里，就得被类型检查覆盖。
+  # 不装 fastapi 时该文件会报 import-not-found + unused-ignore + untyped-decorator，
+  # 于是「mypy --strict 零错误」这条基线按文档流程**复现不出来**。
+  # 依赖清单不在这里另写一份：直接复用两个 pyproject 已声明的 [dev] 额外项。
+  echo "[bazi] --dev：安装 dev 可选依赖（fastapi / uvicorn / httpx）"
+  "$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-api[dev]" -e "$ROOT/bazi-jiedu[dev]"
 fi
 
 echo "[bazi] 完成，校验安装结果："

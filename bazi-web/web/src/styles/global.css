@@ -362,7 +362,7 @@ html, body { background: var(--ink); }
 }
 /* 上排：四柱命盘在左，真太阳时历法 / 五行 / 命局简评在右
    align-items: stretch 让两栏等高，右栏 space-between 把末张卡压到底边，
-   从而使「命局简评」与「神煞·空亡」的下边线保持水平 */
+   从而使「命局简评」的下边线与左卡底边保持水平 */
 .result-top {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -373,8 +373,9 @@ html, body { background: var(--ink); }
   display: flex; flex-direction: column; gap: 24px;
   justify-content: space-between;
 }
-/* 左卡随行高等高后，把多余高度均匀摊进各区块间距，避免底部堆积空白 */
-.result-top > .result-card { justify-content: space-between; }
+/* 左卡随行高等高；神煞区块移除后左卡内容变少，改顶对齐，
+   多余高度留白在卡片底部（space-between 会把留白摊进中间，观感更差） */
+.result-top > .result-card { justify-content: flex-start; }
 .result-card {
   display: flex; flex-direction: column; gap: 20px;
   padding: 32px;
@@ -388,10 +389,6 @@ html, body { background: var(--ink); }
 .result-title {
   font-family: var(--font-serif); font-weight: 600;
   font-size: 18px; color: var(--cream);
-}
-.result-subtitle {
-  font-family: var(--font-serif); font-weight: 600;
-  font-size: 15px; color: var(--cream);
 }
 .result-note {
   font-family: var(--font-sans); font-weight: 400;
@@ -672,28 +669,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 .luck-year-top {
   font-family: var(--font-sans); font-weight: 500;
   font-size: 12px; white-space: nowrap; color: var(--muted);
-}
-
-/* 神煞列表 */
-.ss-list { display: flex; flex-direction: column; gap: 10px; }
-.ss-row {
-  display: grid; grid-template-columns: 96px 64px 1fr;
-  gap: 12px; align-items: baseline;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--divider-dark);
-}
-.ss-row:last-child { border-bottom: none; padding-bottom: 0; }
-.ss-name {
-  font-family: var(--font-serif); font-weight: 600;
-  font-size: 14px; color: var(--gold-light);
-}
-.ss-cat {
-  font-family: var(--font-sans); font-weight: 400;
-  font-size: 12px; color: var(--faint);
-}
-.ss-hits {
-  font-family: var(--font-sans); font-weight: 400;
-  font-size: 12px; line-height: 20px; color: var(--muted);
 }
 
 /* 下拉滚动条（暗色） */

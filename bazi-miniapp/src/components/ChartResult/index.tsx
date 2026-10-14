@@ -1,7 +1,11 @@
 /**
- * 排盘结果区 —— 与 web 版 components/ChartResult.tsx 结构一致：
- *   四柱命盘（含神煞·空亡）/ 五行强弱 / 真太阳时·历法 / 命局简评 / 大运 / 流年
+ * 排盘结果区 —— 结构参照 web 版 components/ChartResult.tsx：
+ *   四柱命盘 / 五行强弱 / 真太阳时·历法 / 命局简评 / 大运 / 流年
  * 仅把桌面双栏改为移动端单列卡片流；大运、流年改为横向滚动。
+ *
+ * ⚠️ 「神煞 · 空亡」区块**刻意不渲染**（2026-10-14 产品决定，两端一致）。
+ *   接口照常返回 extras.shenSha / extras.kongWang，只是不展示 ——
+ *   要恢复就把 PillarBoard 末尾那段加回来（参考 web 版同位置，样式在 git 历史里）。
  */
 
 import { ScrollView, Text, View } from '@tarojs/components'
@@ -16,11 +20,9 @@ interface Props {
   chart: ChartResponse
 }
 
-/** 四柱命盘 + 干支明细 + 神煞空亡（神煞紧接纳音之后，同处一张卡） */
+/** 四柱命盘 + 干支明细 */
 function PillarBoard({ chart }: Props) {
   const { summary, pillars, calendar } = chart
-  const shenSha = chart.extras.shenSha
-  const kongWang = chart.extras.kongWang
 
   return (
     <View className='card'>
@@ -102,40 +104,6 @@ function PillarBoard({ chart }: Props) {
           ))}
         </View>
       </View>
-
-      <View className='divider' />
-
-      {/* 神煞 · 空亡：并入四柱命盘，紧接纳音之后 */}
-      <View className='card-head'>
-        <Text className='card-subtitle'>神煞 · 空亡</Text>
-        <Text className='card-note'>共命中 {shenSha?.totalCount ?? 0} 处</Text>
-      </View>
-
-      {kongWang && (
-        <Text className='result-text'>
-          {kongWang.day.description}；{kongWang.year.description}。
-        </Text>
-      )}
-
-      {shenSha && shenSha.items.length > 0 ? (
-        <View className='ss-list'>
-          {shenSha.items.map((item) => (
-            <View key={item.name} className='ss-row'>
-              <View className='ss-row-head'>
-                <Text className='ss-name'>{item.name}</Text>
-                <Text className='ss-cat'>{item.category}</Text>
-              </View>
-              <Text className='ss-hits'>
-                {item.hits
-                  .map((h) => `${h.position}${h.symbol ? `（${h.symbol}）` : ''}`)
-                  .join('、')}
-              </Text>
-            </View>
-          ))}
-        </View>
-      ) : (
-        <Text className='result-text'>四柱未见规则内的神煞。</Text>
-      )}
     </View>
   )
 }

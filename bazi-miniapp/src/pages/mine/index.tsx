@@ -32,7 +32,7 @@ export default function Mine() {
     Taro.showModal({
       title: '关于八字命理',
       content:
-        '以传统子平命理为纲，提供四柱排盘、五行强弱、神煞空亡与大运流年展示。\n\n本小程序内容仅供传统文化学习参考，不构成任何决策依据。',
+        '以传统子平命理为纲，提供四柱排盘、五行强弱与大运流年展示。\n\n本小程序内容仅供传统文化学习参考，不构成任何决策依据。',
       showCancel: false,
       confirmText: '知道了',
       confirmColor: '#C9A45C',
