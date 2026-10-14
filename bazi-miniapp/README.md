@@ -30,7 +30,8 @@ bazi-miniapp/
 │   ├── lib/
 │   │   ├── element.ts       # 五行配色（金木水火土）
 │   │   ├── interpret.ts     # 命局简评（由客观指标归纳，与 web 版逐行一致）
-│   │   └── readingSession.ts # 命盘跨页传递 + 解读结果会话内缓存
+│   │   ├── readingSession.ts # 命盘跨页传递 + 解读结果会话内缓存
+│   │   └── warmup.ts        # 后端预唤醒：启动时叫醒两个后端，把冷启动藏在填表期间
 │   ├── components/
 │   │   ├── BirthForm/       # 出生信息表单（含农历三段选择器、城市联想）
 │   │   ├── ChartResult/     # 排盘结果（四柱/五行/真太阳时/简评/大运/流年；不含神煞空亡，见下）
