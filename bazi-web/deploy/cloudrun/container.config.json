@@ -1,0 +1,14 @@
+{
+  "listenPort": 8080,
+  "runtime": "Custom",
+  "policy": "Concurrency",
+  "concurrency": 10,
+  "cpu": 0.5,
+  "mem": 1,
+  "minNum": 0,
+  "maxNum": 3,
+  "envParams": {},
+  "customLogs": "stdout",
+  "initialDelay": 5,
+  "deployModes": ["FULL"]
+}
