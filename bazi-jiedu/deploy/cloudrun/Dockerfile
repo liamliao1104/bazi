@@ -47,7 +47,11 @@ ENV PYTHONPATH=/app/src \
 # 绝不写进镜像、更不写进代码仓库。镜像分层里能看到的一切等于公开。
 EXPOSE 8080
 
-# 云托管通过 PORT 环境变量告知监听端口，缺省 8080。
+# 监听端口缺省 8080。⚠️ 云托管**不会注入 PORT**，应用永远按缺省值监听；
+# 而平台探针/网关打的是控制台「监听端口」配置，不会自动适配应用实际端口。
+# 所以创建版本时「监听端口」必须手填 8080 —— 留默认 80 的后果是
+# Liveness/Readiness probe connection refused，部署被判失败
+# （2026-10-14 实测踩坑；详见 deploy/cloudrun/README.md 第八节）。
 # --cors 取自 BAZI_JIEDU_CORS，缺省 *（CORS 不是访问控制，
 # 访问控制由 AUTH_MODE 与"是否开放公网"两件事决定；如需收紧可在控制台设）。
 #
