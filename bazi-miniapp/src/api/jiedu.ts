@@ -71,16 +71,23 @@ export function fetchJieduSections(audience: JieduAudience = 'beginner'): Promis
 /**
  * 提交解读任务。
  *
- * 受理很快（服务端只是把任务排进队列），所以给 30s 足够；
- * 真正耗时的生成由轮询等待。返回 202 时带 `pollAfterMs`，
- * 命中缓存时直接 200 + `report`（此时不必轮询）。
+ * 受理很快（服务端只是把任务排进队列），真正耗时的生成由轮询等待；
+ * 返回 202 时带 `pollAfterMs`，命中缓存时直接 200 + `report`（此时不必轮询）。
+ *
+ * 超时给 **15 秒**（原为 30 秒）：官方规定小程序/公众号中 `callContainer` 的
+ * 超时**不得超过 15 s**，写更大的值不会生效，只会让代码意图与平台约束脱节。
+ *
+ * 这 15 秒同时是**冷启动的容忍窗口**：两个后端都已改为按需启动
+ * （`minNum: 0`，见 bazi-api / bazi-jiedu 的 deploy/cloudrun/README.md），
+ * 服务缩容到 0 后首次调用要等实例起来。若在窗口内没起来，客户端会以
+ * `NETWORK_ERROR` 失败（`retryable`，可由调用方或用户重试）。
  */
 export function submitReading(payload: JieduSubmitRequest): Promise<JieduTask> {
   return apiRequest<JieduTask>('/v1/readings', {
     service: SERVICE,
     method: 'POST',
     body: payload,
-    timeout: 30000,
+    timeout: 15000,
   })
 }
 

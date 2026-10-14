@@ -9,6 +9,6 @@
   "maxNum": 5,
   "envParams": {},
   "customLogs": "stdout",
-  "initialDelay": 3,
+  "initialDelay": 2,
   "deployModes": ["FULL"]
 }

@@ -5,10 +5,10 @@
   "concurrency": 10,
   "cpu": 1,
   "mem": 2,
-  "minNum": 1,
+  "minNum": 0,
   "maxNum": 1,
   "envParams": {},
   "customLogs": "stdout",
-  "initialDelay": 5,
+  "initialDelay": 2,
   "deployModes": ["FULL"]
 }
