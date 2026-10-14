@@ -1,11 +1,19 @@
 /**
  * 排盘结果区 —— 结构参照 web 版 components/ChartResult.tsx：
- *   四柱命盘 / 五行强弱 / 真太阳时·历法 / 命局简评 / 大运 / 流年
+ *   四柱命盘 / 五行强弱 / 命局简评 / 大运 / 流年
  * 仅把桌面双栏改为移动端单列卡片流；大运、流年改为横向滚动。
  *
- * ⚠️ 「神煞 · 空亡」区块**刻意不渲染**（2026-10-14 产品决定，两端一致）。
- *   接口照常返回 extras.shenSha / extras.kongWang，只是不展示 ——
- *   要恢复就把 PillarBoard 末尾那段加回来（参考 web 版同位置，样式在 git 历史里）。
+ * ⚠️ 两处**刻意的跨端差异**（都是 2026-10-14 产品决定，不是遗漏）：
+ *
+ *   1. 「真太阳时 · 历法」**小程序不展示，web 保留**。
+ *      接口照常返回 calendar / profile.lunar 等字段，只是不渲染。
+ *      要恢复就把 CalendarCard 加回来 —— web 版同位置有完整实现可参照，
+ *      样式（.kv-list / .kv-item / .kv-key / .kv-value）在 git 历史里。
+ *      注意 PillarBoard 的副标题仍用 calendar.solarTerm（节令），那是四柱的分月依据。
+ *
+ *   2. 「神煞 · 空亡」**两端都不展示**。
+ *      接口照常返回 extras.shenSha / extras.kongWang，只是不展示 ——
+ *      要恢复就把 PillarBoard 末尾那段加回来（参考 web 版同位置）。
  */
 
 import { ScrollView, Text, View } from '@tarojs/components'
@@ -148,56 +156,6 @@ function ElementBars({ chart }: Props) {
   )
 }
 
-/** 真太阳时与历法信息 */
-function CalendarCard({ chart }: Props) {
-  const { calendar, profile, input } = chart
-  const lunar = profile.lunar
-  const rows: [string, string][] = [
-    ['出生地', `${profile.location.name}（${profile.location.longitude}°E, ${profile.location.latitude}°N）`],
-    ['公历', profile.solarDate],
-  ]
-  if (lunar) {
-    rows.push([
-      '农历',
-      `${lunar.text} · ${lunar.yearGanZhi}年属${lunar.zodiac}${lunar.isLeapMonth ? '（闰月）' : ''}`,
-    ])
-  }
-  rows.push(
-    [
-      '输入时间',
-      input.birthTimeIsLunar && input.lunar
-        ? `农历${input.lunar.monthName}${input.lunar.dayName} ${input.lunar.time ?? ''}`.trim()
-        : calendar.clockTime,
-    ],
-    ['真太阳时', calendar.trueSolarTime],
-    ['经度修正', `${calendar.longitudeOffsetMinutes} 分钟`],
-    ['均时差', `${calendar.equationOfTimeMinutes} 分钟`],
-    ['夏令时修正', calendar.dstOffsetHours ? `${calendar.dstOffsetHours} 小时` : '无'],
-    ['节令', `${calendar.solarTerm}（交节 ${calendar.jieStartTime}）`],
-    ['下一节', calendar.nextJieTime],
-  )
-
-  return (
-    <View className='card'>
-      <View className='card-head'>
-        <Text className='card-title'>真太阳时 · 历法</Text>
-        <Text className='card-note'>
-          {calendar.useTrueSolarTime ? '已启用真太阳时' : '未启用真太阳时'}
-          {calendar.isLateZi ? ' · 晚子时' : ''}
-        </Text>
-      </View>
-      <View className='kv-list'>
-        {rows.map(([k, v]) => (
-          <View key={k} className='kv-item'>
-            <Text className='kv-key'>{k}</Text>
-            <Text className='kv-value'>{v}</Text>
-          </View>
-        ))}
-      </View>
-    </View>
-  )
-}
-
 /** 大运（横向滑动） */
 function LuckCycles({ chart }: Props) {
   const { luckStart, luckCycles } = chart
@@ -280,12 +238,11 @@ function Interpretation({ chart }: Props) {
   )
 }
 
-/** 结果区：单列卡片流（四柱 → 真太阳时 → 五行 → 简评 → 大运 → 流年） */
+/** 结果区：单列卡片流（四柱 → 五行 → 简评 → 大运 → 流年） */
 export default function ChartResult({ chart }: Props) {
   return (
     <View className='result-col'>
       <PillarBoard chart={chart} />
-      <CalendarCard chart={chart} />
       <ElementBars chart={chart} />
       <Interpretation chart={chart} />
       <LuckCycles chart={chart} />

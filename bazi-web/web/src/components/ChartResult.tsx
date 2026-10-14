@@ -1,9 +1,16 @@
 /**
  * 结果区各卡片。
  *
- * ⚠️ 「神煞 · 空亡」区块**刻意不渲染**（2026-10-14 产品决定，两端一致）。
- *   接口照常返回 extras.shenSha / extras.kongWang，只是不展示 ——
- *   要恢复就把下面 PillarBoard 末尾那段加回来（样式 .ss-* 在 git 历史里）。
+ * ⚠️ 两处产品决定，都不是遗漏：
+ *
+ *   1. 「真太阳时 · 历法」**本页保留展示**，而小程序**刻意不展示**
+ *      （2026-10-14 产品决定）。这是**有意的跨端差异**，不是两端没同步 ——
+ *      小程序侧的 CalendarCard 与其专属样式已移除，恢复方法见
+ *      bazi-miniapp/src/components/ChartResult/index.tsx 头部注释。
+ *
+ *   2. 「神煞 · 空亡」区块**刻意不渲染**（2026-10-14 产品决定，两端一致）。
+ *      接口照常返回 extras.shenSha / extras.kongWang，只是不展示 ——
+ *      要恢复就把下面 PillarBoard 末尾那段加回来（样式 .ss-* 在 git 历史里）。
  */
 
 import type { ChartResponse, Element, PillarRole } from '../api/types'

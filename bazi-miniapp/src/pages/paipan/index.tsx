@@ -106,7 +106,7 @@ export default function Paipan() {
             <View className='card reading-entry'>
               <View className='card-head'>
                 <Text className='card-subtitle'>命理解读</Text>
-                <Text className='card-note'>约需 1～2 分钟</Text>
+                <Text className='card-note'>6 个章节 · 约需 1～2 分钟</Text>
               </View>
               <Text className='result-text'>
                 依据这张命盘逐条给出「断语 + 理由」，每条都能回溯到命盘事实。
@@ -126,7 +126,7 @@ export default function Paipan() {
           <View className='card result-placeholder'>
             <Text className='card-title'>命盘将在此生成</Text>
             <Text className='result-text'>
-              填写上方出生信息后点击「开始排盘」，将展示四柱命盘、命局简评、五行强弱、真太阳时换算与大运流年。
+              填写上方出生信息后点击「开始排盘」，将展示四柱命盘、命局简评、五行强弱与大运流年。
             </Text>
             <View className='placeholder-pillars'>
               {PLACEHOLDER_PILLARS.map((label) => (

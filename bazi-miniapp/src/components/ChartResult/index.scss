@@ -146,30 +146,6 @@
   color: var(--faint);
 }
 
-/* ===== 真太阳时 · 历法（键值单列） ===== */
-.kv-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.kv-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.kv-key {
-  font-size: 20px;
-  color: var(--faint);
-}
-
-.kv-value {
-  font-size: 26px;
-  line-height: 1.5;
-  color: var(--cream);
-}
-
 /* ===== 大运 / 流年（横向滚动） ===== */
 .luck-scroll {
   width: 100%;

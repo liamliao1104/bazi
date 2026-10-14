@@ -38,7 +38,14 @@ import './index.scss'
 
 type Phase = 'ready' | 'submitting' | 'running' | 'done' | 'error'
 
-/** 篇幅档位：standard ≈ 300～450 字/节，一份约 1～2 分钟 */
+/**
+ * 报告档位，**写死不可选**：`beginner` 对应 `life` 章节集，恰好 **6 节**
+ * （见 bazi-jiedu domain/constants.py 的 SECTION_SETS 与 AUDIENCE_SECTION_SET）。
+ * standard ≈ 300～450 字/节，一份 1～2 分钟。
+ *
+ * ⚠️ 界面文案里的「6 个章节」依赖这个事实。将来若开放档位选择，
+ *    注意 `fun` 集只有 4 节 —— 届时文案要跟着档位走，不能写死。
+ */
 const STYLE = { audience: 'beginner', length: 'standard' } as const
 
 const EMPTY_PROGRESS: JieduProgress = {
@@ -260,7 +267,7 @@ export default function Reading() {
         <Text className='reading-title'>命理解读</Text>
         <Text className='reading-sub'>
           依据命盘的确定结论，由大模型逐条给出「断语 + 理由」，每条都可回溯到命盘事实。
-          一份报告约需 1～2 分钟。
+          一份报告共 6 个章节约需 1～2 分钟。
         </Text>
       </View>
 
