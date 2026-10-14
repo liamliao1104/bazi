@@ -360,22 +360,25 @@ html, body { background: var(--ink); }
   width: 100%;
   display: flex; flex-direction: column; gap: 24px;
 }
-/* 上排：四柱命盘在左，真太阳时历法 / 五行 / 命局简评在右
-   align-items: stretch 让两栏等高，右栏 space-between 把末张卡压到底边，
-   从而使「命局简评」的下边线与左卡底边保持水平 */
+/* 上排两栏：左「四柱命盘 + 五行强弱」，右「真太阳时 · 历法 + 命局简评」。
+   四张卡按自动流顺序落位（1、2 进第一行，3、4 进第二行），
+   align-items: stretch 让同一行的两张卡等高 —— 于是左右两栏的
+   上边界、行间分界、下边界三层都严格齐平，整块成一个规整矩形。
+   代价：内容较短的那张卡会在底部留白，这是等高对齐的必然结果。 */
 .result-top {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 24px;
   align-items: stretch;
 }
-.result-side {
-  display: flex; flex-direction: column; gap: 24px;
-  justify-content: space-between;
-}
-/* 左卡随行高等高；神煞区块移除后左卡内容变少，改顶对齐，
-   多余高度留白在卡片底部（space-between 会把留白摊进中间，观感更差） */
+/* 卡片内容顶对齐：多余高度留白在卡片底部，而不是把卡内间距撑开 */
 .result-top > .result-card { justify-content: flex-start; }
+/* 等高对齐的留白消化：
+   - 历法卡通常比四柱卡矮，让键值网格吃掉富余高度、行距均匀摊开，
+     避免卡底一大块死白；
+   - 简评卡把免责声明压到卡底（margin-top:auto），标题与正文保持贴顶。 */
+.result-top > .result-card > .kv-grid { flex: 1; align-content: space-between; }
+.result-top > .interpret-card .form-note { margin-top: auto; }
 .result-card {
   display: flex; flex-direction: column; gap: 20px;
   padding: 32px;

@@ -223,8 +223,8 @@ curl -X POST http://127.0.0.1:8000/api/v1/charts \
 
 | 文件 | 说明 |
 | --- | --- |
-| `docs/screenshot-paipan.png` | 整页布局：出生信息在上、排盘结果在下（四柱 + 右侧栏 + 大运流年各一排） |
-| `docs/screenshot-pillars.png` | 结果区上半：四柱命盘（纳音之后即为卡片底边）+ 右列真太阳时 · 历法、五行强弱、命局简评 |
+| `docs/screenshot-paipan.png` | 整页布局：出生信息在上、排盘结果在下（结果区上排两栏 + 大运流年各一整排） |
+| `docs/screenshot-pillars.png` | 结果区上排：左「四柱命盘、五行强弱」右「真太阳时 · 历法、命局简评」，同行卡片等高、上下边界齐平 |
 | `docs/screenshot-lunar.png` | 农历输入：三段式选择器（年 / 月含闰月 / 日）、即时公历回显 |
 
 **截图由脚本生成**（2026-10-14 重拍）：`scripts/screenshot.mjs` 用 CDP 驱动无头 Chrome，

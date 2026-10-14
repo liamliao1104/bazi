@@ -262,7 +262,7 @@ function AnnualLucks({ chart }: Props) {
 /** 命局简评 */
 function Interpretation({ chart }: Props) {
   return (
-    <div className="result-card">
+    <div className="result-card interpret-card">
       <div className="result-head">
         <span className="result-title">命局简评</span>
         <span className="result-note">依命盘数据自动归纳</span>
@@ -275,17 +275,22 @@ function Interpretation({ chart }: Props) {
   )
 }
 
-/** 结果区：上排为四柱命盘（左）与五行/真太阳时/简评（右），其下大运、流年各占一整排 */
+/**
+ * 结果区：上排两栏 ——
+ *   左：四柱命盘、五行强弱
+ *   右：真太阳时 · 历法、命局简评
+ * 两栏由 grid 自动落位，**同一行的两张卡等高**（高度取较大者并 stretch），
+ * 故左右两栏的上下边界严格齐平；其下大运、流年各占一整排。
+ */
 export default function ChartResult({ chart }: Props) {
   return (
     <div className="result-col">
+      {/* 落位顺序即 grid 的自动流顺序：第 1、2 张卡进第一行，第 3、4 张进第二行 */}
       <div className="result-top">
         <PillarBoard chart={chart} />
-        <div className="result-side">
-          <CalendarCard chart={chart} />
-          <ElementBars chart={chart} />
-          <Interpretation chart={chart} />
-        </div>
+        <CalendarCard chart={chart} />
+        <ElementBars chart={chart} />
+        <Interpretation chart={chart} />
       </div>
 
       <LuckCycles chart={chart} />
