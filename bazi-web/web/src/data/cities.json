@@ -1,0 +1,2886 @@
+[
+  {
+    "name": "北京",
+    "region": "北京市",
+    "aliases": [
+      "首都",
+      "京"
+    ],
+    "longitude": 116.4074,
+    "latitude": 39.9042,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "上海",
+    "region": "上海市",
+    "aliases": [
+      "沪",
+      "申城"
+    ],
+    "longitude": 121.4737,
+    "latitude": 31.2304,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "天津",
+    "region": "天津市",
+    "aliases": [
+      "津",
+      "津门"
+    ],
+    "longitude": 117.201,
+    "latitude": 39.0842,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "重庆",
+    "region": "重庆市",
+    "aliases": [
+      "渝",
+      "山城"
+    ],
+    "longitude": 106.5516,
+    "latitude": 29.563,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "石家庄",
+    "region": "河北省",
+    "aliases": [
+      "石门"
+    ],
+    "longitude": 114.5149,
+    "latitude": 38.0428,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "唐山",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 118.1802,
+    "latitude": 39.6304,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "秦皇岛",
+    "region": "河北省",
+    "aliases": [
+      "港城"
+    ],
+    "longitude": 119.6005,
+    "latitude": 39.9354,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "邯郸",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 114.5391,
+    "latitude": 36.6255,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "邢台",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 114.5086,
+    "latitude": 37.0682,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "保定",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 115.4646,
+    "latitude": 38.874,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "张家口",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 114.8874,
+    "latitude": 40.8244,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "承德",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 117.9627,
+    "latitude": 40.9541,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "沧州",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 116.8387,
+    "latitude": 38.3045,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "廊坊",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 116.6835,
+    "latitude": 39.5383,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "衡水",
+    "region": "河北省",
+    "aliases": [],
+    "longitude": 115.67,
+    "latitude": 37.7392,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "太原",
+    "region": "山西省",
+    "aliases": [
+      "并州"
+    ],
+    "longitude": 112.5489,
+    "latitude": 37.857,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "大同",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 113.3001,
+    "latitude": 40.0768,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "阳泉",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 113.5805,
+    "latitude": 37.8568,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "长治",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 113.1163,
+    "latitude": 36.1954,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "晋城",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 112.8513,
+    "latitude": 35.4976,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "朔州",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 112.4329,
+    "latitude": 39.3316,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "晋中",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 112.7527,
+    "latitude": 37.687,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "运城",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 111.0039,
+    "latitude": 35.0228,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "忻州",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 112.7341,
+    "latitude": 38.4161,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "临汾",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 111.519,
+    "latitude": 36.0879,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "吕梁",
+    "region": "山西省",
+    "aliases": [],
+    "longitude": 111.1443,
+    "latitude": 37.5183,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "呼和浩特",
+    "region": "内蒙古自治区",
+    "aliases": [
+      "呼市"
+    ],
+    "longitude": 111.7519,
+    "latitude": 40.8414,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "包头",
+    "region": "内蒙古自治区",
+    "aliases": [],
+    "longitude": 109.8403,
+    "latitude": 40.6574,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "乌海",
+    "region": "内蒙古自治区",
+    "aliases": [],
+    "longitude": 106.7942,
+    "latitude": 39.6544,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "赤峰",
+    "region": "内蒙古自治区",
+    "aliases": [],
+    "longitude": 118.9569,
+    "latitude": 42.2586,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "通辽",
+    "region": "内蒙古自治区",
+    "aliases": [],
+    "longitude": 122.2431,
+    "latitude": 43.6529,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鄂尔多斯",
+    "region": "内蒙古自治区",
+    "aliases": [],
+    "longitude": 109.7813,
+    "latitude": 39.6086,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "呼伦贝尔",
+    "region": "内蒙古自治区",
+    "aliases": [
+      "海拉尔"
+    ],
+    "longitude": 119.7658,
+    "latitude": 49.2155,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "巴彦淖尔",
+    "region": "内蒙古自治区",
+    "aliases": [],
+    "longitude": 107.4169,
+    "latitude": 40.7574,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "乌兰察布",
+    "region": "内蒙古自治区",
+    "aliases": [
+      "集宁"
+    ],
+    "longitude": 113.1322,
+    "latitude": 40.9944,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "沈阳",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 123.4315,
+    "latitude": 41.8057,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "大连",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 121.6147,
+    "latitude": 38.914,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鞍山",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 122.9946,
+    "latitude": 41.1105,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "抚顺",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 123.9573,
+    "latitude": 41.8807,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "本溪",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 123.7665,
+    "latitude": 41.2945,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "丹东",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 124.383,
+    "latitude": 40.1246,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "锦州",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 121.127,
+    "latitude": 41.0951,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "营口",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 122.2352,
+    "latitude": 40.6674,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "阜新",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 121.6705,
+    "latitude": 42.0216,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "辽阳",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 123.2369,
+    "latitude": 41.2733,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "盘锦",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 122.0707,
+    "latitude": 41.1199,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "铁岭",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 123.8441,
+    "latitude": 42.2238,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "朝阳",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 120.4511,
+    "latitude": 41.5767,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "葫芦岛",
+    "region": "辽宁省",
+    "aliases": [],
+    "longitude": 120.8368,
+    "latitude": 40.7111,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "长春",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 125.3235,
+    "latitude": 43.8171,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "吉林",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 126.5494,
+    "latitude": 43.8378,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "四平",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 124.3504,
+    "latitude": 43.1664,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "辽源",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 125.1436,
+    "latitude": 42.8876,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "通化",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 125.9394,
+    "latitude": 41.7284,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "白山",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 126.4278,
+    "latitude": 41.9421,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "松原",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 124.8253,
+    "latitude": 45.1418,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "白城",
+    "region": "吉林省",
+    "aliases": [],
+    "longitude": 122.8388,
+    "latitude": 45.6197,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "延吉",
+    "region": "吉林省",
+    "aliases": [
+      "延边"
+    ],
+    "longitude": 129.5091,
+    "latitude": 42.8913,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "哈尔滨",
+    "region": "黑龙江省",
+    "aliases": [
+      "冰城"
+    ],
+    "longitude": 126.5349,
+    "latitude": 45.8038,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "齐齐哈尔",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 123.9182,
+    "latitude": 47.3545,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鸡西",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 130.9696,
+    "latitude": 45.2951,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鹤岗",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 130.2977,
+    "latitude": 47.35,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "双鸭山",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 131.1576,
+    "latitude": 46.643,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "大庆",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 125.1037,
+    "latitude": 46.5891,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "伊春",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 128.8412,
+    "latitude": 47.7277,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "佳木斯",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 130.3189,
+    "latitude": 46.7998,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "七台河",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 131.003,
+    "latitude": 45.7712,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "牡丹江",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 129.6329,
+    "latitude": 44.5517,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "黑河",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 127.5285,
+    "latitude": 50.2449,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "绥化",
+    "region": "黑龙江省",
+    "aliases": [],
+    "longitude": 126.989,
+    "latitude": 46.6537,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南京",
+    "region": "江苏省",
+    "aliases": [
+      "金陵",
+      "宁"
+    ],
+    "longitude": 118.7969,
+    "latitude": 32.0603,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "无锡",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 120.3119,
+    "latitude": 31.4912,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "徐州",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 117.2841,
+    "latitude": 34.2058,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "常州",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 119.9741,
+    "latitude": 31.8112,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "苏州",
+    "region": "江苏省",
+    "aliases": [
+      "姑苏"
+    ],
+    "longitude": 120.5853,
+    "latitude": 31.2989,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南通",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 120.8945,
+    "latitude": 31.9803,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "连云港",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 119.2217,
+    "latitude": 34.5967,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "淮安",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 119.021,
+    "latitude": 33.6104,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "盐城",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 120.1391,
+    "latitude": 33.377,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "扬州",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 119.4127,
+    "latitude": 32.3942,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "镇江",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 119.425,
+    "latitude": 32.1897,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "泰州",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 119.9229,
+    "latitude": 32.4566,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宿迁",
+    "region": "江苏省",
+    "aliases": [],
+    "longitude": 118.2754,
+    "latitude": 33.9632,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "杭州",
+    "region": "浙江省",
+    "aliases": [
+      "杭",
+      "临安"
+    ],
+    "longitude": 120.1551,
+    "latitude": 30.2741,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宁波",
+    "region": "浙江省",
+    "aliases": [
+      "甬"
+    ],
+    "longitude": 121.5504,
+    "latitude": 29.8746,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "温州",
+    "region": "浙江省",
+    "aliases": [
+      "瓯"
+    ],
+    "longitude": 120.6994,
+    "latitude": 27.9944,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "嘉兴",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 120.7554,
+    "latitude": 30.7461,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "湖州",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 120.0868,
+    "latitude": 30.8946,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "绍兴",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 120.5802,
+    "latitude": 30.0301,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "金华",
+    "region": "浙江省",
+    "aliases": [
+      "婺"
+    ],
+    "longitude": 119.6494,
+    "latitude": 29.0895,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "衢州",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 118.8744,
+    "latitude": 28.9359,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "舟山",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 122.2072,
+    "latitude": 29.9853,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "台州",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 121.4288,
+    "latitude": 28.6613,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "丽水",
+    "region": "浙江省",
+    "aliases": [],
+    "longitude": 119.9217,
+    "latitude": 28.4524,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "合肥",
+    "region": "安徽省",
+    "aliases": [
+      "庐州"
+    ],
+    "longitude": 117.2272,
+    "latitude": 31.8206,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "芜湖",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 118.4329,
+    "latitude": 31.3529,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "蚌埠",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 117.3893,
+    "latitude": 32.9166,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "淮南",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 117.0188,
+    "latitude": 32.6255,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "马鞍山",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 118.5069,
+    "latitude": 31.6704,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "淮北",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 116.7984,
+    "latitude": 33.9559,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "铜陵",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 117.8121,
+    "latitude": 30.9453,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "安庆",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 117.0637,
+    "latitude": 30.5433,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "黄山",
+    "region": "安徽省",
+    "aliases": [
+      "屯溪"
+    ],
+    "longitude": 118.3376,
+    "latitude": 29.7147,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "滁州",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 118.3169,
+    "latitude": 32.3036,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "阜阳",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 115.8142,
+    "latitude": 32.8901,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宿州",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 116.9642,
+    "latitude": 33.6465,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "六安",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 116.5077,
+    "latitude": 31.7529,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "亳州",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 115.7787,
+    "latitude": 33.8448,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "池州",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 117.4915,
+    "latitude": 30.6648,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宣城",
+    "region": "安徽省",
+    "aliases": [],
+    "longitude": 118.7587,
+    "latitude": 30.9408,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "福州",
+    "region": "福建省",
+    "aliases": [
+      "榕"
+    ],
+    "longitude": 119.2965,
+    "latitude": 26.0745,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "厦门",
+    "region": "福建省",
+    "aliases": [
+      "鹭岛"
+    ],
+    "longitude": 118.0894,
+    "latitude": 24.4798,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "莆田",
+    "region": "福建省",
+    "aliases": [],
+    "longitude": 119.0078,
+    "latitude": 25.431,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "三明",
+    "region": "福建省",
+    "aliases": [],
+    "longitude": 117.6389,
+    "latitude": 26.2634,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "泉州",
+    "region": "福建省",
+    "aliases": [
+      "鲤城"
+    ],
+    "longitude": 118.6757,
+    "latitude": 24.8741,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "漳州",
+    "region": "福建省",
+    "aliases": [],
+    "longitude": 117.6474,
+    "latitude": 24.513,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南平",
+    "region": "福建省",
+    "aliases": [],
+    "longitude": 118.1777,
+    "latitude": 26.6417,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "龙岩",
+    "region": "福建省",
+    "aliases": [],
+    "longitude": 117.0174,
+    "latitude": 25.0751,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宁德",
+    "region": "福建省",
+    "aliases": [],
+    "longitude": 119.5277,
+    "latitude": 26.6593,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南昌",
+    "region": "江西省",
+    "aliases": [
+      "洪城"
+    ],
+    "longitude": 115.8582,
+    "latitude": 28.6829,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "景德镇",
+    "region": "江西省",
+    "aliases": [
+      "瓷都"
+    ],
+    "longitude": 117.1784,
+    "latitude": 29.2688,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "萍乡",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 113.8523,
+    "latitude": 27.6229,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "九江",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 115.9928,
+    "latitude": 29.712,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "新余",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 114.9174,
+    "latitude": 27.8174,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鹰潭",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 117.0692,
+    "latitude": 28.2602,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "赣州",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 114.935,
+    "latitude": 25.8311,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "吉安",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 114.9926,
+    "latitude": 27.1138,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宜春",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 114.4169,
+    "latitude": 27.8157,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "抚州",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 116.3582,
+    "latitude": 27.949,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "上饶",
+    "region": "江西省",
+    "aliases": [],
+    "longitude": 117.9432,
+    "latitude": 28.4549,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "济南",
+    "region": "山东省",
+    "aliases": [
+      "泉城"
+    ],
+    "longitude": 117.1205,
+    "latitude": 36.6512,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "青岛",
+    "region": "山东省",
+    "aliases": [
+      "岛城"
+    ],
+    "longitude": 120.3826,
+    "latitude": 36.0671,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "淄博",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 118.0548,
+    "latitude": 36.8131,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "枣庄",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 117.3235,
+    "latitude": 34.8107,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "东营",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 118.6746,
+    "latitude": 37.4346,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "烟台",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 121.3914,
+    "latitude": 37.5392,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "潍坊",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 119.107,
+    "latitude": 36.7093,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "济宁",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 116.5871,
+    "latitude": 35.4154,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "泰安",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 117.1291,
+    "latitude": 36.1949,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "威海",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 122.1204,
+    "latitude": 37.5133,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "日照",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 119.5266,
+    "latitude": 35.4163,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "临沂",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 118.3564,
+    "latitude": 35.1046,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "德州",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 116.3074,
+    "latitude": 37.4539,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "聊城",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 115.9854,
+    "latitude": 36.4568,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "滨州",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 117.9707,
+    "latitude": 37.382,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "菏泽",
+    "region": "山东省",
+    "aliases": [],
+    "longitude": 115.4802,
+    "latitude": 35.2333,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "郑州",
+    "region": "河南省",
+    "aliases": [
+      "商都"
+    ],
+    "longitude": 113.6254,
+    "latitude": 34.7466,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "开封",
+    "region": "河南省",
+    "aliases": [
+      "汴梁"
+    ],
+    "longitude": 114.3077,
+    "latitude": 34.7971,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "洛阳",
+    "region": "河南省",
+    "aliases": [
+      "洛"
+    ],
+    "longitude": 112.454,
+    "latitude": 34.6197,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "平顶山",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 113.1926,
+    "latitude": 33.7663,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "安阳",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 114.3924,
+    "latitude": 36.0997,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鹤壁",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 114.2954,
+    "latitude": 35.7472,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "新乡",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 113.9268,
+    "latitude": 35.3028,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "焦作",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 113.2418,
+    "latitude": 35.2159,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "濮阳",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 115.0291,
+    "latitude": 35.7617,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "许昌",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 113.8523,
+    "latitude": 34.0357,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "漯河",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 114.0264,
+    "latitude": 33.5758,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "三门峡",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 111.2004,
+    "latitude": 34.7725,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南阳",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 112.5287,
+    "latitude": 32.9908,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "商丘",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 115.6563,
+    "latitude": 34.4147,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "信阳",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 114.0918,
+    "latitude": 32.147,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "周口",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 114.6497,
+    "latitude": 33.6203,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "驻马店",
+    "region": "河南省",
+    "aliases": [],
+    "longitude": 114.0229,
+    "latitude": 33.0114,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "武汉",
+    "region": "湖北省",
+    "aliases": [
+      "江城",
+      "汉口"
+    ],
+    "longitude": 114.3055,
+    "latitude": 30.5928,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "黄石",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 115.0389,
+    "latitude": 30.2001,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "十堰",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 110.798,
+    "latitude": 32.6469,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宜昌",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 111.2865,
+    "latitude": 30.6919,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "襄阳",
+    "region": "湖北省",
+    "aliases": [
+      "襄樊"
+    ],
+    "longitude": 112.1224,
+    "latitude": 32.009,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "鄂州",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 114.89,
+    "latitude": 30.3968,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "荆门",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 112.2047,
+    "latitude": 31.0354,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "孝感",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 113.9167,
+    "latitude": 30.9246,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "荆州",
+    "region": "湖北省",
+    "aliases": [
+      "沙市"
+    ],
+    "longitude": 112.239,
+    "latitude": 30.3352,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "黄冈",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 114.8721,
+    "latitude": 30.4537,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "咸宁",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 114.3226,
+    "latitude": 29.8418,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "随州",
+    "region": "湖北省",
+    "aliases": [],
+    "longitude": 113.3825,
+    "latitude": 31.6905,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "长沙",
+    "region": "湖南省",
+    "aliases": [
+      "星城"
+    ],
+    "longitude": 112.9388,
+    "latitude": 28.2282,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "株洲",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 113.1517,
+    "latitude": 27.8358,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "湘潭",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 112.9446,
+    "latitude": 27.8295,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "衡阳",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 112.572,
+    "latitude": 26.8938,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "邵阳",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 111.4678,
+    "latitude": 27.2389,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "岳阳",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 113.129,
+    "latitude": 29.3571,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "常德",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 111.699,
+    "latitude": 29.0318,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "张家界",
+    "region": "湖南省",
+    "aliases": [
+      "大庸"
+    ],
+    "longitude": 110.4791,
+    "latitude": 29.1171,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "益阳",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 112.3552,
+    "latitude": 28.5539,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "郴州",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 113.0324,
+    "latitude": 25.7936,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "永州",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 111.6084,
+    "latitude": 26.4346,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "怀化",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 109.9985,
+    "latitude": 27.5549,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "娄底",
+    "region": "湖南省",
+    "aliases": [],
+    "longitude": 111.9945,
+    "latitude": 27.7001,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "广州",
+    "region": "广东省",
+    "aliases": [
+      "羊城",
+      "穗"
+    ],
+    "longitude": 113.2644,
+    "latitude": 23.1291,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "韶关",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.5915,
+    "latitude": 24.8013,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "深圳",
+    "region": "广东省",
+    "aliases": [
+      "鹏城"
+    ],
+    "longitude": 114.0579,
+    "latitude": 22.5431,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "珠海",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.5767,
+    "latitude": 22.2707,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "汕头",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 116.682,
+    "latitude": 23.354,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "佛山",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.122,
+    "latitude": 23.0288,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "江门",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.0815,
+    "latitude": 22.5787,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "湛江",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 110.3594,
+    "latitude": 21.2707,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "茂名",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 110.9255,
+    "latitude": 21.663,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "肇庆",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 112.4723,
+    "latitude": 23.0517,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "惠州",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 114.4126,
+    "latitude": 23.0794,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "梅州",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 116.1225,
+    "latitude": 24.2886,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "汕尾",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 115.3647,
+    "latitude": 22.7746,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "河源",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 114.6978,
+    "latitude": 23.744,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "阳江",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 111.9822,
+    "latitude": 21.8585,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "清远",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.0561,
+    "latitude": 23.6817,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "东莞",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.7518,
+    "latitude": 23.0207,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "中山",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 113.3928,
+    "latitude": 22.517,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "潮州",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 116.6325,
+    "latitude": 23.6567,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "揭阳",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 116.3729,
+    "latitude": 23.5497,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "云浮",
+    "region": "广东省",
+    "aliases": [],
+    "longitude": 112.0444,
+    "latitude": 22.9299,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南宁",
+    "region": "广西壮族自治区",
+    "aliases": [
+      "邕城"
+    ],
+    "longitude": 108.3665,
+    "latitude": 22.817,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "柳州",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 109.4281,
+    "latitude": 24.3264,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "桂林",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 110.2901,
+    "latitude": 25.274,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "梧州",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 111.3168,
+    "latitude": 23.477,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "北海",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 109.12,
+    "latitude": 21.4812,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "防城港",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 108.3547,
+    "latitude": 21.6863,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "钦州",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 108.6544,
+    "latitude": 21.9795,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "贵港",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 109.5987,
+    "latitude": 23.1115,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "玉林",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 110.155,
+    "latitude": 22.654,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "百色",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 106.6181,
+    "latitude": 23.9024,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "贺州",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 111.5521,
+    "latitude": 24.4039,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "河池",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 108.0853,
+    "latitude": 24.6959,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "来宾",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 109.2298,
+    "latitude": 23.7522,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "崇左",
+    "region": "广西壮族自治区",
+    "aliases": [],
+    "longitude": 107.3653,
+    "latitude": 22.377,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "海口",
+    "region": "海南省",
+    "aliases": [
+      "椰城"
+    ],
+    "longitude": 110.1999,
+    "latitude": 20.0442,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "三亚",
+    "region": "海南省",
+    "aliases": [],
+    "longitude": 109.5119,
+    "latitude": 18.2528,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "儋州",
+    "region": "海南省",
+    "aliases": [],
+    "longitude": 109.5768,
+    "latitude": 19.5175,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "琼海",
+    "region": "海南省",
+    "aliases": [],
+    "longitude": 110.4749,
+    "latitude": 19.2587,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "成都",
+    "region": "四川省",
+    "aliases": [
+      "蓉城",
+      "锦官城"
+    ],
+    "longitude": 104.0668,
+    "latitude": 30.5728,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "自贡",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 104.7784,
+    "latitude": 29.339,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "攀枝花",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 101.7186,
+    "latitude": 26.5823,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "泸州",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 105.4433,
+    "latitude": 28.889,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "德阳",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 104.398,
+    "latitude": 31.127,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "绵阳",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 104.6796,
+    "latitude": 31.4675,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "广元",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 105.8436,
+    "latitude": 32.4354,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "遂宁",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 105.5928,
+    "latitude": 30.5328,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "内江",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 105.0582,
+    "latitude": 29.5803,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "乐山",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 103.7657,
+    "latitude": 29.5521,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "南充",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 106.0827,
+    "latitude": 30.7953,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "眉山",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 103.8484,
+    "latitude": 30.0753,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宜宾",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 104.6432,
+    "latitude": 28.7522,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "广安",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 106.6334,
+    "latitude": 30.4559,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "达州",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 107.5014,
+    "latitude": 31.2092,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "雅安",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 103.0429,
+    "latitude": 29.9805,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "巴中",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 106.7537,
+    "latitude": 31.869,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "资阳",
+    "region": "四川省",
+    "aliases": [],
+    "longitude": 104.6276,
+    "latitude": 30.1285,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "西昌",
+    "region": "四川省",
+    "aliases": [
+      "凉山"
+    ],
+    "longitude": 102.2644,
+    "latitude": 27.8944,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "贵阳",
+    "region": "贵州省",
+    "aliases": [
+      "筑城"
+    ],
+    "longitude": 106.6302,
+    "latitude": 26.647,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "六盘水",
+    "region": "贵州省",
+    "aliases": [],
+    "longitude": 104.8465,
+    "latitude": 26.5925,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "遵义",
+    "region": "贵州省",
+    "aliases": [],
+    "longitude": 106.9273,
+    "latitude": 27.7256,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "安顺",
+    "region": "贵州省",
+    "aliases": [],
+    "longitude": 105.9477,
+    "latitude": 26.2531,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "毕节",
+    "region": "贵州省",
+    "aliases": [],
+    "longitude": 105.285,
+    "latitude": 27.3017,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "铜仁",
+    "region": "贵州省",
+    "aliases": [],
+    "longitude": 109.1916,
+    "latitude": 27.7183,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "凯里",
+    "region": "贵州省",
+    "aliases": [
+      "黔东南"
+    ],
+    "longitude": 107.9817,
+    "latitude": 26.5668,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "都匀",
+    "region": "贵州省",
+    "aliases": [
+      "黔南"
+    ],
+    "longitude": 107.5174,
+    "latitude": 26.2589,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "昆明",
+    "region": "云南省",
+    "aliases": [
+      "春城"
+    ],
+    "longitude": 102.8329,
+    "latitude": 24.8801,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "曲靖",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 103.7962,
+    "latitude": 25.49,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "玉溪",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 102.5436,
+    "latitude": 24.3505,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "保山",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 99.1615,
+    "latitude": 25.112,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "昭通",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 103.7173,
+    "latitude": 27.337,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "丽江",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 100.2271,
+    "latitude": 26.855,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "普洱",
+    "region": "云南省",
+    "aliases": [
+      "思茅"
+    ],
+    "longitude": 100.9665,
+    "latitude": 22.825,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "临沧",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 100.0923,
+    "latitude": 23.8776,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "楚雄",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 101.5461,
+    "latitude": 25.045,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "大理",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 100.2676,
+    "latitude": 25.6065,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "文山",
+    "region": "云南省",
+    "aliases": [],
+    "longitude": 104.2445,
+    "latitude": 23.3691,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "西双版纳",
+    "region": "云南省",
+    "aliases": [
+      "景洪"
+    ],
+    "longitude": 100.7979,
+    "latitude": 22.0017,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "拉萨",
+    "region": "西藏自治区",
+    "aliases": [
+      "日光城"
+    ],
+    "longitude": 91.1322,
+    "latitude": 29.6604,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "日喀则",
+    "region": "西藏自治区",
+    "aliases": [],
+    "longitude": 88.8851,
+    "latitude": 29.2679,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "昌都",
+    "region": "西藏自治区",
+    "aliases": [],
+    "longitude": 97.1729,
+    "latitude": 31.1406,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "林芝",
+    "region": "西藏自治区",
+    "aliases": [],
+    "longitude": 94.3624,
+    "latitude": 29.65,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "西安",
+    "region": "陕西省",
+    "aliases": [
+      "长安",
+      "古城"
+    ],
+    "longitude": 108.9398,
+    "latitude": 34.3416,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "铜川",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 108.9794,
+    "latitude": 34.9169,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "宝鸡",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 107.1448,
+    "latitude": 34.3692,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "咸阳",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 108.7086,
+    "latitude": 34.3299,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "渭南",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 109.5098,
+    "latitude": 34.4994,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "延安",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 109.4898,
+    "latitude": 36.5853,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "汉中",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 107.0312,
+    "latitude": 33.0677,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "榆林",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 109.7345,
+    "latitude": 38.2854,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "安康",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 109.0293,
+    "latitude": 32.6848,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "商洛",
+    "region": "陕西省",
+    "aliases": [],
+    "longitude": 109.9404,
+    "latitude": 33.8682,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "兰州",
+    "region": "甘肃省",
+    "aliases": [
+      "金城"
+    ],
+    "longitude": 103.8343,
+    "latitude": 36.0611,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "嘉峪关",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 98.2891,
+    "latitude": 39.7729,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "金昌",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 102.1875,
+    "latitude": 38.5201,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "白银",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 104.1386,
+    "latitude": 36.5448,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "天水",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 105.7249,
+    "latitude": 34.5786,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "武威",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 102.6382,
+    "latitude": 37.9283,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "张掖",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 100.4498,
+    "latitude": 38.9257,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "平凉",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 106.6652,
+    "latitude": 35.5428,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "酒泉",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 98.4942,
+    "latitude": 39.7326,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "庆阳",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 107.6384,
+    "latitude": 35.7342,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "定西",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 104.6269,
+    "latitude": 35.5797,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "陇南",
+    "region": "甘肃省",
+    "aliases": [],
+    "longitude": 104.9217,
+    "latitude": 33.4007,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "西宁",
+    "region": "青海省",
+    "aliases": [],
+    "longitude": 101.7782,
+    "latitude": 36.6171,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "海东",
+    "region": "青海省",
+    "aliases": [],
+    "longitude": 102.1034,
+    "latitude": 36.5029,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "格尔木",
+    "region": "青海省",
+    "aliases": [
+      "海西"
+    ],
+    "longitude": 94.9285,
+    "latitude": 36.4067,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "银川",
+    "region": "宁夏回族自治区",
+    "aliases": [
+      "凤城"
+    ],
+    "longitude": 106.2309,
+    "latitude": 38.4872,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "石嘴山",
+    "region": "宁夏回族自治区",
+    "aliases": [],
+    "longitude": 106.3841,
+    "latitude": 39.0196,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "吴忠",
+    "region": "宁夏回族自治区",
+    "aliases": [],
+    "longitude": 106.1984,
+    "latitude": 37.9975,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "固原",
+    "region": "宁夏回族自治区",
+    "aliases": [],
+    "longitude": 106.2426,
+    "latitude": 36.0157,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "中卫",
+    "region": "宁夏回族自治区",
+    "aliases": [],
+    "longitude": 105.1969,
+    "latitude": 37.5002,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "乌鲁木齐",
+    "region": "新疆维吾尔自治区",
+    "aliases": [
+      "乌市"
+    ],
+    "longitude": 87.6168,
+    "latitude": 43.8256,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "克拉玛依",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 84.8892,
+    "latitude": 45.5799,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "吐鲁番",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 89.1841,
+    "latitude": 42.9476,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "哈密",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 93.5133,
+    "latitude": 42.8332,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "昌吉",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 87.304,
+    "latitude": 44.0143,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "博乐",
+    "region": "新疆维吾尔自治区",
+    "aliases": [
+      "博尔塔拉"
+    ],
+    "longitude": 82.052,
+    "latitude": 44.8536,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "库尔勒",
+    "region": "新疆维吾尔自治区",
+    "aliases": [
+      "巴音郭楞"
+    ],
+    "longitude": 86.1746,
+    "latitude": 41.7641,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "阿克苏",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 80.26,
+    "latitude": 41.1707,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "喀什",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 75.9898,
+    "latitude": 39.4677,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "和田",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 79.9225,
+    "latitude": 37.1141,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "伊宁",
+    "region": "新疆维吾尔自治区",
+    "aliases": [
+      "伊犁"
+    ],
+    "longitude": 81.3245,
+    "latitude": 43.9167,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "塔城",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 82.9857,
+    "latitude": 46.7463,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "阿勒泰",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 88.139,
+    "latitude": 47.8484,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "石河子",
+    "region": "新疆维吾尔自治区",
+    "aliases": [],
+    "longitude": 86.0806,
+    "latitude": 44.3065,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "中国香港",
+    "region": "中国香港",
+    "aliases": [
+      "香港",
+      "HongKong",
+      "HK"
+    ],
+    "longitude": 114.1733,
+    "latitude": 22.32,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "中国澳门",
+    "region": "中国澳门",
+    "aliases": [
+      "澳门",
+      "Macau"
+    ],
+    "longitude": 113.5439,
+    "latitude": 22.1987,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "中国台湾",
+    "region": "中国台湾",
+    "aliases": [
+      "台湾",
+      "Taiwan"
+    ],
+    "longitude": 121.5654,
+    "latitude": 25.033,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "台北",
+    "region": "中国台湾",
+    "aliases": [],
+    "longitude": 121.5654,
+    "latitude": 25.033,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "高雄",
+    "region": "中国台湾",
+    "aliases": [],
+    "longitude": 120.3014,
+    "latitude": 22.6273,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "台中",
+    "region": "中国台湾",
+    "aliases": [],
+    "longitude": 120.6736,
+    "latitude": 24.1477,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "台南",
+    "region": "中国台湾",
+    "aliases": [],
+    "longitude": 120.227,
+    "latitude": 22.9948,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "新加坡",
+    "region": "新加坡",
+    "aliases": [],
+    "longitude": 103.8198,
+    "latitude": 1.3521,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "吉隆坡",
+    "region": "马来西亚",
+    "aliases": [],
+    "longitude": 101.6869,
+    "latitude": 3.139,
+    "timezoneOffset": 8.0
+  },
+  {
+    "name": "曼谷",
+    "region": "泰国",
+    "aliases": [],
+    "longitude": 100.5018,
+    "latitude": 13.7563,
+    "timezoneOffset": 7.0
+  },
+  {
+    "name": "东京",
+    "region": "日本",
+    "aliases": [],
+    "longitude": 139.6917,
+    "latitude": 35.6895,
+    "timezoneOffset": 9.0
+  },
+  {
+    "name": "大阪",
+    "region": "日本",
+    "aliases": [],
+    "longitude": 135.5023,
+    "latitude": 34.6937,
+    "timezoneOffset": 9.0
+  },
+  {
+    "name": "首尔",
+    "region": "韩国",
+    "aliases": [],
+    "longitude": 126.978,
+    "latitude": 37.5665,
+    "timezoneOffset": 9.0
+  },
+  {
+    "name": "新德里",
+    "region": "印度",
+    "aliases": [],
+    "longitude": 77.209,
+    "latitude": 28.6139,
+    "timezoneOffset": 5.5
+  },
+  {
+    "name": "迪拜",
+    "region": "阿联酋",
+    "aliases": [],
+    "longitude": 55.2708,
+    "latitude": 25.2048,
+    "timezoneOffset": 4.0
+  },
+  {
+    "name": "伦敦",
+    "region": "英国",
+    "aliases": [],
+    "longitude": -0.1276,
+    "latitude": 51.5072,
+    "timezoneOffset": 0.0
+  },
+  {
+    "name": "巴黎",
+    "region": "法国",
+    "aliases": [],
+    "longitude": 2.3522,
+    "latitude": 48.8566,
+    "timezoneOffset": 1.0
+  },
+  {
+    "name": "柏林",
+    "region": "德国",
+    "aliases": [],
+    "longitude": 13.405,
+    "latitude": 52.52,
+    "timezoneOffset": 1.0
+  },
+  {
+    "name": "莫斯科",
+    "region": "俄罗斯",
+    "aliases": [],
+    "longitude": 37.6173,
+    "latitude": 55.7558,
+    "timezoneOffset": 3.0
+  },
+  {
+    "name": "纽约",
+    "region": "美国",
+    "aliases": [],
+    "longitude": -74.006,
+    "latitude": 40.7128,
+    "timezoneOffset": -5.0
+  },
+  {
+    "name": "洛杉矶",
+    "region": "美国",
+    "aliases": [],
+    "longitude": -118.2437,
+    "latitude": 34.0522,
+    "timezoneOffset": -8.0
+  },
+  {
+    "name": "旧金山",
+    "region": "美国",
+    "aliases": [],
+    "longitude": -122.4194,
+    "latitude": 37.7749,
+    "timezoneOffset": -8.0
+  },
+  {
+    "name": "芝加哥",
+    "region": "美国",
+    "aliases": [],
+    "longitude": -87.6298,
+    "latitude": 41.8781,
+    "timezoneOffset": -6.0
+  },
+  {
+    "name": "西雅图",
+    "region": "美国",
+    "aliases": [],
+    "longitude": -122.3321,
+    "latitude": 47.6062,
+    "timezoneOffset": -8.0
+  },
+  {
+    "name": "波士顿",
+    "region": "美国",
+    "aliases": [],
+    "longitude": -71.0589,
+    "latitude": 42.3601,
+    "timezoneOffset": -5.0
+  },
+  {
+    "name": "多伦多",
+    "region": "加拿大",
+    "aliases": [],
+    "longitude": -79.3832,
+    "latitude": 43.6532,
+    "timezoneOffset": -5.0
+  },
+  {
+    "name": "温哥华",
+    "region": "加拿大",
+    "aliases": [],
+    "longitude": -123.1207,
+    "latitude": 49.2827,
+    "timezoneOffset": -8.0
+  },
+  {
+    "name": "悉尼",
+    "region": "澳大利亚",
+    "aliases": [],
+    "longitude": 151.2093,
+    "latitude": -33.8688,
+    "timezoneOffset": 10.0
+  },
+  {
+    "name": "墨尔本",
+    "region": "澳大利亚",
+    "aliases": [],
+    "longitude": 144.9631,
+    "latitude": -37.8136,
+    "timezoneOffset": 10.0
+  },
+  {
+    "name": "奥克兰",
+    "region": "新西兰",
+    "aliases": [],
+    "longitude": 174.7633,
+    "latitude": -36.8485,
+    "timezoneOffset": 12.0
+  }
+]

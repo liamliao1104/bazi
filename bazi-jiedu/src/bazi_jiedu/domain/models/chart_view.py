@@ -7,7 +7,7 @@
        让下游的推断规则写起来是 `view.pillars["month"].branch`，
        而不是 `data["pillars"]["month"]["branch"]` 加一堆防御性判断
 
-为什么不做命理计算？因为排盘结果的口径由 bazi-api 负责。这里若重新
+为什么不做命理计算？因为排盘结果的口径由 bazi-paipan 负责。这里若重新
 实现一遍十神或藏干，两份实现迟早会漂移，而且漂移得悄无声息。
 宁可依赖契约，不要重复实现。
 """
@@ -610,7 +610,7 @@ def _validate(data: Mapping[str, Any]) -> None:
 
     if missing:
         raise InvalidChartError(
-            "排盘结果缺少必需字段，请确认传入的是 bazi-api POST /v1/charts 的完整响应体",
+            "排盘结果缺少必需字段，请确认传入的是 bazi-paipan POST /v1/charts 的完整响应体",
             detail={
                 "missing": missing,
                 "hint": "契约见 docs/api-contract.md 第 2 节",

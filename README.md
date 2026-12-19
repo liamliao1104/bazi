@@ -1,4 +1,4 @@
-# 八字工作区（bazi）
+# 八字工作区（bazi_paipan）
 
 本目录把八字项目从「三个各自内嵌后端的仓库」收拢为「一个工作区、两个后端各只有一份源码」。
 本目录是**新的、唯一的开发落点**；此前散落在各会话目录里的项目保持原样、不再改动。
@@ -7,15 +7,15 @@
 
 | 后端 | 职责 | 一句话 |
 | --- | --- | --- |
-| `bazi-api` | **算得准** | 排盘引擎：由出生信息推出命盘（干支、节气、十神、藏干…） |
+| `bazi-paipan` | **算得准** | 排盘引擎：由出生信息推出命盘（干支、节气、十神、藏干…） |
 | `bazi-jiedu` | **讲得清** | 解读引擎：消费命盘，确定性推导依据 + 大模型产出可追溯报告 |
 
-`bazi-jiedu` **不 import `bazi` 包**，两者之间只传递一份 chart JSON。
+`bazi-jiedu` **不 import `bazi_paipan` 包**，两者之间只传递一份 chart JSON。
 
 ## 唯一后端源原则
 
 ```
-bazi-api   ←── 排盘源码只在这里（唯一真相）
+bazi-paipan   ←── 排盘源码只在这里（唯一真相）
 bazi-jiedu ←── 解读源码只在这里（唯一真相）
    ▲   ▲
    │   └── bazi-miniapp  只消费服务地址，不需要任何后端源码
@@ -29,16 +29,16 @@ Web 端的 Python 进程通过根级共享虚拟环境 `.venv` 里的可编辑�
 ## 目录结构
 
 ```
-bazi/
+bazi_paipan/
 ├── bootstrap.sh            # 一次性初始化：建 .venv 并 editable 安装两个后端
 │                           #   ./bootstrap.sh        只装运行时
 │                           #   ./bootstrap.sh --dev  额外装自检工具链
 ├── requirements-dev.txt    # 自检工具链（pytest / ruff / mypy），版本写死＝基线可复现
-├── scripts/check.sh        # ★ 改动后自检基线：一条命令跑完四个模块 + 跨项目契约校验
+├── scripts/check.sh        # ★ 改动后自检基线：四个模块 + 跨项目契约 + 离线城市库校验
 ├── .venv/                  # 根级共享 Python 环境（bootstrap.sh 生成，不入版本控制）
 │
-├── bazi-api/               # ★ 排盘后端（Python ≥ 3.10，核心零第三方依赖）
-│   ├── src/bazi/           #   domain / application / infrastructure / interfaces 分层
+├── bazi-paipan/               # ★ 排盘后端（Python ≥ 3.10，核心零第三方依赖）
+│   ├── src/bazi_paipan/           #   domain / application / infrastructure / interfaces 分层
 │   ├── tests/ tools/ docs/ #   单元测试、节气精度验证脚本、架构文档
 │   ├── pyproject.toml      #   version 是排盘后端的版本真相来源
 │   └── deploy/cloudrun/    #   容器化部署物料（Dockerfile / 云托管配置 / 打包脚本）
@@ -55,11 +55,11 @@ bazi/
 │   ├── web/                #   前端工程
 │   ├── serve.py            #   一个端口同时提供页面与 REST API
 │   ├── dev.sh / start.sh   #   开发 / 生产一键启动（自动初始化共享环境）
-│   └── requirements.txt    #   -e ../bazi-api
+│   └── requirements.txt    #   -e ../bazi-paipan
 │
 └── bazi-miniapp/           # 微信小程序（Taro 4 + React 18 + TypeScript）
     ├── src/ config/        #   页面、请求层、构建期环境变量注入
-    └── package.json        #   deploy:zip 转发到 ../bazi-api/deploy/cloudrun
+    └── package.json        #   deploy:zip 转发到 ../bazi-paipan/deploy/cloudrun
 ```
 
 ## 快速开始
@@ -88,7 +88,7 @@ cd bazi-miniapp && npm install && npm run dev:weapp
 
 ```bash
 # 排盘后端（默认 8000）
-cd bazi-api && ../.venv/bin/python -m bazi serve --port 8000
+cd bazi-paipan && ../.venv/bin/python -m bazi_paipan serve --port 8000
 
 # 解读后端（默认 8001）——首次使用需先配置密钥，见下
 cd bazi-jiedu && ../.venv/bin/python -m bazi_jiedu serve --port 8001
@@ -113,12 +113,12 @@ cp .env.example .env      # 然后在 .env 里填入真实 Key
 
 | 想改的东西 | 改哪里 | 生效方式 |
 | --- | --- | --- |
-| 排盘算法 / 排盘接口契约 | `bazi-api/src/` | Web 端可编辑安装**立即生效**（重启服务即可）；小程序端需重新部署云托管 |
+| 排盘算法 / 排盘接口契约 | `bazi-paipan/src/` | Web 端可编辑安装**立即生效**（重启服务即可）；小程序端需重新部署云托管 |
 | 解读逻辑 / 报告形态 | `bazi-jiedu/src/` | 同上；改动报告 JSON 形态须同步升 `SECTION_SCHEMA_VERSION` 并更新 `docs/api-contract.md` |
 | 解读提示词 / 章节集 | `bazi-jiedu/src/bazi_jiedu/application/` | 同上 |
 | Web 页面 | `bazi-web/web/src/` | Vite 热更新 |
 | 小程序页面 | `bazi-miniapp/src/` | `npm run dev:weapp` 监听重编 |
-| 容器镜像 / 云托管 | `bazi-api/deploy/cloudrun/` | 重新打包部署 |
+| 容器镜像 / 云托管 | `bazi-paipan/deploy/cloudrun/` | 重新打包部署 |
 
 新增接口时，改动仍是「一处后端 + 两处前端」：在对应后端加路由，
 再同步 `bazi-web/web/src/api/` 与 `bazi-miniapp/src/api/` 下的 `client.ts` + `types.ts`。
@@ -134,11 +134,12 @@ cp .env.example .env      # 然后在 .env 里填入真实 Key
 
 | 模块 | 检查 | 基线（2026-10-13 实测） |
 | --- | --- | --- |
-| `bazi-api` | `ruff check` / `mypy --strict` / `pytest` | ruff 零告警、mypy 零错误、**411 通过**（+13 subtests） |
+| `bazi-paipan` | `ruff check` / `mypy --strict` / `pytest` | ruff 零告警、mypy 零错误、**411 通过**（+13 subtests） |
 | `bazi-jiedu` | 同上 | ruff 零告警、mypy 零错误、**434 通过**（+640 subtests） |
 | `bazi-web` | `tsc --noEmit` | 零错误 |
 | `bazi-miniapp` | `tsc --noEmit` | 零错误 |
 | 跨项目契约 | 两后端的「近期流年窗口」常量必须一致 | 一致（lookback=1 / lookahead=4） |
+| 离线城市库 | Web 侧 JSON 必须由 `bazi-paipan` 城市数据导出 | 344 条一致（`scripts/export_cities.py --check`） |
 
 判定规则：**低于上面的数字、或出现失败，即判回归**。数字变大通常说明用例增加了 ——
 把新数字同步到本节与 `.workbuddy/briefing-history.md`，别让基线悄悄漂走。
@@ -152,15 +153,15 @@ pytest / ruff / mypy 并不在其中。此前文档让人「改动后跑一遍�
 
 ## 版本与防漂移
 
-- 后端版本号有两处，各自独立：`bazi-api/pyproject.toml` 与 `bazi-jiedu/pyproject.toml` 的 `version`。
+- 后端版本号有两处，各自独立：`bazi-paipan/pyproject.toml` 与 `bazi-jiedu/pyproject.toml` 的 `version`。
 - 本地开发用可编辑安装，改后端不必重装；`.venv` 里的包指回各自源码目录。
 - 需要交付/跨机同步时，把对应后端打成 wheel 或按 git tag 引用即可，
-  例如 `pip install bazi-api==0.1.0`。消费方要新功能就显式改依赖里的版本号——
+  例如 `pip install bazi-paipan==0.1.0`。消费方要新功能就显式改依赖里的版本号——
   漂移从隐性事故变成显式差异。
 - 唯一要求：**不要在 `bazi-web` 或 `bazi-miniapp` 里复制任何后端的 `src`**。
   只要不复制，就不存在漂移。
 
 ## 与原目录的关系
 
-`bazi-api` / `bazi-jiedu` / `bazi-web` / `bazi-miniapp` 的旧副本若仍留在原先的会话目录中，
+`bazi-paipan` / `bazi-jiedu` / `bazi-web` / `bazi-miniapp` 的旧副本若仍留在原先的会话目录中，
 仅作历史留档，不再修改；后续开发都在本目录进行。

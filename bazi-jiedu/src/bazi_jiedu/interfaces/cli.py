@@ -121,7 +121,7 @@ def _add_chart_source(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--chart", help="排盘结果 JSON 文件路径；用 - 表示从标准输入读取")
     parser.add_argument(
         "--chart-api",
-        help="便利选项：先调用 bazi-api 取排盘结果（需配合 --time/--gender/--city）",
+        help="便利选项：先调用 bazi-paipan 取排盘结果（需配合 --time/--gender/--city）",
     )
     parser.add_argument("--time", dest="birth_time", help="出生时间，如 '1990-05-20 14:30'")
     parser.add_argument("--gender", help="性别：男 / 女（或 male / female）")
@@ -284,10 +284,10 @@ def _load_chart(args: argparse.Namespace, parser: argparse.ArgumentParser) -> Ma
 def _fetch_chart(
     base_url: str, *, time: str | None, gender: str | None, city: str | None
 ) -> Mapping[str, Any]:
-    """调用 bazi-api 取排盘结果。
+    """调用 bazi-paipan 取排盘结果。
 
     **这是 CLI 的便利功能，不是架构依赖。** 核心链路里
-    bazi-jiedu 绝不主动调用 bazi-api —— 两个服务的唯一契约是 chart JSON。
+    bazi-jiedu 绝不主动调用 bazi-paipan —— 两个服务的唯一契约是 chart JSON。
     这里这么做只是为了让人能用一条命令跑通端到端，省掉手写 curl。
     """
     missing = [name for name, value in (("time", time), ("gender", gender), ("city", city)) if not value]
@@ -328,7 +328,7 @@ def _fetch_chart(
     if not isinstance(payload, Mapping):
         print("排盘接口返回的不是 JSON 对象", file=sys.stderr)
         raise SystemExit(_EXIT_ERROR)
-    # bazi-api 可能把结果包在 data 字段里，两种形态都接受
+    # bazi-paipan 可能把结果包在 data 字段里，两种形态都接受
     nested = payload.get("data")
     return nested if isinstance(nested, Mapping) else payload
 

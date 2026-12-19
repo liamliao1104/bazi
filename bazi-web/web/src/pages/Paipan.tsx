@@ -9,9 +9,9 @@ import {
   fetchChart,
   fetchLunarMonths,
   lunarToSolar,
-  searchCities,
   solarToLunar,
 } from '../api/client'
+import { searchLocalCities } from '../lib/cities'
 import type {
   CastRequest,
   ChartResponse,
@@ -74,9 +74,10 @@ export default function Paipan() {
   const [lunarEcho, setLunarEcho] = useState<LunarConvertResponse | null>(null)
 
   // -------------------------------------------------------- 出生地联想 --
-  const [suggestions, setSuggestions] = useState<CityHit[]>([])
   const [cityOpen, setCityOpen] = useState(false)
-  const [cityLoading, setCityLoading] = useState(false)
+  const [selectedCity, setSelectedCity] = useState<CityHit | null>(null)
+  // 本地城市库即时查询，不依赖后端是否启动
+  const suggestions = useMemo(() => searchLocalCities(place), [place])
 
   // ---------------------------------------------------------- 请求状态 --
   const [loading, setLoading] = useState(false)
@@ -108,34 +109,6 @@ export default function Paipan() {
       })
     return () => controller.abort()
   }, [])
-
-  // 出生地输入防抖联想（250ms），并随输入变化取消上一次请求
-  useEffect(() => {
-    const keyword = place.trim()
-    if (!keyword) {
-      setSuggestions([])
-      setCityLoading(false)
-      return
-    }
-    const controller = new AbortController()
-    setCityLoading(true)
-    const timer = window.setTimeout(() => {
-      searchCities(keyword, controller.signal)
-        .then((res) => setSuggestions(res.items))
-        .catch((err) => {
-          if (err instanceof DOMException && err.name === 'AbortError') return
-          setSuggestions([])
-        })
-        .finally(() => {
-          if (!controller.signal.aborted) setCityLoading(false)
-        })
-    }, 250)
-
-    return () => {
-      controller.abort()
-      window.clearTimeout(timer)
-    }
-  }, [place])
 
   // 按农历年拉取月份表：月长有大小月、且可能插入闰月，
   // 无法在前端推算，必须由历法引擎给出（GET /v1/lunar/months）。
@@ -203,6 +176,7 @@ export default function Paipan() {
 
   const pickCity = useCallback((city: CityHit) => {
     setPlace(city.name)
+    setSelectedCity(city)
     setCityOpen(false)
   }, [])
 
@@ -243,8 +217,19 @@ export default function Paipan() {
       return
     }
 
+    // 选中本地城市后连经纬度一起传给后端：后端不必再解析城市名，
+    // 出生地查询与排盘请求都不依赖 /v1/cities 是否可用。
+    const pickedLocation =
+      selectedCity && selectedCity.name === place.trim()
+        ? {
+            longitude: selectedCity.longitude,
+            latitude: selectedCity.latitude,
+            timezoneOffset: selectedCity.timezoneOffset,
+          }
+        : {}
+
     // 流年窗口不必再显式传：排盘后端默认取「近期流年窗口」（当前年前后共 6 个）。
-    // 窗口常量只在后端定义一处（bazi-api domain/calculators/luck_cycle.py），
+    // 窗口常量只在后端定义一处（bazi-paipan domain/calculators/luck_cycle.py），
     // 前端不再各存一份 ＝ 不会再有「漏改一处、流年章节静默变空」。
 
     let payload: CastRequest
@@ -269,6 +254,7 @@ export default function Paipan() {
         minute,
         gender: GENDER_LABEL[gender],
         city: place.trim(),
+        ...pickedLocation,
       }
     } else {
       if (!date) {
@@ -280,6 +266,7 @@ export default function Paipan() {
         birthTime: `${date} ${time}`,
         gender: GENDER_LABEL[gender],
         city: place.trim(),
+        ...pickedLocation,
       }
     }
 
@@ -372,35 +359,39 @@ export default function Paipan() {
                   placeholder="输入城市名，如：杭州"
                   autoComplete="off"
                   value={place}
-                  onChange={(e) => setPlace(e.target.value)}
+                  onChange={(e) => {
+                    setPlace(e.target.value)
+                    setSelectedCity(null)
+                  }}
                   onFocus={() => setCityOpen(true)}
                   onBlur={() => window.setTimeout(() => setCityOpen(false), 150)}
                 />
-                {cityOpen && (suggestions.length > 0 || cityLoading) && (
+                {cityOpen && place.trim() && (
                   <div className="city-dropdown">
-                    {suggestions.map((city) => (
-                      <button
-                        key={`${city.name}-${city.region}`}
-                        type="button"
-                        className="city-option"
-                        onMouseDown={(e) => {
-                          e.preventDefault()
-                          pickCity(city)
-                        }}
-                      >
-                        <span className="city-option-name">{city.name}</span>
-                        <span className="city-option-region">{city.region}</span>
-                        <span className="city-option-coord">{city.longitude.toFixed(2)}°E</span>
-                      </button>
-                    ))}
-                    {suggestions.length === 0 && cityLoading && (
-                      <span className="city-empty">查询中…</span>
+                    {suggestions.length > 0 ? (
+                      suggestions.map((city) => (
+                        <button
+                          key={`${city.name}-${city.region}`}
+                          type="button"
+                          className="city-option"
+                          onMouseDown={(e) => {
+                            e.preventDefault()
+                            pickCity(city)
+                          }}
+                        >
+                          <span className="city-option-name">{city.name}</span>
+                          <span className="city-option-region">{city.region}</span>
+                          <span className="city-option-coord">{city.longitude.toFixed(2)}°E</span>
+                        </button>
+                      ))
+                    ) : (
+                      <span className="city-empty">未找到匹配城市，可直接输入地名</span>
                     )}
                   </div>
                 )}
               </div>
               <span className="field-hint">
-                经度每差 1° 真太阳时约差 4 分钟，请尽量填写精确出生地
+                本地城市库即时查询，无需后端；经度每差 1° 真太阳时约差 4 分钟
               </span>
             </div>
 

@@ -26,7 +26,7 @@
 小程序**不需要**自己实现推导或拼提示词，它做三件事：取排盘 → 提交解读 → 轮询取件。
 
 ```
-小程序                     bazi-api                bazi-jiedu
+小程序                     bazi-paipan                bazi-jiedu
   │                           │                        │
   ├─ POST /v1/charts ────────►│                        │
   │   （birthTime/gender/city │                        │
@@ -45,7 +45,7 @@
   └─ DELETE /v1/readings/{taskId} ───────────────────► │  收工，别占着内存
 ```
 
-**为什么排盘要单独一跳**：`bazi-jiedu` 不 import bazi 包、也不在运行时调 bazi-api，
+**为什么排盘要单独一跳**：`bazi-jiedu` 不 import bazi_paipan 包、也不在运行时调 bazi-paipan，
 两者的唯一耦合是 `chart` JSON 契约（见 `requirements.md` **ADR-01**）。
 这个小程序侧看起来"多一跳"的代价，换来的是两个服务可以独立部署与升级。
 嫌两跳麻烦就走第 9 节的 BFF 方案。
@@ -83,13 +83,13 @@
 
 **本节原先是一个真实发生过的缺陷的说明，现已不适用 —— 保留作历史记录。**
 
-`bazi-api` 的 `annualLucks` 曾经默认自**出生年**起排 10 个流年（1986-11-04 出生 → 1986…1995），
+`bazi-paipan` 的 `annualLucks` 曾经默认自**出生年**起排 10 个流年（1986-11-04 出生 → 1986…1995），
 而「大运流年概览」/「流年趋势」要讲的是**近几年**，两者没有交集；
 那一节于是拿到空数据，**报告不报错、接口返回 200**，只是内容变得含糊其辞。
 
 **现在**：排盘接口在调用方不传窗口时，默认就取「近期流年窗口」
 （当前年前 1 年、后 4 年，共 6 个），窗口常量只在
-`bazi-api/domain/calculators/luck_cycle.py` 定义一处。因此：
+`bazi-paipan/domain/calculators/luck_cycle.py` 定义一处。因此：
 
 ```javascript
 // 不需要再传了。要确认当前口径就读 /v1/meta 的 annualWindow 字段。
@@ -309,13 +309,13 @@ server {
 参考实现里 `utils/jiedu.js` 已统一翻成带 `code` 的 `Error`。
 
 下表**混了两个服务的错误码** —— 小程序要依次调排盘与解读，
-两边的错误都得处理。前三条来自 **bazi-api**，其余来自 **bazi-jiedu**：
+两边的错误都得处理。前三条来自 **bazi-paipan**，其余来自 **bazi-jiedu**：
 
 | code | HTTP | 来源 | 小程序该做什么 |
 | --- | --- | --- | --- |
-| `INVALID_BIRTH_INPUT` | 400 | bazi-api | 定位到具体输入框，提示用户改 |
-| `UNSUPPORTED_DATE_RANGE` | 400 | bazi-api | 说明只支持 1900—2100 |
-| `UNKNOWN_LOCATION` | 422 | bazi-api | 引导改选城市或改用经纬度（**可恢复，别提示"系统错误"**） |
+| `INVALID_BIRTH_INPUT` | 400 | bazi-paipan | 定位到具体输入框，提示用户改 |
+| `UNSUPPORTED_DATE_RANGE` | 400 | bazi-paipan | 说明只支持 1900—2100 |
+| `UNKNOWN_LOCATION` | 422 | bazi-paipan | 引导改选城市或改用经纬度（**可恢复，别提示"系统错误"**） |
 | `INVALID_CHART` | 400 | jiedu | 内部问题（排盘结果不完整），上报 + 重试 |
 | `INVALID_OPTION` | 400 | jiedu | 参数写错了，属开发期问题 |
 | `TASK_NOT_FOUND` | 404 | jiedu | 本地缓存的 taskId 失效，重新提交 |
@@ -354,7 +354,7 @@ server {
 **建议 BFF**，理由是第 3 条：出生时间与地点是本项目唯一的高敏输入。
 直连方案里它要在客户端多走一跳、多落一个网络日志，而 BFF 能把它收在你自己可控的边界内。
 
-> 注意：`bazi-jiedu` 侧「不调 bazi-api」的约定**不约束 BFF**。
+> 注意：`bazi-jiedu` 侧「不调 bazi-paipan」的约定**不约束 BFF**。
 > BFF 是独立部署单元，它串起两个服务不违反那两个项目的解耦约定。
 
 参考实现默认按**两跳直连**写（零新增后端即可跑通），

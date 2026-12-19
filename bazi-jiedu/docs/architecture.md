@@ -9,7 +9,7 @@
 
 | 目标 | 落地手段 |
 | --- | --- |
-| **分层清晰** | 四层目录，每层职责单一，与 `bazi-api` 同构 |
+| **分层清晰** | 四层目录，每层职责单一，与 `bazi-paipan` 同构 |
 | **扩展性强** | 新增分析维度 = 注册一个章节插件，不改既有代码 |
 | **低耦合** | 核心零第三方依赖；LLM / 存储 / 内容安全全部走 `Protocol` 端口 |
 | **推导透明** | 依据由 Python 算出，模型只做推理与表述；每条断语的理由必须引用依据 ID。呈现上合并为「断语 + 理由」（ADR-17） |
@@ -22,7 +22,7 @@
 1. `dependencies = []` —— 核心运行时零第三方依赖，HTTP 客户端用标准库 `urllib`。
 2. **依赖方向严格单向向内** —— 外层可依赖内层，内层永不反向依赖外层。
 3. **领域层不知道 HTTP、不知道 JSON、不知道大模型、不知道异步** —— 只承载命理规则与数据结构。
-4. **不 import `bazi` 包** —— 与 `bazi-api` 的耦合只存在于数据契约层。
+4. **不 import `bazi_paipan` 包** —— 与 `bazi-paipan` 的耦合只存在于数据契约层。
 
 ---
 
@@ -153,11 +153,11 @@ bazi-jiedu/
 
 用例编排：归一化输入 → 推导证据 → 选择策略 → 驱动 LLM → 校验输出 → 组装报告 → 落地缓存。
 
-**端口声明在 `application/ports.py`**，而不是像 `bazi-api` 那样放在领域层。理由：`bazi-api` 的端口（节气、太阳黄经）是**领域知识本身的依赖**；而大模型、任务表、缓存、内容审核是**用例的执行手段**，不是命理规则的一部分。把 LLM 端口放进领域层，会让领域层"知道世界上存在大模型"，反而破坏纯净性。
+**端口声明在 `application/ports.py`**，而不是像 `bazi-paipan` 那样放在领域层。理由：`bazi-paipan` 的端口（节气、太阳黄经）是**领域知识本身的依赖**；而大模型、任务表、缓存、内容审核是**用例的执行手段**，不是命理规则的一部分。把 LLM 端口放进领域层，会让领域层"知道世界上存在大模型"，反而破坏纯净性。
 
 ### 2.4 interfaces —— 接口层
 
-薄壳。零业务逻辑。与 `bazi-api` 一致地提供框架无关路由内核 `handle(method, path, query, body) -> Response`，FastAPI / 标准库服务器 / 云函数 / Skill 都只是给这个内核套壳。
+薄壳。零业务逻辑。与 `bazi-paipan` 一致地提供框架无关路由内核 `handle(method, path, query, body) -> Response`，FastAPI / 标准库服务器 / 云函数 / Skill 都只是给这个内核套壳。
 
 ---
 
@@ -414,7 +414,7 @@ def annual_window(now_year: int) -> tuple[int, int]:
 > **2026-10-13 更新：窗口定义已上移到排盘后端，成为全项目单一来源。**
 > 上面这套"每个调用方都来问解读侧要窗口"只覆盖了 CLI 一处；Web 与小程序并不
 > import 解读后端，只能各自复制一份常量 —— 复制出来的那几份没有任何机制保证同步。
-> 现在改由排盘接口给默认值：`bazi-api` 的 `domain/calculators/luck_cycle.py` 定义
+> 现在改由排盘接口给默认值：`bazi-paipan` 的 `domain/calculators/luck_cycle.py` 定义
 > `RECENT_ANNUAL_LOOKBACK` / `RECENT_ANNUAL_LOOKAHEAD`，调用方不传窗口时即取它，
 > 两个前端已删除各自的常量文件。
 > 本模块的 `annual_window()` 保留，但角色变为**独立后端的过滤边界**（解读消费任意
@@ -422,7 +422,7 @@ def annual_window(now_year: int) -> tuple[int, int]:
 > 比对，不一致即报错 —— 从"靠注释互相提醒"变成"失败得响亮"。
 两处各写一份表达式，改窗口时必然会漏掉一处 —— 而漏掉的表现与本次的缺陷一模一样：
 事实存在、内容为空、报告看起来正常。`POST /v1/charts` 早就支持这两个字段，
-所以这个修复完全在解读侧完成，不需要动 `bazi-api`。
+所以这个修复完全在解读侧完成，不需要动 `bazi-paipan`。
 
 > `luck.annuals` 的 basis `detail` 在 `items` 为空时也补了一句可操作线索
 > （提到 `--annual-start`）：空事实的自述里带上"怎么才能不空"，
@@ -474,7 +474,7 @@ strength.three_essentials ｜ 日主旺衰三要法 ｜ 以月令得令为主…
 
 ## 6. 章节插件体系 —— 未来的扩展点
 
-`bazi-api` 用 `Analyzer` 插件扩展分析维度；`bazi-jiedu` 用 **`ReadingSection` 插件**扩展解读维度，思想完全一致。
+`bazi-paipan` 用 `Analyzer` 插件扩展分析维度；`bazi-jiedu` 用 **`ReadingSection` 插件**扩展解读维度，思想完全一致。
 
 ```python
 class ReadingSection(Protocol):
@@ -1137,9 +1137,9 @@ python tools/probe_models.py --models a,b,c  # 探控制台里列出的型号
 
 ---
 
-## 15. 与 `bazi-api` 的设计差异说明
+## 15. 与 `bazi-paipan` 的设计差异说明
 
-| 维度 | bazi-api | bazi-jiedu | 原因 |
+| 维度 | bazi-paipan | bazi-jiedu | 原因 |
 | --- | --- | --- | --- |
 | 端口位置 | `domain/calendar/ports.py` | `application/ports.py` | 前者是领域知识依赖，后者是用例执行手段 |
 | 核心依赖 | 零依赖 | 保持零依赖 | 大模型调用用标准库 `urllib` 即可完成 |

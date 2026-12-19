@@ -19,7 +19,7 @@ from .yong_shen import favorable_element_set
 __all__ = ["LuckRule", "ANNUAL_WINDOW_LOOKBACK", "ANNUAL_WINDOW_LOOKAHEAD", "annual_window"]
 
 # 当前年份前后各取几年流年，够用且不啰嗦。
-# 数值须与 bazi-api 的 RECENT_ANNUAL_LOOKBACK / RECENT_ANNUAL_LOOKAHEAD 一致；
+# 数值须与 bazi-paipan 的 RECENT_ANNUAL_LOOKBACK / RECENT_ANNUAL_LOOKAHEAD 一致；
 # 仓库根目录 `scripts/check.sh` 会比对两处并在不一致时报错。
 ANNUAL_WINDOW_LOOKBACK = 1
 ANNUAL_WINDOW_LOOKAHEAD = 4
@@ -31,9 +31,9 @@ def annual_window(now_year: int) -> tuple[int, int]:
 
     **为什么解读侧仍自持一份**：本服务是独立后端，消费的是任意来源的 chart
     JSON，不能假设"排盘方一定排了近期窗口"——过滤边界必须自成一体
-    （见 AD-03：jiedu 与 bazi-api 完全解耦，不 import 对方）。
+    （见 AD-03：jiedu 与 bazi-paipan 完全解耦，不 import 对方）。
 
-    **但它已不再是必须人工同步的同步点**：bazi-api 的排盘接口现在**默认**
+    **但它已不再是必须人工同步的同步点**：bazi-paipan 的排盘接口现在**默认**
     就取这一窗口（`domain/calculators/luck_cycle.py` 的 `RECENT_ANNUAL_*`），
     Web 与小程序也已不再各写一份常量。即便两处数字将来不一致，
     后果也只是本函数的过滤让概览少几年，不会再出现"章节凭空消失、

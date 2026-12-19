@@ -3,7 +3,7 @@
 # 构建上下文 = 本仓库 bazi-jiedu 目录本身（含 src/ 的那一层）：
 #   docker build -f deploy/cloudrun/Dockerfile -t bazi-jiedu .
 #
-# 与 bazi-api 的镜像策略一致：**不装任何第三方包**。
+# 与 bazi-paipan 的镜像策略一致：**不装任何第三方包**。
 # 核心用标准库 urllib 调模型（pyproject 的 dependencies 为空），
 # HTTP 服务走标准库适配器。于是镜像体积≈基础镜像，构建只有 COPY ——
 # 没有 pip 解析、没有版本解析冲突、没有供应链暴露面。

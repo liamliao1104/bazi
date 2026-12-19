@@ -2,7 +2,7 @@
 
 本文件是 `bazi-jiedu` 对外接口的唯一权威定义。Web、小程序、Skill、CLI 的实现都必须以此为准。
 
-- 默认端口：`8001`（`bazi-api` 使用 `8000`，两者可同时启动）
+- 默认端口：`8001`（`bazi-paipan` 使用 `8000`，两者可同时启动）
 - 路径前缀：`/v1`
 - 编码：全部 `application/json; charset=utf-8`
 
@@ -41,7 +41,7 @@
 
 ## 2. 输入契约：`chart`
 
-`chart` 字段直接接收 `bazi-api` 的 `POST /v1/charts` 响应体。**只读**，不会被修改。
+`chart` 字段直接接收 `bazi-paipan` 的 `POST /v1/charts` 响应体。**只读**，不会被修改。
 
 ### 2.1 必需字段
 
@@ -71,8 +71,8 @@
 | `profile.lunar` | 农历信息不展示 |
 
 > **流年窗口由排盘方给默认值，解读不再要求调用方显式传。**
-> `bazi-api` 的 `POST /v1/charts` 默认即取「近期流年窗口」（当前年前 1 年、后 4 年，
-> 共 6 个），窗口常量只在 `bazi-api` 的 `domain/calculators/luck_cycle.py` 定义一处。
+> `bazi-paipan` 的 `POST /v1/charts` 默认即取「近期流年窗口」（当前年前 1 年、后 4 年，
+> 共 6 个），窗口常量只在 `bazi-paipan` 的 `domain/calculators/luck_cycle.py` 定义一处。
 > 显式传 `annualLuckStartYear` / `annualLuckSpan` 可覆盖默认窗口。
 > 解读侧取哪几年由 `domain/inference/luck.py::annual_window(now_year)` 定义
 > （当前：前 1 年、后 4 年）—— 它在这里的角色是**过滤边界**，不是对外要求。
@@ -93,7 +93,7 @@
 
 ```json
 {
-  "chart": { "...": "bazi-api 的排盘结果，原样传入" },
+  "chart": { "...": "bazi-paipan 的排盘结果，原样传入" },
   "sections": ["overview", "elements", "ten_gods", "yong_shen", "relatives", "luck_overview"],
   "style": {
     "audience": "beginner",
@@ -169,7 +169,7 @@
     "message": "排盘结果缺少必需字段",
     "detail": {
       "missing": ["pillars.month.ganZhi", "summary.dayMaster"],
-      "hint": "请确认传入的是 bazi-api POST /v1/charts 的完整响应体"
+      "hint": "请确认传入的是 bazi-paipan POST /v1/charts 的完整响应体"
     }
   }
 }
@@ -459,7 +459,7 @@ data: {"status":"succeeded","reportUrl":"/v1/readings/rd_9f2c7ab41d8e"}
   "name": "bazi-jiedu",
   "version": "0.1.0",
   "description": "八字解读 API —— 消费排盘结果，由确定性事实推导 + 大模型推理，产出过程可追溯的解读报告",
-  "inputContract": "bazi-api POST /v1/charts 的响应体",
+  "inputContract": "bazi-paipan POST /v1/charts 的响应体",
 
   "audience": "beginner",
   "sectionSet": "life",
@@ -714,7 +714,7 @@ ADR-19 / ADR-20 之后有三套章节集，写死的清单会随默认集变化�
 ### 10.1 Web / 小程序 / Skill 的推荐流程
 
 ```bash
-# 1. 先调 bazi-api 排盘
+# 1. 先调 bazi-paipan 排盘
 CHART=$(curl -s -X POST http://localhost:8000/v1/charts \
   -H 'content-type: application/json' \
   -d '{"birthTime":"1990-05-20 14:30","gender":"女","city":"杭州"}')

@@ -9,7 +9,7 @@ FastAPI 适配器、测试都在它之上加薄薄一层，因此
 
 ## 为什么要有这一层
 
-`bazi-api` 直接用了 FastAPI，好处是省事。但本项目的定位是"要被
+`bazi-paipan` 直接用了 FastAPI，好处是省事。但本项目的定位是"要被
 web、小程序、Skill 调用"，其中后两者很可能跑在没有 FastAPI 的环境里
 （云函数、Serverless、纯标准库的 Skill 运行时）。如果业务逻辑长在
 FastAPI 的依赖注入与异常处理器上，这些场景就都得先装一套 FastAPI。
@@ -458,7 +458,7 @@ def _meta(service: ReadingService) -> Response:
                 "八字解读 API —— 消费排盘结果，由确定性事实推导 + 大模型推理，"
                 "产出过程可追溯的解读报告"
             ),
-            "inputContract": "bazi-api POST /v1/charts 的响应体",
+            "inputContract": "bazi-paipan POST /v1/charts 的响应体",
             **_section_catalog(service, DEFAULT_AUDIENCE),
             "strategies": service.strategy_registry.describe(),
             "styles": {

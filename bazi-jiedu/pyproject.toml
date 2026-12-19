@@ -9,7 +9,7 @@ description = "八字解读引擎：消费排盘结果，确定性事实推导 +
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-keywords = ["bazi", "八字", "命理", "解读", "llm", "zhipu", "glm"]
+keywords = ["bazi_paipan", "八字", "命理", "解读", "llm", "zhipu", "glm"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

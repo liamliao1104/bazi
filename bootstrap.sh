@@ -4,13 +4,13 @@
 #
 # 做一件事：建一个根级虚拟环境，把**两个后端**都以「可编辑模式」装进去：
 #
-#   bazi-api      排盘引擎（唯一排盘后端源）
+#   bazi-paipan      排盘引擎（唯一排盘后端源）
 #   bazi-jiedu    解读引擎
 #
 # 可编辑安装让 .venv 里的包直接指向各自 src 的**同一份文件**，
 # 因此后端永远只有一份源码，改完立即生效，不存在副本漂移。
 #
-# 两个后端完全解耦、可独立部署 —— bazi-jiedu 不 import bazi 包，
+# 两个后端完全解耦、可独立部署 —— bazi-jiedu 不 import bazi_paipan 包，
 # 两者唯一的耦合面是一份 chart JSON。装进同一个 .venv 只是为了让
 # Web 端一条命令就能同时拿到两者，不构成任何代码依赖。
 #
@@ -47,7 +47,7 @@ if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
   exit 1
 fi
 
-for pkg in bazi-api bazi-jiedu; do
+for pkg in bazi-paipan bazi-jiedu; do
   if [ ! -f "$ROOT/$pkg/pyproject.toml" ]; then
     echo "错误：$ROOT/$pkg 不完整（缺 pyproject.toml），无法安装。" >&2
     exit 1
@@ -62,8 +62,8 @@ fi
 echo "[bazi] 升级 pip / 安装构建后端"
 "$VENV/bin/python" -m pip install -q --upgrade pip setuptools wheel
 
-echo "[bazi] 以可编辑模式安装 bazi-api（唯一排盘后端源）"
-"$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-api"
+echo "[bazi] 以可编辑模式安装 bazi-paipan（唯一排盘后端源）"
+"$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-paipan"
 
 echo "[bazi] 以可编辑模式安装 bazi-jiedu（解读后端）"
 "$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-jiedu"
@@ -79,15 +79,15 @@ if [ "$DEV" -eq 1 ]; then
   # 于是「mypy --strict 零错误」这条基线按文档流程**复现不出来**。
   # 依赖清单不在这里另写一份：直接复用两个 pyproject 已声明的 [dev] 额外项。
   echo "[bazi] --dev：安装 dev 可选依赖（fastapi / uvicorn / httpx）"
-  "$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-api[dev]" -e "$ROOT/bazi-jiedu[dev]"
+  "$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-paipan[dev]" -e "$ROOT/bazi-jiedu[dev]"
 fi
 
 echo "[bazi] 完成，校验安装结果："
 "$VENV/bin/python" - <<'PY'
-import bazi
-from bazi.interfaces.api.router import build_router
+import bazi_paipan
+from bazi_paipan.interfaces.api.router import build_router
 
-print(f"  bazi        {bazi.__version__}  ->  {bazi.__file__}")
+print(f"  bazi_paipan        {bazi_paipan.__version__}  ->  {bazi_paipan.__file__}")
 print(f"  排盘路由    {len(build_router().routes)} 条")
 
 import bazi_jiedu

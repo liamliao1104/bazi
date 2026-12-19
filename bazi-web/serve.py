@@ -3,7 +3,7 @@
 
 设计要点
 --------
-后端 `bazi.interfaces.api.router` 是一个**框架无关的路由内核**
+后端 `bazi_paipan.interfaces.api.router` 是一个**框架无关的路由内核**
 （`handle(method, path, query, body) -> Response`），FastAPI 适配器与
 标准库 HTTP 服务器都只是给它套壳。本文件复用同一个内核，额外挂上
 前端产物的静态托管，于是「一个端口跑完整个应用」：
@@ -19,9 +19,9 @@
 
 后端从哪来
 ----------
-本目录**不含**后端源码。排盘引擎的唯一源是同级目录 `../bazi-api`，由根目录的
-`bootstrap.sh` 以可编辑模式装进根级虚拟环境（`../.venv`），于是 `import bazi`
-读到的就是 `bazi-api/src` 里的同一份文件——没有副本，也就不会有漂移。
+本目录**不含**后端源码。排盘引擎的唯一源是同级目录 `../bazi-paipan`，由根目录的
+`bootstrap.sh` 以可编辑模式装进根级虚拟环境（`../.venv`），于是 `import bazi_paipan`
+读到的就是 `bazi-paipan/src` 里的同一份文件——没有副本，也就不会有漂移。
 
 因此请用根级虚拟环境启动：
 
@@ -46,16 +46,16 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(ROOT)
 DEFAULT_STATIC_DIR = os.path.join(ROOT, "web", "dist")
 
-# 后端不在本目录内：唯一源是同级的 bazi-api，通过根级虚拟环境里的可编辑安装
-# 成为 `bazi` 包（同机同文件，改后端代码无需重装、无需拷贝、无需 sys.path 操作）。
+# 后端不在本目录内：唯一源是同级的 bazi-paipan，通过根级虚拟环境里的可编辑安装
+# 成为 `bazi_paipan` 包（同机同文件，改后端代码无需重装、无需拷贝、无需 sys.path 操作）。
 try:
-    from bazi import __version__
-    from bazi.interfaces.api.router import Response, build_router
+    from bazi_paipan import __version__
+    from bazi_paipan.interfaces.api.router import Response, build_router
 except ModuleNotFoundError as exc:
-    if (exc.name or "").split(".")[0] != "bazi":
+    if (exc.name or "").split(".")[0] != "bazi_paipan":
         raise
     raise SystemExit(
-        "未找到 bazi 包。bazi-web 不再内嵌后端源码，后端唯一源是同级的 bazi-api。\n"
+        "未找到 bazi_paipan 包。bazi-web 不再内嵌后端源码，后端唯一源是同级的 bazi-paipan。\n"
         "请先初始化共享环境（只需执行一次）：\n"
         f"    bash {os.path.join(WORKSPACE, 'bootstrap.sh')}\n"
         "或用根级虚拟环境解释器启动：\n"

@@ -2,7 +2,7 @@
 
 八字解读服务 —— 消费排盘结果，先由 Python 确定性地推导「可展示的依据」，再由大模型逐条给出**断语 + 理由**，产出**过程可追溯**的结构化报告。
 
-> 定位互补：`bazi-api` 负责**算得准**（排盘），`bazi-jiedu` 负责**讲得清**（解读）。两者同级目录、完全解耦、可独立部署。
+> 定位互补：`bazi-paipan` 负责**算得准**（排盘），`bazi-jiedu` 负责**讲得清**（解读）。两者同级目录、完全解耦、可独立部署。
 
 ---
 
@@ -79,9 +79,9 @@ python tools/probe_models.py
 #     走生产代码路径真实调用，会计费：单节约 5 千 token、整份约 3.5 万/模型。
 python tools/bench_latency.py --models glm-4.6,glm-4.5-air --sections life_blueprint
 
-# 2. 拿到一份排盘结果。本项目**不自行排盘**，排盘永远由 bazi-api 负责。
-cd ../bazi-api
-PYTHONPATH=src python3 -m bazi cast \
+# 2. 拿到一份排盘结果。本项目**不自行排盘**，排盘永远由 bazi-paipan 负责。
+cd ../bazi-paipan
+PYTHONPATH=src python3 -m bazi_paipan cast \
   --time "1990-05-20 14:30" --gender 女 --city 杭州 \
   --format json > /tmp/chart.json
 
@@ -100,7 +100,7 @@ bazi-jiedu serve --port 8001
 不想起两个进程时，用 `--chart-api` 让解读服务自己取排盘结果：
 
 ```bash
-# 先在 bazi-api 目录：PYTHONPATH=src python3 -m bazi serve --port 8000
+# 先在 bazi-paipan 目录：PYTHONPATH=src python3 -m bazi_paipan serve --port 8000
 bazi-jiedu read --chart-api http://localhost:8000 \
   --time "1990-05-20 14:30" --gender 女 --city 杭州
 ```

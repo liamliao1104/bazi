@@ -3,15 +3,15 @@
 #
 # 用法：bash deploy/cloudrun/prepare-zip.sh [--skip-build]
 #
-# 与 bazi-api / bazi-jiedu 的 prepare-zip.sh 同构，但多做两件事：
+# 与 bazi-paipan / bazi-jiedu 的 prepare-zip.sh 同构，但多做两件事：
 #   1. 打包前先构建前端（web/dist）—— 否则包里会是一份**旧页面**，
 #      而症状是"部署成功但页面还是老样子"，极难归因；
-#   2. 把**排盘引擎源码**一并装进包。唯一源仍是 ../bazi-api/src/bazi，
+#   2. 把**排盘引擎源码**一并装进包。唯一源仍是 ../bazi-paipan/src/bazi_paipan，
 #      这里是**打包时的复制**、不是仓库里的第二份副本
 #      （deploy/package/ 已被 .gitignore 排除，与 bazi-jiedu 同口径）。
 #
 # 产物：
-#   deploy/package/pkg/            Dockerfile + serve.py + src/bazi + web/dist
+#   deploy/package/pkg/            Dockerfile + serve.py + src/bazi_paipan + web/dist
 #   deploy/package/bazi-web.zip    上传给云托管控制台的代码包
 #
 # 注意：云托管「本地上传」要求代码包 ≤ 2 MiB，且 zip 根目录必须**直接**含
@@ -21,7 +21,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WEB_ROOT="$(cd "$HERE/../.." && pwd)"       # -> bazi-web/
 WORKSPACE="$(dirname "$WEB_ROOT")"          # -> 仓库根
-API_SRC="$WORKSPACE/bazi-api/src/bazi"      # 排盘引擎唯一源
+API_SRC="$WORKSPACE/bazi-paipan/src/bazi_paipan"      # 排盘引擎唯一源
 OUT="$WEB_ROOT/deploy/package"
 ZIP_NAME="bazi-web.zip"
 MAX_KB=2048                                 # 2 MiB
@@ -29,7 +29,7 @@ MAX_KB=2048                                 # 2 MiB
 for path in "$WEB_ROOT/serve.py" "$API_SRC"; do
   if [ ! -e "$path" ]; then
     echo "错误：找不到 $path —— 脚本位置或仓库布局可能不对。" >&2
-    echo "      （本脚本假定 bazi-web 与 bazi-api 是同级目录）" >&2
+    echo "      （本脚本假定 bazi-web 与 bazi-paipan 是同级目录）" >&2
     exit 1
   fi
 done
@@ -58,7 +58,7 @@ trap 'rm -rf "$STAGE"' EXIT
 
 mkdir -p "$STAGE/pkg/src" "$STAGE/pkg/web"
 cp "$WEB_ROOT/serve.py" "$STAGE/pkg/serve.py"
-cp -R "$API_SRC" "$STAGE/pkg/src/bazi"
+cp -R "$API_SRC" "$STAGE/pkg/src/bazi_paipan"
 cp -R "$WEB_ROOT/web/dist" "$STAGE/pkg/web/dist"
 
 # 清理构建残留。egg-info 里记的是**本机路径**，打进镜像只会误导排障；

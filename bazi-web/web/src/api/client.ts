@@ -11,7 +11,6 @@ import type {
   ApiErrorBody,
   CastRequest,
   ChartResponse,
-  CitySearchResponse,
   LunarConvertResponse,
   LunarMonthsResponse,
   MetaResponse,
@@ -19,7 +18,7 @@ import type {
 
 const API_BASE = import.meta.env.VITE_API_BASE ?? '/api'
 
-/** 后端返回的业务错误（对应 bazi-api 的 error 结构） */
+/** 后端返回的业务错误（对应 bazi-paipan 的 error 结构） */
 export class ApiError extends Error {
   readonly code: string
   readonly status: number
@@ -55,7 +54,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err
     throw new ApiError(
-      '无法连接到排盘服务，请确认后端已启动（python -m bazi serve --port 8000）。',
+      '无法连接到排盘服务，请确认后端已启动（python -m bazi_paipan serve --port 8000）。',
       'NETWORK_ERROR',
       0,
     )
@@ -87,12 +86,6 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 /** 排盘（主接口） */
 export function fetchChart(payload: CastRequest, signal?: AbortSignal): Promise<ChartResponse> {
   return request<ChartResponse>('/v1/charts', { method: 'POST', body: payload, signal })
-}
-
-/** 出生地联想查询 */
-export function searchCities(keyword: string, signal?: AbortSignal): Promise<CitySearchResponse> {
-  const query = new URLSearchParams({ q: keyword })
-  return request<CitySearchResponse>(`/v1/cities?${query.toString()}`, { signal })
 }
 
 /**

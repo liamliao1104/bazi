@@ -1,6 +1,6 @@
 """申请 DTO：把外部传入的松散请求归一化成稳定结构。
 
-与 `bazi-api` 的做法一致：**只做语法归一化，不做业务判断**。
+与 `bazi-paipan` 的做法一致：**只做语法归一化，不做业务判断**。
 真正决定"能不能解读"的判断（契约校验、章节是否存在）分别在
 `chart_view` 与 `SectionRegistry` 里做，各司其职。
 """
@@ -112,7 +112,7 @@ class ReadingRequest:
         chart = _pick(data, "chart", "chartResult", "paipan", "排盘结果")
         if not isinstance(chart, Mapping):
             raise InvalidOptionError(
-                "缺少 chart —— 请把 bazi-api 的排盘结果放在 chart 字段中传入",
+                "缺少 chart —— 请把 bazi-paipan 的排盘结果放在 chart 字段中传入",
                 detail={"field": "chart", "contract": "docs/api-contract.md#2"},
             )
 

@@ -1,5 +1,5 @@
 /**
- * 后端 bazi-api 的响应类型定义。
+ * 后端 bazi-paipan 的响应类型定义。
  *
  * 与 Python 侧 `BaziChart.to_dict()` / `Router` 的返回结构严格对应，
  * 改动后端输出字段时需同步这里。
@@ -42,7 +42,7 @@ interface CastRequestBase {
    *
    * **可以省略**：省略时后端取「近期流年窗口」（当前年前后共 6 个），
    * 这正是界面要讲的那一段。窗口常量只在后端定义一处
-   * （bazi-api `domain/calculators/luck_cycle.py`），前端不再各存一份，
+   * （bazi-paipan `domain/calculators/luck_cycle.py`），前端不再各存一份，
    * 因此不会出现「漏改一处、流年章节静默变空、接口仍返回 200」的故障。
    * 排盘响应的 `/v1/meta → annualWindow` 会公布当前窗口口径。
    */

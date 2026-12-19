@@ -3,7 +3,7 @@
 八字排盘 **Web 端**（一体化服务：同一端口提供前端页面与排盘 API）的容器部署物料。
 
 > 这份物料属于**前端工程**，因此放在 `bazi-web` 内，与
-> `bazi-api/deploy/cloudrun/`、`bazi-jiedu/deploy/cloudrun/` 同构。
+> `bazi-paipan/deploy/cloudrun/`、`bazi-jiedu/deploy/cloudrun/` 同构。
 
 ```
 bazi-web/deploy/cloudrun/
@@ -17,7 +17,7 @@ bazi-web/deploy/cloudrun/
 
 ## 一、与前两个后端最根本的区别：这是**公网站点**
 
-`bazi-api` 与 `bazi-jiedu` 只服务微信小程序，走 `callContainer` **内网调用**，
+`bazi-paipan` 与 `bazi-jiedu` 只服务微信小程序，走 `callContainer` **内网调用**，
 免域名、免 ICP 备案。**`bazi-web` 不是** —— 它由**浏览器**直接访问，
 必须走公网，因而受一条硬约束（腾讯云开发官方文档原文）：
 
@@ -58,11 +58,11 @@ bazi-web/deploy/cloudrun/
 
 ### 3. `concurrency: 10`
 
-`bazi-api` 用 4（排盘是有点分量的纯计算）。本服务同时承载**静态资源**请求
+`bazi-paipan` 用 4（排盘是有点分量的纯计算）。本服务同时承载**静态资源**请求
 （首屏会并发拉 index.html + JS + CSS）与排盘请求，静态那部分极轻，
 放宽到 10 可以让首屏不必排队。
 
-其余取值：`cpu 0.5 / mem 1`（排盘负载与 `bazi-api` 同源，起手够用，
+其余取值：`cpu 0.5 / mem 1`（排盘负载与 `bazi-paipan` 同源，起手够用，
 不够再升）；`initialDelay 5`（冷启动要 import 引擎并挂载静态目录）；
 `envParams: {}`（本服务**没有**必须注入的环境变量，见下节）。
 
@@ -80,7 +80,7 @@ bash deploy/cloudrun/prepare-zip.sh
 ```
 
 脚本会**先构建前端**（`web/` 下 `npm run build`），再把 `dist`、`serve.py` 与
-**排盘引擎源码**（`../bazi-api/src/bazi`，唯一源）一起组装进包，
+**排盘引擎源码**（`../bazi-paipan/src/bazi_paipan`，唯一源）一起组装进包，
 最后自检：根目录含 `Dockerfile`、含 `serve.py` 与 `web/dist/index.html`、
 无构建残留、体积 ≤ 2 MiB。任一不满足直接失败。
 
@@ -169,16 +169,16 @@ bash deploy/cloudrun/prepare-zip.sh     # 会自动重新 build
 # 控制台 → 版本与发布 → 新建版本 → 上传代码包
 ```
 
-### 改了排盘后端（`bazi-api/src`）
+### 改了排盘后端（`bazi-paipan/src`）
 
 **本服务要一起重新打包**（它自带一份排盘引擎，是打包时复制的）。
-但**小程序侧不用动** —— 那是另一份独立部署的 `bazi-api` 服务。
+但**小程序侧不用动** —— 那是另一份独立部署的 `bazi-paipan` 服务。
 
 ```bash
 cd bazi-web && bash deploy/cloudrun/prepare-zip.sh
 ```
 
-> ⚠️ **两处口径必须同步**：Web 容器内的排盘引擎与云托管上的 `bazi-api` 服务
+> ⚠️ **两处口径必须同步**：Web 容器内的排盘引擎与云托管上的 `bazi-paipan` 服务
 > 是**同一份源码的两个部署**。接口契约（路径 / 请求体 / 响应体）保持兼容时无影响；
 > 若改了输出结构，**两个服务的包都要重新部署**，否则会出现
 > 「小程序正常、Web 端字段对不上」这类跨端不一致。

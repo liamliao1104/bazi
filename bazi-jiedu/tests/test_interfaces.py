@@ -255,7 +255,7 @@ class TestRouterKernel(unittest.TestCase):
             "sectionSchemaVersion",
         ):
             self.assertIn(key, body)
-        self.assertEqual(body["inputContract"], "bazi-api POST /v1/charts 的响应体")
+        self.assertEqual(body["inputContract"], "bazi-paipan POST /v1/charts 的响应体")
         self.assertTrue(body["compliance"]["disclaimerRequired"])
         self.assertGreater(body["limits"]["maxConcurrentTasks"], 0)
 

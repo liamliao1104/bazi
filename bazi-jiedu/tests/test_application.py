@@ -1100,7 +1100,7 @@ class TestEmptyFactIsNotUsable(unittest.TestCase):
     """「事实存在、内容为空」必须被预检拦下，而不是产出一节空壳。
 
     这是一条**真实缺陷的形状**，不是假想的：`luck.annuals` 取的是
-    "当前年 ± 窗口"的流年，而 `bazi-api cast` 默认自**出生年**起排 10 个
+    "当前年 ± 窗口"的流年，而 `bazi-paipan cast` 默认自**出生年**起排 10 个
     流年 —— 出生早于约 10 年前的命盘，两个区间交集为空，取值于是变成
     `{"items": [], "range": [2025, 2030], ...}`：结构完整、内容为零的壳。
 
@@ -1111,7 +1111,7 @@ class TestEmptyFactIsNotUsable(unittest.TestCase):
     """
 
     BIRTH_YEAR = 1990  # 与 fixture 的出生年一致
-    LEGACY_SPAN = 10  # 旧版 `bazi-api` 的默认流年跨度（现在默认是近期窗口）
+    LEGACY_SPAN = 10  # 旧版 `bazi-paipan` 的默认流年跨度（现在默认是近期窗口）
 
     def _legacy_chart(self) -> dict[str, Any]:
         """把流年改回**旧版排盘默认**的样子：自出生年起 10 个。

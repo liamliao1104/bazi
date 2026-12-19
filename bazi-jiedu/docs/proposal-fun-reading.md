@@ -334,7 +334,7 @@ f"- {_AUDIENCE_GUIDE.get(ctx.audience, _AUDIENCE_GUIDE['beginner'])}",
 ### 根因
 
 `domain/inference/luck.py:185` 的 `_annuals_fact` 按"当前年 ± 窗口"过滤
-`chart.annualLucks`。而 `bazi-api` 的 `annualLucks` **默认只排出生年起的 10 个流年**
+`chart.annualLucks`。而 `bazi-paipan` 的 `annualLucks` **默认只排出生年起的 10 个流年**
 （`DEFAULT_ANNUAL_LUCK_SPAN = 10`）。本命盘 1987 年生 → 只覆盖 1987–1996，
 与 2025–2030 的窗口**交集为空**。
 
@@ -342,7 +342,7 @@ f"- {_AUDIENCE_GUIDE.get(ctx.audience, _AUDIENCE_GUIDE['beginner'])}",
 
 ### 修法与验证
 
-`bazi-api` 的 `cast` 支持 `--annual-start` / `--annual-span`。实测补上之后该事实正常填充：
+`bazi-paipan` 的 `cast` 支持 `--annual-start` / `--annual-span`。实测补上之后该事实正常填充：
 
 ```
 2025 乙巳 正官 忌   2026 丙午 偏印 喜 ← 当前年   2027 丁未 正印 喜  …

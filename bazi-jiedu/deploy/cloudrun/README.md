@@ -2,7 +2,7 @@
 
 解读后端可**原样**部署到微信云托管，免域名、免 ICP 备案，小程序端可直接调用。
 
-> 这份物料属于**后端**，因此放在 `bazi-jiedu` 内，与 `bazi-api/deploy/cloudrun/` 同构。
+> 这份物料属于**后端**，因此放在 `bazi-jiedu` 内，与 `bazi-paipan/deploy/cloudrun/` 同构。
 > 小程序只需要一个服务地址（见 `bazi-miniapp/src/config/env.ts`），不需要后端源码。
 
 ```
@@ -13,7 +13,7 @@ bazi-jiedu/deploy/cloudrun/
 └── README.md             # 本文件
 ```
 
-**解读后端与排盘后端有几处关键差异**，因此这份配置**不是**照抄 `bazi-api` 的 ——
+**解读后端与排盘后端有几处关键差异**，因此这份配置**不是**照抄 `bazi-paipan` 的 ——
 差异都写在下面「三个关键取值」，上线前请务必过一遍。
 
 ---
@@ -75,7 +75,7 @@ bazi-jiedu/deploy/cloudrun/
 
 ### 2. `maxNum: 1` —— 不能给 5 个实例
 
-`bazi-api` 用 `maxNum: 5`（0–5 实例自动扩容），因为它是无状态的纯计算服务。
+`bazi-paipan` 用 `maxNum: 5`（0–5 实例自动扩容），因为它是无状态的纯计算服务。
 **解读后端不能这样**：准入状态在进程内（与任务表同根因，ADR-14 已接受），
 
 > **实际额度 = 配置值 × 实例数**
@@ -183,7 +183,7 @@ docker run -p 8080:8080 -e PORT=8080 \
 
 ## 三、小程序端如何调用
 
-与 `bazi-api` 完全相同的两种通道（详见 `bazi-api/deploy/cloudrun/README.md`）：
+与 `bazi-paipan` 完全相同的两种通道（详见 `bazi-paipan/deploy/cloudrun/README.md`）：
 
 **A. `callContainer`（推荐）**
 小程序走内网调用，不消耗公网流量，且微信侧会**自动注入 `X-WX-OPENID`**——

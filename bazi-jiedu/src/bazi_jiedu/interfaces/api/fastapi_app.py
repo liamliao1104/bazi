@@ -116,7 +116,7 @@ def create_app(
         version=_version(),
         summary="八字解读 API",
         description=(
-            "消费 bazi-api 的排盘结果，先由确定性规则推导出可追溯的事实与依据，"
+            "消费 bazi-paipan 的排盘结果，先由确定性规则推导出可追溯的事实与依据，"
             "再交由大模型逐条给出「断语 + 理由」，产出过程可追溯的结构化解读报告。\n\n"
             "接口契约详见仓库内 `docs/api-contract.md`。"
         ),
