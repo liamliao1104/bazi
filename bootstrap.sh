@@ -47,7 +47,7 @@ if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
   exit 1
 fi
 
-for pkg in bazi-paipan bazi-jiedu; do
+for pkg in services/paipan services/jiedu; do
   if [ ! -f "$ROOT/$pkg/pyproject.toml" ]; then
     echo "错误：$ROOT/$pkg 不完整（缺 pyproject.toml），无法安装。" >&2
     exit 1

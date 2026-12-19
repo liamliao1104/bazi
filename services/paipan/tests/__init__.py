@@ -5,7 +5,7 @@
 
 运行方式::
 
-    cd bazi-paipan
+    cd services/paipan
     PYTHONPATH=src python -m unittest discover -s tests -v
 """
 

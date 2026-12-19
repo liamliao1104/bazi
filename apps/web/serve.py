@@ -62,7 +62,7 @@ except ModuleNotFoundError as exc:
         f"    {os.path.join(WORKSPACE, '.venv', 'bin', 'python')} serve.py"
     ) from exc
 
-# 前端调用的统一前缀，与 web/vite.config.ts 的代理规则保持一致
+# 前端调用的统一前缀，与 vite.config.ts 的代理规则保持一致
 API_PREFIX = "/api"
 MAX_BODY_BYTES = 1 << 20  # 1 MiB
 

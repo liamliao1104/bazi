@@ -246,7 +246,7 @@ P0 与 P1 都建立在「保留分层」这个前提上。但追问一句**章�
 ## 7. 复现方式
 
 ```bash
-cd bazi-jiedu
+cd services/jiedu
 
 # 单节对比（省 token：约 5 千/模型）
 python tools/bench_latency.py --models glm-4.6,glm-4.5-air --sections life_blueprint

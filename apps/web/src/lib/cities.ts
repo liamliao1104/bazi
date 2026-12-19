@@ -1,7 +1,7 @@
 /**
  * Web 端离线城市库。
  *
- * 数据来自 `scripts/export_cities.py`，源头是 bazi-paipan 的 `city_data.py`。
+ * 数据来自 `platform/scripts/export_cities.py`，源头是 services/paipan 的 `city_data.py`。
  * 这里只做搜索，不发起任何网络请求 —— 后端没启动时，出生地联想仍然可用。
  */
 

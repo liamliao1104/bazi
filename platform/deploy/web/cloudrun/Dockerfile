@@ -6,7 +6,7 @@
 #   ├── container.config.json
 #   ├── serve.py                 # 一体化服务：同一端口提供 API 与前端静态资源
 #   ├── src/bazi_paipan/                # 排盘引擎（唯一源 = ../services/paipan/src/bazi_paipan，打包时复制）
-#   └── web/dist/                # 前端构建产物（打包前由 npm run build 生成）
+#   └── dist/                # 前端构建产物（打包前由 npm run build 生成）
 #
 # 为什么把前端产物打进来、而不在镜像里构建：
 #   体积实测 —— dist 208 KB、后端源码 888 KB，压缩后整包远低于云托管 2 MiB 上限；

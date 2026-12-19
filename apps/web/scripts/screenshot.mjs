@@ -4,7 +4,7 @@
  * 用途：界面改动后文档截图会过期，跑一遍即可重新生成，无需手工截屏拼图。
  * 前置条件：
  *   1. 根目录 .venv 已初始化（bootstrap.sh）
- *   2. 一体化服务已启动：  cd bazi-web && ../.venv/bin/python serve.py --port 8123
+ *   2. 一体化服务已启动：  cd apps/web && ../../.venv/bin/python serve.py --port 8123
  *   3. 无头 Chrome 已启动（自身沙箱需关闭，加 --no-sandbox --disable-gpu）：
  *      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
  *        --no-sandbox --disable-gpu --disable-dev-shm-usage --remote-debugging-port=9223 \

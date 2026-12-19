@@ -61,7 +61,7 @@ API_PORT=9000 ./dev.sh          # 指定后端端口
 
 ```bash
 # 一次性：初始化根级共享环境（建 .venv 并以可编辑模式安装 services/paipan）
-cd .. && ./bootstrap.sh && cd bazi-web
+cd ../.. && ./bootstrap.sh && cd apps/web
 
 # 后端（唯一源是 services/paipan；用共享环境解释器启动，无需任何 PYTHONPATH）
 cd ../../services/paipan && ../../.venv/bin/python -m bazi_paipan serve --port 8000
@@ -72,7 +72,7 @@ cd ../../apps/web && npm install && npm run dev
 
 > 环境要求：Python ≥ 3.10（核心零第三方依赖）、Node.js ≥ 18。  
 > 若 `python3` 不是目标解释器，可用 `PYTHON=/path/to/python3 ./start.sh`。  
-> `./dev.sh` 与 `./start.sh` 会在共享环境缺失时自动调用 `../bootstrap.sh`，通常无需手动执行上面第一步。
+> `./dev.sh` 与 `./start.sh` 会在共享环境缺失时自动调用 `../../bootstrap.sh`，通常无需手动执行上面第一步。
 
 ---
 
@@ -85,7 +85,7 @@ cd ../../apps/web && npm install && npm run dev
 
 | 运行方式         | 请求路径             | 处理者                     | 结果                                         |
 | ------------ | ---------------- | ----------------------- | ------------------------------------------ |
-| 开发（Vite）     | `/api/v1/charts` | `web/vite.config.ts` 代理 | 剥掉 `/api` → 转发到 `127.0.0.1:8000/v1/charts` |
+| 开发（Vite）     | `/api/v1/charts` | `vite.config.ts` 代理 | 剥掉 `/api` → 转发到 `127.0.0.1:8000/v1/charts` |
 | 生产（serve.py） | `/api/v1/charts` | `serve.py` 路由分发         | 剥掉 `/api` → 交给框架无关路由内核                     |
 
 `serve.py` 除了识别 `/api` 前缀，还会把与路由表精确匹配的裸路径  
@@ -95,15 +95,15 @@ cd ../../apps/web && npm install && npm run dev
 
 | 方法   | 路径                           | 用途                      | 前端调用位置                                   |
 | ---- | ---------------------------- | ----------------------- | ---------------------------------------- |
-| POST | `/v1/charts`                 | **排盘主接口**（公历 / 农历均走此接口） | `web/src/api/client.ts` → `fetchChart()` |
-| —    | 无网络请求                       | 出生地联想（本地城市库）           | `web/src/lib/cities.ts` → `searchLocalCities()` |
+| POST | `/v1/charts`                 | **排盘主接口**（公历 / 农历均走此接口） | `src/api/client.ts` → `fetchChart()` |
+| —    | 无网络请求                       | 出生地联想（本地城市库）           | `src/lib/cities.ts` → `searchLocalCities()` |
 | GET  | `/v1/lunar/months?year=2023` | 农历月份表（月长、闰月），渲染农历日期选择器  | `fetchLunarMonths()`（随农历年份切换）            |
 | GET  | `/v1/lunar/convert?...`      | 公历 ↔ 农历互转，即时回显换算结果      | `lunarToSolar()` / `solarToLunar()`      |
 | GET  | `/health`                    | 探活，页面显示「引擎已连接」          | `checkHealth()`                          |
 | GET  | `/v1/meta`                   | 能力与选项说明（备用）             | `fetchMeta()`                            |
 
-> **出生地联想不经过后端**：城市数据随前端打包在 `web/src/data/cities.json`，
-> 由 `scripts/export_cities.py` 从 `bazi-paipan` 的 `city_data.py` 导出。
+> **出生地联想不经过后端**：城市数据随前端打包在 `src/data/cities.json`，
+> 由 `platform/scripts/export_cities.py` 从 `services/paipan` 的 `city_data.py` 导出。
 > 后端没启动时仍能输入城市、看到联想并选中经纬度；只有真正提交排盘时才需要后端。
 > 修改后端城市库后必须重跑 `python ../../platform/scripts/export_cities.py`，`../../platform/scripts/check.sh` 会校验一致性。
 
@@ -124,7 +124,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/charts \
 
 ### 3. 契约与字段映射
 
-类型定义集中在 `web/src/api/types.ts`，与后端 `BaziChart.to_dict()`  
+类型定义集中在 `src/api/types.ts`，与后端 `BaziChart.to_dict()`  
 的输出结构逐字段对应；后端调整输出字段时，同步该文件即可。  
 页面用到的映射关系：
 
@@ -140,7 +140,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/charts \
 
 > **后端仍返回、但界面不展示**：`extras.shenSha`（神煞）与 `extras.kongWang`（空亡）。  
 > 2026-10-14 产品决定两端都不展示（接口不动，只是不渲染；「命局简评」也不提神煞）。  
-> 恢复方法见 `web/src/components/ChartResult.tsx` 顶部注释。
+> 恢复方法见 `src/components/ChartResult.tsx` 顶部注释。
 
 **错误处理**：后端返回统一错误结构 `{"error":{"code","message","detail"}}`  
 并附带正确的 HTTP 状态码（如出生地无法识别 → 422）。前端 `ApiError`  

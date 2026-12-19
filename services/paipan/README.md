@@ -25,7 +25,7 @@ WorkBuddy Skill，未来可直接复用到 Web 前端与后端服务。
 ## 快速开始
 
 ```bash
-cd bazi-paipan
+cd services/paipan
 export PYTHONPATH=src        # 或 pip install -e .
 ```
 
