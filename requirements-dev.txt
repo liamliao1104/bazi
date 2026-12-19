@@ -6,10 +6,10 @@
 # 这三个工具不属于运行时依赖，因此拆到这份 dev 清单里：
 #
 #     ./bootstrap.sh --dev      # 建 .venv + 装两个后端 + 装本清单
-#     ./scripts/check.sh        # 一条命令跑完自检基线
+#     ./platform/scripts/check.sh        # 一条命令跑完自检基线
 #
 # 版本写死＝基线可复现：ruff 升一个小版本就可能冒出新规则，把「零告警」打破。
-# 升级请一次性改这里，然后跑一遍 `./scripts/check.sh`，把新基线记进
+# 升级请一次性改这里，然后跑一遍 `./platform/scripts/check.sh`，把新基线记进
 # `.workbuddy/briefing-history.md` 与相关文档。
 pytest==9.1.1
 ruff==0.16.10

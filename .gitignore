@@ -1,6 +1,21 @@
 # 根级共享 Python 环境（bootstrap.sh 生成）
 .venv/
 
+# Python 缓存与安装残留
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+
+# 前端依赖与产物
+node_modules/
+dist/
+
+# 部署打包产物：由 platform/deploy/*/cloudrun/prepare-zip.sh 生成，可随时重建
+platform/deploy/*/package/
+
 # 系统
 .DS_Store
 

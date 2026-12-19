@@ -19,7 +19,7 @@
 #
 # 为什么要分两档：两个后端的核心都是**零第三方依赖**，跑起来并不需要测试工具；
 # 但「改动后自检基线」需要。分开装，则 `.venv` 既能当纯运行时环境，
-# 也能一键变成开发环境：装完 --dev 后跑 `./scripts/check.sh`。
+# 也能一键变成开发环境：装完 --dev 后跑 `./platform/scripts/check.sh`。
 #
 set -euo pipefail
 
@@ -63,10 +63,10 @@ echo "[bazi] 升级 pip / 安装构建后端"
 "$VENV/bin/python" -m pip install -q --upgrade pip setuptools wheel
 
 echo "[bazi] 以可编辑模式安装 bazi-paipan（唯一排盘后端源）"
-"$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-paipan"
+"$VENV/bin/python" -m pip install -q -e "$ROOT/services/paipan"
 
 echo "[bazi] 以可编辑模式安装 bazi-jiedu（解读后端）"
-"$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-jiedu"
+"$VENV/bin/python" -m pip install -q -e "$ROOT/services/jiedu"
 
 if [ "$DEV" -eq 1 ]; then
   echo "[bazi] --dev：安装自检工具链（pytest / ruff / mypy，见 requirements-dev.txt）"
@@ -79,7 +79,7 @@ if [ "$DEV" -eq 1 ]; then
   # 于是「mypy --strict 零错误」这条基线按文档流程**复现不出来**。
   # 依赖清单不在这里另写一份：直接复用两个 pyproject 已声明的 [dev] 额外项。
   echo "[bazi] --dev：安装 dev 可选依赖（fastapi / uvicorn / httpx）"
-  "$VENV/bin/python" -m pip install -q -e "$ROOT/bazi-paipan[dev]" -e "$ROOT/bazi-jiedu[dev]"
+  "$VENV/bin/python" -m pip install -q -e "$ROOT/services/paipan[dev]" -e "$ROOT/services/jiedu[dev]"
 fi
 
 echo "[bazi] 完成，校验安装结果："
@@ -99,10 +99,10 @@ PY
 
 echo
 if [ "$DEV" -eq 1 ]; then
-  echo "[bazi] 自检基线已就绪，一条命令跑完四个模块：./scripts/check.sh"
+  echo "[bazi] 自检基线已就绪，一条命令跑完三个模块：./platform/scripts/check.sh"
 else
-  echo "[bazi] 需要「改动后自检基线」时：./bootstrap.sh --dev 装工具链，再跑 ./scripts/check.sh"
+  echo "[bazi] 需要「改动后自检基线」时：./bootstrap.sh --dev 装工具链，再跑 ./platform/scripts/check.sh"
 fi
 echo "[bazi] 提示：解读后端要真正跑起来还需配置密钥（智谱 API Key）。"
-echo "       密钥只写进 bazi-jiedu/.env（已被忽略），不要写进任何入库文件。"
-echo "       模型型号是否可用请先预检：bazi-jiedu/tools/probe_models.py"
+echo "       密钥只写进 services/jiedu/.env（已被忽略），不要写进任何入库文件。"
+echo "       模型型号是否可用请先预检：services/jiedu/tools/probe_models.py"
